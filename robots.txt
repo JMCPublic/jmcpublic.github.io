@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /test/
+Disallow: /tools/
+Allow: /
+
+Sitemap: https://twominute.games/sitemap.xml
