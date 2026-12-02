@@ -1,0 +1,14 @@
+{
+  "name": "Screwballs: Column",
+  "short_name": "SB Column",
+  "start_url": "/screwballs/column/",
+  "scope": "/screwballs/column/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#07070c",
+  "theme_color": "#07070c",
+  "icons": [
+    {"src": "/screwballs/column/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/screwballs/column/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
