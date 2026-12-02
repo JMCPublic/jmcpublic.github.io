@@ -75,7 +75,7 @@ html,body{margin:0;height:100%;overflow:hidden;touch-action:none;overscroll-beha
 <div id="pwg" style="position:fixed;inset:0;z-index:100;background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:system-ui,sans-serif;padding:24px;text-align:center">
   <div style="font:400 30px Bungee,system-ui,sans-serif">SCREWBALLS</div>
   <div style="color:#aaa;font-size:14px">Private test version · v0.10</div>
-  <form id="pwf" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><label for="pwi" style="position:absolute;left:-9999px">Password</label><input id="pwi" type="password" autocomplete="current-password" placeholder="Password" style="min-height:46px;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid #444;background:#1c1c1c;color:#fff;width:220px"><button style="min-height:46px;padding:0 20px;border-radius:12px;border:0;background:#fff;color:#111;font:800 16px system-ui,sans-serif">Enter</button></form>
+  <form id="pwf" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><label for="pwi" style="position:absolute;left:-9999px">Password</label><input id="pwi" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Password" style="min-height:46px;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid #444;background:#1c1c1c;color:#fff;width:220px"><button style="min-height:46px;padding:0 20px;border-radius:12px;border:0;background:#fff;color:#111;font:800 16px system-ui,sans-serif">Enter</button></form>
   <div id="pwm" role="status" style="color:#ff9a9a;font-size:13px;min-height:18px"></div>
 </div>
 <script>
@@ -86,7 +86,7 @@ async function code(pw){const k=await crypto.subtle.importKey('raw',new TextEnco
   const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode('tmg-stats-2026'),iterations:150000},k,256);
   return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 document.getElementById('pwf').onsubmit=async e=>{e.preventDefault();const i=document.getElementById('pwi'),m=document.getElementById('pwm');m.textContent='Checking…';
-  const c=await code(i.value);if(c===HASH){try{localStorage.setItem(K,HASH)}catch(err){}g.remove();return}
+  const v=i.value,t=v.trim(),q=t.replace(/[\u2018\u2019\u201B\u2032]/g,"'").replace(/[\u201C\u201D\u201E\u2033]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u2026/g,'...'),f=q?(q[0]===q[0].toUpperCase()?q[0].toLowerCase():q[0].toUpperCase())+q.slice(1):q;let c='';for(const x of [...new Set([v,t,q,f])]){if(!x)continue;c=await code(x);if(c===HASH)break}if(c===HASH){try{localStorage.setItem(K,HASH)}catch(err){}g.remove();return}
   i.value='';m.textContent='That’s not right. Please try again.'}})();
 </script>
 <div id="app">
