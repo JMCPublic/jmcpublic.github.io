@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#07070c">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Screwballs Column v4</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#07070c;color:#e9e9f2;font-family:system-ui,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#app{position:fixed;inset:0;display:grid;grid-template-columns:minmax(140px,19%) 1fr minmax(160px,20%);box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#lp{padding:10px 8px 10px 10px;overflow:auto;display:flex;flex-direction:column;gap:7px;font-size:12.5px;line-height:1.35}
+#view{position:relative;overflow:hidden}
+#cv{position:absolute;left:0;top:0;display:block}
+#rp{padding:8px 10px 8px 6px;display:flex;flex-direction:column;gap:7px;justify-content:center;overflow:auto}
+.word{font:400 17px Bungee,system-ui;letter-spacing:.5px}
+.card{background:#13131d;border:1px solid #26263a;border-radius:11px;padding:7px 9px}
+.card b{color:#fff}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin:0 2px 0 4px}
+.g{background:#2bd96b}.r{background:#ff4b4b}
+.btn{min-height:36px;border-radius:10px;border:2px solid #34344d;background:#1b1b29;color:#fff;font:800 11.5px system-ui;cursor:pointer;padding:0 6px;touch-action:none;letter-spacing:.3px}
+.btn:active{transform:scale(.96)}
+.btn.ok{border-color:#2bd96b;box-shadow:0 0 9px rgba(43,217,107,.55)}
+.btn.amber{border-color:#ffb020;box-shadow:0 0 9px rgba(255,176,32,.5)}
+.btn:disabled{opacity:.35;cursor:default}
+.lbtn{min-height:30px;font-size:11px}
+#pad{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,44px);gap:4px;justify-content:center}
+#pad button{border-radius:12px;font-size:17px;padding:0}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+#msg{min-height:34px;color:#cfd2ff}
+#time{font:700 20px ui-monospace,Menlo,monospace;color:#fff}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(5,5,10,.86);display:none;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+.ov.on{display:flex}
+.box{background:#14141f;border:2px solid #ff2bd6;box-shadow:0 0 18px rgba(255,43,214,.45);border-radius:16px;padding:16px 18px;max-width:640px;max-height:100%;overflow:auto;font-size:14px;line-height:1.45}
+.box h2{font:400 22px Bungee,system-ui;margin:0 0 8px}
+.box ul{margin:6px 0;padding-left:18px}
+.box .btn{min-height:44px;padding:0 18px;font-size:14px}
+#turn{position:fixed;inset:0;z-index:30;background:#07070c;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:30px}
+@media (orientation:portrait) and (max-width:700px){#turn{display:flex}}
+#ver{position:fixed;right:6px;bottom:3px;font:700 10px system-ui;color:rgba(160,160,190,.7);pointer-events:none;z-index:5}
+</style>
+</head>
+<body>
+<div id="pwg" style="position:fixed;inset:0;z-index:100;background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:system-ui,sans-serif;padding:24px;text-align:center">
+  <div style="font:400 30px Bungee,system-ui,sans-serif">SCREWBALLS</div>
+  <div style="color:#aaa;font-size:14px">Private test version · Column v4</div>
+  <form id="pwf" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><label for="pwi" style="position:absolute;left:-9999px">Password</label><input id="pwi" type="password" autocomplete="current-password" placeholder="Password" style="min-height:46px;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid #444;background:#1c1c1c;color:#fff;width:220px"><button style="min-height:46px;padding:0 20px;border-radius:12px;border:0;background:#fff;color:#111;font:800 16px system-ui,sans-serif">Enter</button></form>
+  <div id="pwm" role="status" style="color:#ff9a9a;font-size:13px;min-height:18px"></div>
+</div>
+<script>
+/* Screwballs testers' password (PBKDF2-SHA256, 150,000 rounds); only the scrambled code is in this file. Remembered on this device after the first time. */
+(()=>{const HASH='62f7ab5170f7ac403a872ceada42789f4086533b05b5f28474107ec441d6ab1b',K='tmg-screwballs-ok',g=document.getElementById('pwg');
+let ok=null;try{ok=localStorage.getItem(K)}catch(e){} if(ok===HASH){g.remove();return}
+async function code(pw){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode('tmg-stats-2026'),iterations:150000},k,256);
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+document.getElementById('pwf').onsubmit=async e=>{e.preventDefault();const i=document.getElementById('pwi'),m=document.getElementById('pwm');m.textContent='Checking…';
+  const c=await code(i.value);if(c===HASH){try{localStorage.setItem(K,HASH)}catch(err){}g.remove();return}
+  i.value='';m.textContent='That’s not right. Please try again.'}})();
+</script>
+<div id="app">
+  <aside id="lp">
+    <div class="word">SCREWBALLS</div>
+    <div class="small" style="opacity:.7;margin-top:-6px">Column of three · v4</div>
+    <div class="card"><b>Mission:</b> sort the balls. All <span class="dot g" style="margin-left:2px"></span>green in one storage, all <span class="dot r" style="margin-left:2px"></span>red in the other.</div>
+    <div class="card" id="counts" style="white-space:nowrap;font-size:12px"></div>
+    <div class="card"><div>Time <span id="time">0:00.0</span></div><div>Best <b id="best">–</b></div><div>In: <b id="where">Centre</b></div></div>
+    <div class="row"><button class="btn lbtn" id="helpBtn">How to play</button><button class="btn lbtn" id="tiltBtn">Tilt: off</button><button class="btn lbtn" id="lvlBtn" style="display:none">Set level</button></div>
+    <div id="msg"></div>
+  </aside>
+  <main id="view"><canvas id="cv"></canvas></main>
+  <aside id="rp">
+    <div id="pad">
+      <span></span><button class="btn" data-d="u" aria-label="Up">▲</button><span></span>
+      <button class="btn" data-d="l" aria-label="Left">◀</button><span></span><button class="btn" data-d="r" aria-label="Right">▶</button>
+      <span></span><button class="btn" data-d="d" aria-label="Down">▼</button><span></span>
+    </div>
+    <div class="bgrid">
+      <button class="btn" id="conBtn" title="Key: C">CONNECT</button>
+      <button class="btn" id="detBtn" title="Key: X">DETACH</button>
+      <button class="btn" id="endBtn" title="Key: E" disabled>OTHER END</button>
+      <button class="btn" id="detMBtn" title="Key: M">DETACH M</button>
+      <button class="btn" id="flickBtn" title="Key: F">FLICK FLACK</button>
+      <button class="btn" id="sndBtn">SOUND ON</button>
+      <button class="btn" id="newBtn" style="grid-column:span 2">NEW GAME</button>
+    </div>
+  </aside>
+</div>
+<div class="ov" id="helpOv"><div class="box">
+  <h2>How to play</h2>
+  <p><b>Mission:</b> both storage areas (two rows deep) start with 2 green and 2 red balls, mixed up. Get all the greens into one storage area and all the reds into the other. The clock starts on your first move.</p>
+  <ul>
+    <li><b>Move:</b> arrows (hold to keep rolling), arrow keys or WASD, or tilt your phone (Tilt: on).</li>
+    <li><b>Doors are one way</b> and swap sides each level, so you always have to cross the maze: going down, you come in at the top-left and leave at the bottom-right, then the next maze the other way round. The arrow on each door shows which way. You arrive standing in the door, then find your own way through the maze.</li>
+    <li><b>Push</b> a loose ball, a parked row, or a whole line of them by rolling into it: everything in front moves together if the far one has room. Pushing never connects you.</li>
+    <li><b>CONNECT</b> joins the ball next to the end of your chain, exactly where it is. Press again to join the next one. The ball that will join glows green.</li>
+    <li><b>DETACH</b> works in two presses: the first shows which end ball will go, <b>OTHER END</b> swaps to the other end, the second press drops it.</li>
+    <li><b>DETACH M</b> slips the Mball out. The balls stay joined together as a parked row; come back and CONNECT to its end ball to pick the whole row up again.</li>
+    <li><b>FLICK FLACK</b> swaps the Mball to the other end of the chain. Nothing else ever flips it.</li>
+    <li>The Mball does the driving: it goes where you press and the balls trail behind it round corners. If a joined ball is straight in front of it, the Mball pushes the chain instead.</li>
+    <li>Frames are neon pink until you've been in a maze, then they zap blue.</li>
+  </ul>
+  <p class="small" id="checkLine"></p>
+  <p class="small">Keys: C connect · X detach · E other end · M detach Mball · F flick flack</p>
+  <p class="small"><b>New in v4:</b> push a whole line of balls in one go. <b>v3:</b> doors follow Jonathan's sketch (they alternate sides), and the Mball always does the driving. <b>v2:</b> storage areas two rows deep.</p>
+  <p class="small"><b>Coming next (v3+):</b> bombs and crates on the doors, the Power Ball chaser, countdown timer, yellow and blue balls with random missions.</p>
+  <button class="btn ok" id="helpClose">Got it</button>
+</div></div>
+<div class="ov" id="winOv"><div class="box" style="text-align:center;border-color:#19e6ff;box-shadow:0 0 18px rgba(25,230,255,.5)">
+  <h2>Sorted!</h2><p id="winTxt"></p><button class="btn ok" id="again">Play again</button>
+</div></div>
+<div id="turn"><div style="font:400 26px Bungee,system-ui">Turn sideways</div><div style="color:#aab">Screwballs plays in landscape.</div></div>
+<div id="ver">Column v4</div>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+/* ---------- the world: Storage 1 / Top / Centre / Bottom / Storage 2 ---------- */
+const W=21, ROWS=37, SEP=[0,3,13,23,33,36], DOORROWS=[3,13,23,33], DL=3, DR=17;
+const AREAS=[{n:"Storage 1",r0:1,r1:2,st:true},{n:"Top",r0:4,r1:12},{n:"Centre",r0:14,r1:22},{n:"Bottom",r0:24,r1:32},{n:"Storage 2",r0:34,r1:35,st:true}];
+const PINK="#ff2bd6", BLUE="#19e6ff";
+let grid, doors;               // grid[r][c]: 0 floor, 1 wall, 2 door; doors[key]=+1 (down) / -1 (up)
+const K=(r,c)=>r*W+c;
+function rng(seed){ return ()=>{ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }; }
+function build(){
+  const R=rng(20261202);
+  grid=[]; for(let r=0;r<ROWS;r++){ grid.push(new Array(W).fill(1)); }
+  doors={};
+  // storage rows: fully open
+  for(const a of AREAS) if(a.st) for(let r=a.r0;r<=a.r1;r++) for(let c=1;c<W-1;c++) grid[r][c]=0;
+  // mazes: recursive backtracker on a 21 x 11 local grid, then a few extra openings for loops
+  for(const a of AREAS){ if(a.st) continue;
+    const L=[]; for(let r=0;r<11;r++) L.push(new Array(W).fill(1));
+    const st=[[1,1]]; L[1][1]=0;
+    while(st.length){ const [r,c]=st[st.length-1];
+      const nb=[[0,2],[0,-2],[2,0],[-2,0]].map(([dr,dc])=>[r+dr,c+dc,dr,dc]).filter(([nr,nc])=>nr>0&&nr<10&&nc>0&&nc<W-1&&L[nr][nc]===1);
+      if(!nb.length){ st.pop(); continue; }
+      const [nr,nc,dr,dc]=nb[Math.floor(R()*nb.length)]; L[r+dr/2][c+dc/2]=0; L[nr][nc]=0; st.push([nr,nc]); }
+    for(let r=1;r<10;r++) for(let c=1;c<W-1;c++){ if(L[r][c]===1&&((r%2===1&&c%2===0)||(r%2===0&&c%2===1))&&R()<.06) L[r][c]=0; }
+    for(let lr=1;lr<10;lr++) for(let c=1;c<W-1;c++) grid[a.r0+lr-1][c]=L[lr][c];
+  }
+  // doors in every inner wall row: left ones go down, right ones go up (in above = out below)
+  // doors as Jonathan's sketch: they alternate, so going down you enter top-left and leave bottom-right (and so on): you always have to cross the maze
+  DOORROWS.forEach((r,i)=>{ const d=i%2===0?1:-1; grid[r][DL]=2; doors[K(r,DL)]=d; grid[r][DR]=2; doors[K(r,DR)]=-d; });
+}
+function passable(fr,fc,tr,tc){
+  if(tr<0||tr>=ROWS||tc<0||tc>=W) return false;
+  const t=grid[tr][tc]; if(t===1) return false;
+  const dr=tr-fr, dc=tc-fc;
+  if(t===2&&!(dc===0&&dr===doors[K(tr,tc)])) return false;
+  if(grid[fr][fc]===2&&!(dc===0&&dr===doors[K(fr,fc)])) return false;
+  return true;
+}
+function areaOf(r){ for(let i=0;i<AREAS.length;i++) if(r>=AREAS[i].r0&&r<=AREAS[i].r1) return i; return -1; }
+/* every floor square can be reached from the start, and the start from every square (doors one way) */
+function checkMazes(sr,sc){
+  const bfs=(rev)=>{ const seen=new Set([K(sr,sc)]), q=[[sr,sc]];
+    while(q.length){ const [r,c]=q.shift();
+      for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nr=r+dr, nc=c+dc; if(nr<0||nr>=ROWS||nc<0||nc>=W) continue;
+        const ok=rev?passable(nr,nc,r,c):passable(r,c,nr,nc); if(ok&&!seen.has(K(nr,nc))){ seen.add(K(nr,nc)); q.push([nr,nc]); } } }
+    return seen; };
+  const f=bfs(false), b=bfs(true); let bad=0;
+  for(let r=0;r<ROWS;r++) for(let c=0;c<W;c++) if(grid[r][c]!==1&&!(f.has(K(r,c))&&b.has(K(r,c)))) bad++;
+  return bad;
+}
+/* ---------- balls, chain and groups ---------- */
+let ents, groups, occ, visited, pending, started, t0, elapsed, won, curArea;
+const START={r:18,c:9};
+function newGame(){
+  ents={ M:{r:START.r,c:START.c,col:"M"} }; groups=[["M"]];
+  let n=0;
+  for(const row of [1,35]){
+    const cols=[6,8,10,12,14].sort(()=>Math.random()-.5).slice(0,4).sort((a,b)=>a-b);
+    const cl=["G","G","R","R"].sort(()=>Math.random()-.5);
+    cols.forEach((c,i)=>{ const id="b"+(n++); ents[id]={r:row,c,col:cl[i]}; groups.push([id]); });
+  }
+  for(const id in ents){ const e=ents[id]; const p=px(e.r,e.c); e.fx=e.x=p.x; e.fy=e.y=p.y; e.t=0; e.spin=0; }
+  rebuildOcc(); visited=new Set([2]); pending=null; started=false; elapsed=0; won=false; curArea=2;
+  say("You're in the Centre maze. Go and find the storage rows.");
+  $("winOv").classList.remove("on"); updateUI(); camSnap=true;
+}
+function rebuildOcc(){ occ={}; for(const id in ents) occ[K(ents[id].r,ents[id].c)]=id; }
+const groupOf=id=>groups.find(g=>g.includes(id));
+const chain=()=>groupOf("M");
+function setPos(id,r,c,dur){ const e=ents[id]; e.fx=e.x; e.fy=e.y; e.r=r; e.c=c; e.t=performance.now(); e.dur=dur||115; e.spin+=1; }
+function pushGroup(g,dr,dc,exclude){
+  // push this group and everything lined up in front of it (a whole row of balls), if the far end has room
+  const moving=new Set(), queue=[g];
+  while(queue.length){ const grp=queue.shift(); if(grp.some(id=>moving.has(id))) continue; grp.forEach(id=>moving.add(id));
+    for(const id of grp){ const e=ents[id], nr=e.r+dr, nc=e.c+dc;
+      if(!passable(e.r,e.c,nr,nc)) return false;
+      const o=occ[K(nr,nc)]; if(o&&!moving.has(o)){ if(exclude&&exclude.includes(o)) return false; queue.push(groupOf(o)); } } }
+  for(const id of moving){ const e=ents[id]; setPos(id,e.r+dr,e.c+dc); }
+  rebuildOcc(); return true;
+}
+function snake(ch,leadIdx,dr,dc){
+  const seq=leadIdx===0?ch.slice():ch.slice().reverse();
+  const L=ents[seq[0]], tr=L.r+dr, tc=L.c+dc;
+  if(!passable(L.r,L.c,tr,tc)) return "wall";
+  const o=occ[K(tr,tc)];
+  let pushed=false;
+  if(o){ if(ch.includes(o)) return "self"; const g=groupOf(o); if(!pushGroup(g,dr,dc,ch)) return "stuck"; pushed=true; }
+  for(let i=1;i<seq.length;i++){ const a=ents[seq[i]], b=ents[seq[i-1]]; if(!passable(a.r,a.c,b.r,b.c)) return "door"; }
+  const old=seq.map(id=>({r:ents[id].r,c:ents[id].c}));
+  setPos(seq[0],tr,tc);
+  for(let i=1;i<seq.length;i++) setPos(seq[i],old[i-1].r,old[i-1].c);
+  rebuildOcc(); return pushed?"push":"ok";
+}
+function move(dr,dc){
+  if(won) return false;
+  if(pending){ pending=null; }
+  const ch=chain(); let res;
+  if(ch.length===1){ res=snake(ch,0,dr,dc); }
+  else{
+    const m=ents.M, last=ch.length-1;
+    // the Mball drives: it goes where you press. If the ball next to it is in the way (straight ahead), the chain is pushed from that side;
+    // otherwise the Mball leads and the balls trail behind it round the corner.
+    const mi=ch.indexOf("M"), at=(id,r,c)=>id&&ents[id].r===r&&ents[id].c===c;
+    const tr=m.r+dr, tc=m.c+dc, before=ch[mi-1], after=ch[mi+1];
+    let order;
+    if(at(before,tr,tc)) order=[0];
+    else if(at(after,tr,tc)) order=[last];
+    else if(mi===0) order=[0];
+    else if(mi===last) order=[last];
+    else{ const pr=id=>(ents[id].r-m.r)*dr+(ents[id].c-m.c)*dc; order=pr(ch[0])>=pr(ch[last])?[0]:[last]; }
+    for(const li of order){ res=snake(ch,li,dr,dc); if(res==="ok"||res==="push") break; }
+  }
+  if(res==="ok"||res==="push"){
+    if(!started){ started=true; t0=performance.now(); }
+    snd(res==="push"?"push":"roll");
+    for(const id of chain()){ const g=grid[ents[id].r][ents[id].c]; if(g===2){ snd("door"); break; } }
+    const a=areaOf(ents.M.r); if(a>=0){ if(a!==curArea){ curArea=a; camSnap=false; } if(!visited.has(a)){ visited.add(a); snd("zap"); say("New area: "+AREAS[a].n+". Its frame just zapped blue."); } }
+    checkWin(); updateUI(); return true;
+  }
+  snd("bump");
+  if(res==="door") say("One-way door: that part of the chain can't go back through it.");
+  else if(res==="stuck") say("Blocked: there's nowhere for that ball to go.");
+  updateUI(); return false;
+}
+function connectCandidate(){
+  const ch=chain(); const ends=ch.length===1?[["back",ch[0]]]:[["front",ch[0]],["back",ch[ch.length-1]]];
+  const c=[];
+  for(const [side,id] of ends){ const e=ents[id];
+    for(const [dr,dc] of [[-1,0],[1,0],[0,-1],[0,1]]){ const o=occ[K(e.r+dr,e.c+dc)]; if(!o||ch.includes(o)) continue;
+      const g=groupOf(o); if(g[0]!==o&&g[g.length-1]!==o) continue;
+      c.push({side,o,g,r:e.r+dr,cc:e.c+dc}); } }
+  c.sort((a,b)=>a.r-b.r||b.cc-a.cc);
+  return c[0]||null;
+}
+function connect(){
+  if(won) return; const cand=connectCandidate();
+  if(!cand){ say("Nothing to connect: roll next to a ball (or the end ball of a parked row)."); snd("bump"); return; }
+  pending=null;
+  const ch=chain(), gi=groups.indexOf(ch);
+  const gg=cand.g[0]===cand.o?cand.g.slice():cand.g.slice().reverse();
+  const nc=cand.side==="front"?gg.slice().reverse().concat(ch):ch.concat(gg);
+  groups=groups.filter(g=>g!==cand.g&&g!==ch); groups.push(nc);
+  snd("clunk"); say(gg.length>1?"Reconnected a row of "+gg.length+" balls.":"Connected "+name(cand.o)+".");
+  updateUI();
+}
+function detachSides(){ const ch=chain(), s=[]; if(ch.length>1){ if(ch[0]!=="M") s.push("front"); if(ch[ch.length-1]!=="M") s.push("back"); } return s; }
+function detach(){
+  if(won) return; const s=detachSides();
+  if(!s.length){ say("Nothing is connected."); snd("bump"); return; }
+  if(!pending||!s.includes(pending)){ pending=s.includes("back")?"back":s[0]; snd("tick");
+    say("Drop "+name(endId(pending))+"? Press DETACH again."+(s.length>1?" Or OTHER END.":"")); updateUI(); return; }
+  const ch=chain(), id=endId(pending);
+  const nc=pending==="front"?ch.slice(1):ch.slice(0,-1);
+  groups=groups.filter(g=>g!==ch); groups.push(nc,[id]); pending=null;
+  snd("grind"); say("Dropped "+name(id)+". You can push it now."); updateUI();
+}
+function otherEnd(){ const s=detachSides(); if(pending&&s.length>1){ pending=pending==="front"?"back":"front"; snd("tick"); say("Drop "+name(endId(pending))+"? Press DETACH again."); updateUI(); } }
+function endId(side){ const ch=chain(); return side==="front"?ch[0]:ch[ch.length-1]; }
+function detachM(){
+  if(won) return; const ch=chain(); if(ch.length===1){ say("The Mball is already free."); snd("bump"); return; }
+  pending=null; const i=ch.indexOf("M"), a=ch.slice(0,i), b=ch.slice(i+1);
+  groups=groups.filter(g=>g!==ch); if(a.length) groups.push(a); if(b.length) groups.push(b); groups.push(["M"]);
+  snd("grind"); say("Mball is free. The balls stay joined as a parked row."); updateUI();
+}
+function flick(){
+  if(won) return; const ch=chain(); if(ch.length===1){ say("Flick Flack needs at least one connected ball."); snd("bump"); return; }
+  pending=null; const pos=ch.map(id=>({r:ents[id].r,c:ents[id].c})), rev=ch.slice().reverse();
+  rev.forEach((id,i)=>setPos(id,pos[i].r,pos[i].c,170));
+  groups[groups.indexOf(ch)]=rev; rebuildOcc(); snd("flick"); say("Flick Flack: the Mball swapped ends."); updateUI();
+}
+const name=id=>id==="M"?"the Mball":(ents[id].col==="G"?"a green ball":"a red ball");
+function storeCounts(ai){ const A=AREAS[ai]; let g=0,r=0; for(const id in ents){ const e=ents[id]; if(id!=="M"&&e.r>=A.r0&&e.r<=A.r1){ if(e.col==="G") g++; else r++; } } return {g,r}; }
+function checkWin(){
+  const a=storeCounts(0), b=storeCounts(4);
+  if((a.g===4&&b.r===4)||(a.r===4&&b.g===4)){
+    won=true; elapsed=performance.now()-t0; let best=null; try{ best=+localStorage.getItem("sb-col4-best")||null; }catch(e){}
+    const nb=!best||elapsed<best; if(nb) try{ localStorage.setItem("sb-col4-best",String(Math.round(elapsed))); }catch(e){}
+    $("winTxt").innerHTML="Time <b>"+fmt(elapsed)+"</b>"+(nb?"<br>New best time!":"<br>Best "+fmt(best));
+    setTimeout(()=>{ $("winOv").classList.add("on"); snd("win"); },350); updateUI();
+  }
+}
+function fmt(ms){ const s=ms/1000, m=Math.floor(s/60); return m+":"+(s-m*60).toFixed(1).padStart(4,"0"); }
+function say(t){ $("msg").textContent=t; }
+function updateUI(){
+  const a=storeCounts(0), b=storeCounts(4);
+  const line=(n,o)=>"<div>"+n+":<span class='dot g'></span>"+o.g+"<span class='dot r'></span>"+o.r+"</div>";
+  $("counts").innerHTML=line("Store 1",a)+line("Store 2",b);
+  $("where").textContent=AREAS[curArea].n;
+  let best=null; try{ best=+localStorage.getItem("sb-col4-best")||null; }catch(e){} $("best").textContent=best?fmt(best):"–";
+  const cand=connectCandidate(); $("conBtn").classList.toggle("ok",!!cand);
+  const s=detachSides(); $("detBtn").classList.toggle("ok",s.length>0&&!pending); $("detBtn").classList.toggle("amber",!!pending);
+  $("detBtn").textContent=pending?"DROP IT":"DETACH";
+  $("endBtn").disabled=!(pending&&s.length>1);
+  $("detMBtn").disabled=chain().length===1; $("flickBtn").disabled=chain().length===1;
+}
+/* ---------- drawing ---------- */
+const cv=$("cv"), ctx=cv.getContext("2d"), view=$("view");
+let cs=24, rowTop=[], colLeft=[], totW=0, totH=0, vw=0, vh=0, camY=0, camSnap=true, offX=0;
+const rh=r=>SEP.includes(r)?cs*.5:cs, cw=c=>(c===0||c===W-1)?cs*.5:cs;
+function fit(){
+  vw=view.clientWidth; vh=view.clientHeight; const dpr=Math.min(window.devicePixelRatio||1,2);
+  cs=Math.max(10,Math.floor(Math.min(vw/20.2,vh/13)));
+  rowTop=[0]; for(let r=0;r<ROWS;r++) rowTop.push(rowTop[r]+rh(r));
+  colLeft=[0]; for(let c=0;c<W;c++) colLeft.push(colLeft[c]+cw(c));
+  totW=colLeft[W]; totH=rowTop[ROWS]; offX=Math.floor((vw-totW)/2);
+  cv.width=vw*dpr; cv.height=vh*dpr; cv.style.width=vw+"px"; cv.style.height=vh+"px"; ctx.setTransform(dpr,0,0,dpr,0,0);
+  for(const id in (ents||{})){ const e=ents[id], p=px(e.r,e.c); e.x=e.fx=p.x; e.y=e.fy=p.y; e.t=0; }
+  camSnap=true;
+}
+function px(r,c){ return {x:colLeft[c]+cw(c)/2, y:rowTop[r]+rh(r)/2}; }
+function rr(x,y,w,h,rad){ ctx.beginPath(); ctx.moveTo(x+rad,y); ctx.arcTo(x+w,y,x+w,y+h,rad); ctx.arcTo(x+w,y+h,x,y+h,rad); ctx.arcTo(x,y+h,x,y,rad); ctx.arcTo(x,y,x+w,y,rad); ctx.closePath(); }
+function areaRect(a){ return {x:colLeft[1],y:rowTop[a.r0],w:colLeft[W-1]-colLeft[1],h:rowTop[a.r1+1]-rowTop[a.r0]}; }
+function draw(now){
+  // camera: centre the maze the Mball is in, showing the neighbours peeking in
+  const a=AREAS[curArea], R=areaRect(a); let target=R.y+R.h/2-vh/2; target=Math.max(-cs*.3,Math.min(totH-vh+cs*.3,target));
+  if(totH<=vh) target=(totH-vh)/2;
+  camY=camSnap?target:camY+(target-camY)*.12; camSnap=false;
+  ctx.fillStyle="#07070c"; ctx.fillRect(0,0,vw,vh);
+  ctx.save(); ctx.translate(offX,-camY);
+  const vis=r=>rowTop[r+1]>camY-cs&&rowTop[r]<camY+vh+cs;
+  // floors and walls
+  for(let r=0;r<ROWS;r++){ if(!vis(r)||SEP.includes(r)) continue;
+    for(let c=1;c<W-1;c++){ const x=colLeft[c], y=rowTop[r];
+      ctx.fillStyle="#eceef6"; ctx.fillRect(x,y,cs+.5,cs+.5); } }
+  for(let r=0;r<ROWS;r++){ if(!vis(r)||SEP.includes(r)) continue;
+    for(let c=1;c<W-1;c++){ if(grid[r][c]!==1) continue; const x=colLeft[c], y=rowTop[r];
+      const wl=(rr2,cc)=>rr2>=0&&rr2<ROWS&&cc>=0&&cc<W&&grid[rr2][cc]===1&&!SEP.includes(rr2)&&cc>0&&cc<W-1;
+      const u=wl(r-1,c),dn=wl(r+1,c),lf=wl(r,c-1),rt=wl(r,c+1),k=cs*.3, X=x, Y=y, S=cs+.5;
+      const tl=(!u&&!lf)?k:0, tr=(!u&&!rt)?k:0, br=(!dn&&!rt)?k:0, bl=(!dn&&!lf)?k:0;
+      ctx.fillStyle="#0d0d14"; ctx.beginPath(); ctx.moveTo(X+tl,Y); ctx.lineTo(X+S-tr,Y); ctx.arcTo(X+S,Y,X+S,Y+tr,tr); ctx.lineTo(X+S,Y+S-br); ctx.arcTo(X+S,Y+S,X+S-br,Y+S,br);
+      ctx.lineTo(X+bl,Y+S); ctx.arcTo(X,Y+S,X,Y+S-bl,bl); ctx.lineTo(X,Y+tl); ctx.arcTo(X,Y,X+tl,Y,tl); ctx.closePath(); ctx.fill();
+      if(!u){ ctx.fillStyle="rgba(255,255,255,.13)"; ctx.fillRect(X+(lf?0:k*.6),Y+cs*.1,S-(lf?0:k*.6)-(rt?0:k*.6),cs*.14); } } }
+  // light bleed from each frame, half a square in
+  for(let i=0;i<AREAS.length;i++){ const ar=AREAS[i], q=areaRect(ar); if(q.y+q.h<camY-cs||q.y>camY+vh+cs) continue;
+    const col=visited.has(i)?"25,230,255":"255,43,214", d=cs*.5;
+    const lg=(x0,y0,x1,y1,x,y,w,h)=>{ const g=ctx.createLinearGradient(x0,y0,x1,y1); g.addColorStop(0,"rgba("+col+",.42)"); g.addColorStop(1,"rgba("+col+",0)"); ctx.fillStyle=g; ctx.fillRect(x,y,w,h); };
+    lg(0,q.y,0,q.y+d,q.x,q.y,q.w,d); lg(0,q.y+q.h,0,q.y+q.h-d,q.x,q.y+q.h-d,q.w,d);
+    lg(q.x,0,q.x+d,0,q.x,q.y,d,q.h); lg(q.x+q.w,0,q.x+q.w-d,0,q.x+q.w-d,q.y,d,q.h); }
+  // neon frames
+  for(let i=0;i<AREAS.length;i++){ const q=areaRect(AREAS[i]); const col=visited.has(i)?BLUE:PINK;
+    ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=2.6; ctx.shadowColor=col; ctx.shadowBlur=9; ctx.strokeRect(q.x-1.3,q.y-1.3,q.w+2.6,q.h+2.6); ctx.restore(); }
+  // white light between neighbouring frames
+  for(const r of DOORROWS){ const y=rowTop[r]+rh(r)/2; ctx.save(); ctx.strokeStyle="rgba(255,255,255,.95)"; ctx.lineWidth=1.4; ctx.shadowColor="#fff"; ctx.shadowBlur=6;
+    ctx.beginPath(); ctx.moveTo(colLeft[1]-4,y); ctx.lineTo(colLeft[W-1]+4,y); ctx.stroke(); ctx.restore(); }
+  // doors: steel double doors straddling the wall
+  for(const r of DOORROWS) for(const c of [DL,DR]){ const dir=doors[K(r,c)], x=colLeft[c], y=rowTop[r], w=cs, h=rh(r);
+    const open=!!occ[K(r,c)], dw=w*.86, dh=h+cs*.36, dx=x+(w-dw)/2, dy=y+h/2-dh/2, pw=open?dw*.16:dw/2;
+    ctx.fillStyle="#1a1a22"; ctx.fillRect(dx-1.5,dy-1.5,dw+3,dh+3);
+    for(const s of [0,1]){ const px0=s?dx+dw-pw:dx; const g=ctx.createLinearGradient(px0,0,px0+pw,0);
+      g.addColorStop(0,"#8c929c"); g.addColorStop(.5,"#d9dde3"); g.addColorStop(1,"#7d838d"); ctx.fillStyle=g; ctx.fillRect(px0,dy,pw,dh);
+      ctx.fillStyle="rgba(0,0,0,.35)"; if(!open) for(let k=1;k<3;k++) ctx.fillRect(px0+pw*k/3,dy+dh*.18,.8,dh*.64); }
+    ctx.fillStyle=dir>0?"#ff2bd6":"#19e6ff"; ctx.beginPath(); const ax=x+w/2, ay=y+h/2, s=cs*.16;
+    if(dir>0){ ctx.moveTo(ax-s,ay-s*.6); ctx.lineTo(ax+s,ay-s*.6); ctx.lineTo(ax,ay+s*.8); } else { ctx.moveTo(ax-s,ay+s*.6); ctx.lineTo(ax+s,ay+s*.6); ctx.lineTo(ax,ay-s*.8); }
+    ctx.closePath(); ctx.fill(); }
+  // tween positions
+  for(const id in ents){ const e=ents[id], p=px(e.r,e.c), k=e.t?Math.min(1,(now-e.t)/e.dur):1, s=k*(2-k);
+    e.x=e.fx+(p.x-e.fx)*s; e.y=e.fy+(p.y-e.fy)*s; e.rot=(e.spin-1+s)*Math.PI/2; }
+  // links between joined balls
+  for(const g of groups){ if(g.length<2) continue; const live=g.includes("M");
+    ctx.save(); ctx.strokeStyle=live?"#c9ced8":"#8a8fa0"; ctx.lineWidth=cs*.16; ctx.lineCap="round"; if(!live) ctx.setLineDash([cs*.12,cs*.12]);
+    ctx.beginPath(); g.forEach((id,i)=>{ const e=ents[id]; i?ctx.lineTo(e.x,e.y):ctx.moveTo(e.x,e.y); }); ctx.stroke(); ctx.restore(); }
+  const cand=connectCandidate(), pendId=pending?endId(pending):null, rad=cs*.38;
+  for(const id in ents){ const e=ents[id]; if(!vis(e.r)) continue;
+    ctx.fillStyle="rgba(0,0,0,.25)"; ctx.beginPath(); ctx.ellipse(e.x+rad*.15,e.y+rad*.75,rad*.8,rad*.28,0,0,7); ctx.fill();
+    let g;
+    if(id==="M"){ g=ctx.createRadialGradient(e.x-rad*.35,e.y-rad*.4,rad*.1,e.x,e.y,rad); g.addColorStop(0,"#ffffff"); g.addColorStop(.45,"#c7ccd4"); g.addColorStop(1,"#5d636e"); }
+    else{ const base=e.col==="G"?["#c9ffd9","#2bd96b","#0f6b33"]:["#ffd0d0","#ff4b4b","#8a1414"]; g=ctx.createRadialGradient(e.x-rad*.35,e.y-rad*.4,rad*.1,e.x,e.y,rad); g.addColorStop(0,base[0]); g.addColorStop(.5,base[1]); g.addColorStop(1,base[2]); }
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(e.x,e.y,rad,0,7); ctx.fill();
+    // rolling sparkle that turns as the ball rolls
+    ctx.fillStyle="rgba(255,255,255,.55)"; const sa=e.rot||0; ctx.beginPath(); ctx.arc(e.x+Math.cos(sa)*rad*.55,e.y+Math.sin(sa)*rad*.55,rad*.12,0,7); ctx.fill();
+    if(id==="M"){ ctx.fillStyle="#1d2230"; ctx.font="900 "+Math.round(rad*1.25)+"px system-ui,sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("M",e.x,e.y+rad*.06); }
+    if(cand&&cand.o===id){ ctx.save(); ctx.strokeStyle="#2bd96b"; ctx.lineWidth=3; ctx.shadowColor="#2bd96b"; ctx.shadowBlur=8; ctx.beginPath(); ctx.arc(e.x,e.y,rad+4,0,7); ctx.stroke(); ctx.restore(); }
+    if(pendId===id){ ctx.save(); ctx.strokeStyle="#ffb020"; ctx.lineWidth=3; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.arc(e.x,e.y,rad+5,0,7); ctx.stroke(); ctx.restore(); }
+  }
+  ctx.restore();
+}
+/* ---------- input: arrows, keys, tilt ---------- */
+const DIRS={u:[-1,0],d:[1,0],l:[0,-1],r:[0,1]};
+let hold=null, holdNext=0;
+function startHold(d){ ensureAudio(); hold=d; move(...DIRS[d]); holdNext=performance.now()+260; }
+function stopHold(d){ if(!d||hold===d) hold=null; }
+document.querySelectorAll("#pad button").forEach(b=>{ const d=b.dataset.d;
+  b.addEventListener("pointerdown",e=>{ e.preventDefault(); b.setPointerCapture&&b.setPointerCapture(e.pointerId); startHold(d); });
+  for(const ev of ["pointerup","pointercancel","lostpointercapture"]) b.addEventListener(ev,()=>stopHold(d)); });
+const KEYS={ArrowUp:"u",ArrowDown:"d",ArrowLeft:"l",ArrowRight:"r",w:"u",s:"d",a:"l",d:"r",W:"u",S:"d",A:"l",D:"r"};
+addEventListener("keydown",e=>{ if(e.repeat) return; const d=KEYS[e.key]; if(d){ e.preventDefault(); startHold(d); return; }
+  const k=e.key.toLowerCase(); if(k==="c") connect(); else if(k==="x") detach(); else if(k==="e") otherEnd(); else if(k==="m") detachM(); else if(k==="f") flick(); });
+addEventListener("keyup",e=>{ const d=KEYS[e.key]; if(d) stopHold(d); });
+let tiltOn=false, sx=0, sy=0, base=null, lastRaw=null, tiltNext=0;
+let TUNE={sens:22}; try{ const t=JSON.parse(localStorage.getItem("sb-tune")||"null"); if(t&&t.sens>=8&&t.sens<=40) TUNE.sens=t.sens; }catch(e){}
+function savedLevel(){ try{ const v=JSON.parse(localStorage.getItem("sb-level")||"null"); return v&&typeof v.x==="number"?v:null; }catch(e){ return null; } }
+function onOri(e){ if(e.gamma==null||e.beta==null) return;
+  const ang=(screen.orientation&&screen.orientation.angle)||window.orientation||0; let x=e.gamma, y=e.beta;
+  if(ang===90){x=e.beta; y=-e.gamma;} else if(ang===-90||ang===270){x=-e.beta; y=e.gamma;}
+  lastRaw={x,y}; if(!base) base=savedLevel()||{x,y};
+  sx=Math.max(-1,Math.min(1,(x-base.x)/TUNE.sens)); sy=Math.max(-1,Math.min(1,(y-base.y)/TUNE.sens)); }
+$("tiltBtn").onclick=async()=>{ ensureAudio();
+  if(!tiltOn){ try{ if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){ const p=await DeviceOrientationEvent.requestPermission(); if(p!=="granted"){ say("Tilt needs permission for motion and orientation."); return; } } }catch(e){}
+    if(!window._ori){ window._ori=1; addEventListener("deviceorientation",onOri); }
+    tiltOn=true; $("lvlBtn").style.display=""; say(savedLevel()?"Tilt on, using your saved level from Find your angle.":"Tilt on. Hold the phone how you like and press Set level.");
+    try{ const d=document.documentElement; if(!document.fullscreenElement&&d.requestFullscreen) await d.requestFullscreen(); if(screen.orientation&&screen.orientation.lock) await screen.orientation.lock("landscape"); }catch(e){}
+  } else { tiltOn=false; $("lvlBtn").style.display="none"; say("Tilt off."); }
+  $("tiltBtn").textContent="Tilt: "+(tiltOn?"on":"off"); $("tiltBtn").classList.toggle("ok",tiltOn); };
+$("lvlBtn").onclick=()=>{ if(lastRaw){ base={...lastRaw}; try{ localStorage.setItem("sb-level",JSON.stringify(base)); }catch(e){} say("Level saved: hold the phone like this to keep the Mball still."); } };
+function tick(now){
+  if(started&&!won) $("time").textContent=fmt(now-t0); else if(!started) $("time").textContent="0:00.0";
+  if(hold&&now>=holdNext){ move(...DIRS[hold]); holdNext=now+150; }
+  if(tiltOn&&!hold){ const ax=Math.abs(sx), ay=Math.abs(sy), m=Math.max(ax,ay);
+    if(m>.38&&now>=tiltNext){ const d=ax>ay?(sx>0?"r":"l"):(sy>0?"d":"u"); move(...DIRS[d]); tiltNext=now+(270-150*Math.min(1,(m-.38)/.62)); }
+    if(m<=.38) tiltNext=Math.min(tiltNext,now+60); }
+  draw(now); requestAnimationFrame(tick);
+}
+/* ---------- sound (Web Audio, made on the fly) ---------- */
+let ac=null, soundOn=true;
+function ensureAudio(){ if(ac) { if(ac.state==="suspended") ac.resume(); return; }
+  try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
+  try{ ac=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){}
+  try{ const a=new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="); a.play().catch(()=>{}); }catch(e){} }
+function tone(type,f0,f1,dur,vol,delay){ const T=ac.currentTime+(delay||0), o=ac.createOscillator(), g=ac.createGain(); o.type=type; o.frequency.setValueAtTime(f0,T); o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),T+dur);
+  g.gain.setValueAtTime(0.0001,T); g.gain.exponentialRampToValueAtTime(vol,T+.008); g.gain.exponentialRampToValueAtTime(0.0001,T+dur); o.connect(g).connect(ac.destination); o.start(T); o.stop(T+dur+.05); return o; }
+function noise(dur,freq,q,vol,delay,ftype){ const T=ac.currentTime+(delay||0), n=Math.floor(ac.sampleRate*dur), buf=ac.createBuffer(1,n,ac.sampleRate), d=buf.getChannelData(0); for(let i=0;i<n;i++) d[i]=Math.random()*2-1;
+  const s=ac.createBufferSource(); s.buffer=buf; const f=ac.createBiquadFilter(); f.type=ftype||"bandpass"; f.frequency.value=freq; f.Q.value=q; const g=ac.createGain();
+  g.gain.setValueAtTime(vol,T); g.gain.exponentialRampToValueAtTime(0.0001,T+dur); s.connect(f).connect(g).connect(ac.destination); s.start(T); return f; }
+function snd(k){ if(!soundOn||!ac) return;
+  if(k==="roll"){ tone("sine",150,90,.16,.35); noise(.14,240,1.2,.22); }
+  else if(k==="push"){ tone("sine",130,75,.2,.4); noise(.16,180,1,.3); tone("triangle",220,160,.06,.12); }
+  else if(k==="bump"){ tone("sine",120,95,.1,.25); noise(.04,900,2,.12); }
+  else if(k==="clunk"){ tone("square",520,500,.09,.12); tone("triangle",780,700,.12,.14); tone("sine",160,110,.15,.3); noise(.03,3500,3,.2,0,"highpass"); }
+  else if(k==="grind"){ const o=tone("sawtooth",95,70,.42,.18); const l=ac.createOscillator(), lg=ac.createGain(); l.frequency.value=23; lg.gain.value=30; l.connect(lg).connect(o.frequency); l.start(); l.stop(ac.currentTime+.45);
+    const f=noise(.4,900,4,.25); f.frequency.exponentialRampToValueAtTime(2600,ac.currentTime+.35); }
+  else if(k==="door"){ tone("sine",140,90,.18,.3); noise(.22,2200,1.5,.12,.03); }
+  else if(k==="zap"){ tone("sawtooth",2200,500,.16,.06); noise(.08,4000,2,.08); }
+  else if(k==="tick"){ tone("triangle",900,880,.04,.08); }
+  else if(k==="flick"){ tone("triangle",300,900,.12,.12); noise(.12,1500,1,.08); }
+  else if(k==="win"){ [523,659,784,1047].forEach((f,i)=>tone("triangle",f,f,.28,.18,i*.12)); tone("sine",262,262,.6,.2,.48); }
+}
+$("sndBtn").onclick=()=>{ ensureAudio(); soundOn=!soundOn; $("sndBtn").textContent="SOUND "+(soundOn?"ON":"OFF"); };
+$("conBtn").onclick=()=>{ ensureAudio(); connect(); };
+$("detBtn").onclick=()=>{ ensureAudio(); detach(); };
+$("endBtn").onclick=()=>{ ensureAudio(); otherEnd(); };
+$("detMBtn").onclick=()=>{ ensureAudio(); detachM(); };
+$("flickBtn").onclick=()=>{ ensureAudio(); flick(); };
+$("newBtn").onclick=()=>{ ensureAudio(); newGame(); };
+$("again").onclick=()=>newGame();
+$("helpBtn").onclick=()=>$("helpOv").classList.add("on");
+$("helpClose").onclick=()=>$("helpOv").classList.remove("on");
+addEventListener("resize",fit);
+build(); const bad=checkMazes(START.r,START.c);
+$("checkLine").textContent=bad?"Maze check: "+bad+" squares can't be reached (please tell Claude)":"Maze check: passed. Every square in all five areas can be reached, and you can always get back.";
+fit(); newGame();
+window.__sb={place:(id,r,c)=>{ents[id].r=r;ents[id].c=c;rebuildOcc();},setGroups:g=>{groups=g;},ents:()=>ents,groups:()=>groups,move,connect,detach,otherEnd,detachM,flick,grid:()=>grid,bad};
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
