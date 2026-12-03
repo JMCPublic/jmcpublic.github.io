@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Today's set · mock-up v0.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ec;--card:#fff;--ink:#16130f;--muted:#6f685d;--line:#e6e0d4;--accent:#e2552d;--org:#f07a1f;--good:#1f7a4a}
+*{box-sizing:border-box}body{margin:0;background:#2a2622;font:15px/1.45 Inter,system-ui,sans-serif;color:var(--ink)}
+header{color:#fff;text-align:center;padding:22px 14px 6px}header h1{font:900 22px Nunito;margin:0}header p{margin:6px auto 0;color:#cfc7ba;max-width:640px}
+.row{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;padding:18px 10px 40px}
+.col{width:375px}.lab{color:#fff;font:800 15px Nunito;margin:0 0 4px}.sub{color:#bdb4a6;font-size:13px;margin:0 0 10px;min-height:38px}
+.phone{background:var(--bg);border-radius:30px;border:8px solid #111;overflow:hidden;height:760px;position:relative}
+.top{display:flex;align-items:center;gap:8px;padding:14px 16px 6px;font:800 15px Nunito}.top img{width:26px;height:26px;border-radius:50%}
+.end{margin:6px 14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}
+.end h2{font:900 30px Nunito;margin:2px 0}.end .sq{font-size:20px;letter-spacing:2px}.end p{margin:4px 0;color:var(--muted);font-size:13px}
+.btns{display:flex;gap:8px;margin-top:10px}.btn{flex:1;border-radius:999px;padding:10px 6px;font:800 13.5px Nunito;border:2px solid var(--ink);background:#fff}.btn.p{background:var(--ink);color:#fff}
+/* ---- the strip ---- */
+.set{margin:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 12px 14px}
+.set .hd{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 8px}.set .hd b{font:900 16px Nunito}.set .hd span{font:800 13px Nunito;color:var(--accent)}
+.bar{height:6px;background:#eee7da;border-radius:9px;overflow:hidden;margin:0 2px 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f5a524,var(--accent));border-radius:9px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 4px}
+.g{text-align:center;position:relative;font:700 10.5px Nunito;color:var(--muted);text-decoration:none}
+.g img{width:46px;height:46px;border-radius:50%;display:block;margin:0 auto 3px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.g.done img{filter:grayscale(.85) opacity(.55)}.g.done .t{position:absolute;top:-2px;left:50%;margin-left:12px;width:19px;height:19px;border-radius:50%;background:var(--good);color:#fff;font-size:12px;line-height:19px;border:2px solid #fff}
+.g.here img{outline:3px solid var(--org);outline-offset:2px;filter:none}.g.next img{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--org),0 0 14px rgba(240,122,31,.7)}
+.g.next{color:var(--ink)}
+.nx{display:flex;align-items:center;gap:10px;margin-top:12px;background:#16130f;color:#fff;border-radius:14px;padding:9px 12px;text-decoration:none}
+.nx img{width:34px;height:34px;border-radius:50%}.nx div{flex:1;text-align:left}.nx small{display:block;color:#f5a524;font:800 11px Nunito;text-transform:uppercase;letter-spacing:.05em}.nx b{font:800 15px Nunito}.nx span{font:900 20px Nunito;color:#f5a524}
+.list{display:flex;flex-direction:column;gap:7px}.li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:7px 10px}
+.li img{width:32px;height:32px;border-radius:50%}.li b{flex:1;font:800 14px Nunito}.li span{font-size:12px;color:var(--muted)}.li.n{border-color:var(--org);box-shadow:0 0 0 2px rgba(240,122,31,.25)}
+.all{text-align:center;padding:6px 4px 2px}.all b{font:900 20px Nunito;display:block}.all p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.ad{position:absolute;left:14px;right:14px;bottom:12px;height:60px;border:1px dashed #cfc6b6;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#a99f8e;font-size:12px}
+.notes{max-width:840px;margin:0 auto 50px;color:#e9e3d8;padding:0 16px}.notes h3{font:800 17px Nunito;color:#fff}.notes li{margin:5px 0}
+</style></head><body>
+<header><h1>Today's set · mock-up v0.1</h1><p>The strip that sits on every game's end card, under the score and share buttons. Shown here on the Masterpiece end card. Tapping any icon opens that game.</p></header>
+<div class="row" id="row"></div>
+<div class="notes"><h3>How it behaves</h3><ul>
+<li>Shows the 10 home-page games in the <b>same order as the home page</b> at that moment (so the rotation still matters).</li>
+<li>A game counts as played when today's game is finished. This uses the scores already kept on the phone, so there's no sign-up and nothing new is stored.</li>
+<li><b>Up next</b> is the first unplayed game in home-page order. Tapping it goes straight into that game.</li>
+<li>When all 10 are done, the strip changes to a small celebration with a share line.</li>
+<li>No extra taps for anyone. Links and icons still go straight to each game.</li>
+<li>Stats: each tap counted as "set" with the from and to game, so we can see which games lead to which.</li></ul></div>
+<script>
+const G=[['Masterpiece','masterpiece'],['Aperture','aperture'],['Landmarks','landmarks'],['Point to the Region','region'],['Film Charades','charades'],['Natural Wonders','natural-wonders'],['Fictional a→z','fictional'],['Name That Classic','classic'],["What's That Noise?",'noise'],['When was that?','when']];
+const short={'Point to the Region':'Region','Film Charades':'Charades','Natural Wonders':'Wonders','Fictional a→z':'Fictional','Name That Classic':'Classic',"What's That Noise?":'Noise','When was that?':'When?'};
+const ic=k=>`/icons/${k}-192.png`;
+function end(){return `<div class="top"><img src="${ic('masterpiece')}" alt="">Masterpiece</div><div class="end"><p>Today's score</p><h2>16 / 20</h2><div class="sq">🟧🟧🟧🟧⬜</div><p>🔥 Streak: 4 days</p><div class="btns"><a class="btn p">Share score</a><a class="btn">Challenge a friend</a></div></div>`}
+function grid(done){const nxt=G.findIndex((g,i)=>i>0&&!done.includes(i));return `<div class="grid">${G.map((g,i)=>`<a class="g ${i===0?'here done':done.includes(i)?'done':''} ${i===nxt?'next':''}"><img src="${ic(g[1])}" alt="">${i===0||done.includes(i)?'<span class="t">✓</span>':''}${short[g[0]]||g[0]}</a>`).join('')}</div>`+(nxt>0?`<a class="nx"><img src="${ic(G[nxt][1])}" alt=""><div><small>Up next</small><b>${G[nxt][0]}</b></div><span>›</span></a>`:'')}
+function A(done){const n=done.length+1;return `<div class="set"><div class="hd"><b>Today's set</b><span>${n} of 10 played</span></div><div class="bar"><i style="width:${n*10}%"></i></div>${grid(done)}</div>`}
+function B(done){const left=G.map((g,i)=>[g,i]).filter(([g,i])=>i>0&&!done.includes(i)).slice(0,3);const n=done.length+1;
+ return `<div class="set"><div class="hd"><b>Play another today</b><span>${n} of 10 played</span></div><div class="bar"><i style="width:${n*10}%"></i></div><div class="list">${left.map(([g,i],j)=>`<div class="li ${j?'':'n'}"><img src="${ic(g[1])}" alt=""><b>${g[0]}</b><span>${j?'2 min':'Up next ›'}</span></div>`).join('')}</div><p style="text-align:center;margin:9px 0 0;font:800 13px Nunito;color:var(--accent)">See all 10 games ›</p></div>`}
+function C(){return `<div class="set"><div class="hd"><b>Today's set</b><span>10 of 10 played</span></div><div class="bar"><i style="width:100%"></i></div><div class="all"><b>🏆 All 10 done today!</b><p>That's the full set. New games at midnight.</p></div><div class="btns"><a class="btn p">Share my full set</a></div></div>`}
+const V=[['A · Icon grid (recommended)','All 10 games at a glance, played ones ticked and greyed, with a clear Up next button. 3 of 10 played.',A([2,5])],
+['B · Short list','Only the next three unplayed games, plus a link to all 10. Simpler, but you don’t see the whole set.',B([2,5])],
+['A · When all 10 are done','The strip turns into a small celebration and a share line, so finishing the set feels like a win.',C()]];
+document.getElementById('row').innerHTML=V.map(v=>`<div class="col"><p class="lab">${v[0]}</p><p class="sub">${v[1]}</p><div class="phone">${end()}${v[2]}<div class="ad">Ad space (unchanged)</div></div></div>`).join('');
+</script></body></html>
