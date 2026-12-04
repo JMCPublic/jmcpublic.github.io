@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#07070c">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Screwballs ColumnF v12</title>
+<link rel="manifest" href="/screwballs/columnF/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/screwballs/columnF/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="SB ColumnF">
+<script>/* Opened from the SB Column home-screen icon: always jump to the latest version (see /screwballs/columnF/latest.json). */
+(function(){var sa=window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches);if(!sa)return;if(document.referrer&&document.referrer.indexOf(location.host)>-1)return;
+fetch('/screwballs/columnF/latest.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var m=location.pathname.match(/\/screwballs\/columnF\/(v[0-9]+)\//);if(j&&j.v&&(!m||m[1]!==j.v))location.replace('/screwballs/columnF/'+j.v+'/')}).catch(function(){})})();</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#07070c;color:#e9e9f2;font-family:system-ui,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#app{position:fixed;inset:0;display:grid;grid-template-columns:minmax(140px,19%) 1fr minmax(160px,20%);box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#lp{padding:10px 8px 10px 10px;overflow:auto;display:flex;flex-direction:column;gap:7px;font-size:12.5px;line-height:1.35}
+#view{position:relative;overflow:hidden}
+#cv{position:absolute;left:0;top:0;display:block}
+#rp{padding:8px 10px 18px 6px;display:flex;flex-direction:column;overflow:hidden}
+#pad button.red{background:#ff2b4a;border-color:#ff8a9b;box-shadow:0 0 16px rgba(255,43,74,.8)}
+#pad button.green{background:#1fd760;border-color:#9bffbf;box-shadow:0 0 16px rgba(31,215,96,.8)}
+#pad button.final{animation:pls .5s ease-in-out 1}
+#pad button.pulse{animation:wave .6s ease-in-out 2 both}
+@keyframes wave{0%,55%,100%{background:#1b1b29;box-shadow:none;color:#fff}22%{background:#ffffff;color:#111;box-shadow:0 0 22px rgba(255,255,255,.9)}}
+@keyframes pls{0%,100%{background:#1b1b29;box-shadow:none}50%{background:#ffffff;color:#111;box-shadow:0 0 22px rgba(255,255,255,.9)}}
+#padWrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.word{font:400 17px Bungee,system-ui;letter-spacing:.5px}
+.card{background:#13131d;border:1px solid #26263a;border-radius:11px;padding:7px 9px}
+.card b{color:#fff}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin:0 2px 0 4px}
+.g{background:#2bd96b}.r{background:#ff4b4b}
+.btn{min-height:36px;border-radius:10px;border:2px solid #34344d;background:#1b1b29;color:#fff;font:800 11.5px system-ui;cursor:pointer;padding:0 6px;touch-action:none;letter-spacing:.3px}
+.btn:active{transform:scale(.96)}
+.btn.ok{border-color:#2bd96b;box-shadow:0 0 9px rgba(43,217,107,.55)}
+.btn.amber{border-color:#ffb020;box-shadow:0 0 9px rgba(255,176,32,.5)}
+.btn:disabled{opacity:.35;cursor:default}
+.lbtn{min-height:30px;font-size:11px}
+#pad{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,44px);gap:4px;justify-content:center}
+#pad button{border-radius:12px;font-size:17px;padding:0}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+#msg{min-height:34px;color:#cfd2ff}
+#time{font:700 20px ui-monospace,Menlo,monospace;color:#fff}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(5,5,10,.86);display:none;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+.ov.on{display:flex}
+.box{background:#14141f;border:2px solid #ff2bd6;box-shadow:0 0 18px rgba(255,43,214,.45);border-radius:16px;padding:16px 18px;max-width:640px;max-height:100%;overflow:auto;font-size:14px;line-height:1.45}
+.box h2{font:400 22px Bungee,system-ui;margin:0 0 8px}
+.box ul{margin:6px 0;padding-left:18px}
+.box .btn{min-height:44px;padding:0 18px;font-size:14px}
+#turn{position:fixed;inset:0;z-index:30;background:#07070c;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:30px}
+@media (orientation:portrait) and (max-width:700px){#turn{display:flex}}
+#ver{position:fixed;right:6px;bottom:3px;font:700 10px system-ui;color:rgba(160,160,190,.7);pointer-events:none;z-index:5}
+
+/* controls scale with the screen height so nothing overlaps on short phone screens (Safari / Messenger toolbars) */
+:root{--u:44px}
+#rp .btn{min-height:0;height:var(--u);font-size:calc(var(--u) * .27);line-height:1.05}
+#pad{grid-template-columns:repeat(3,calc(var(--u) * 1.08));grid-template-rows:repeat(3,var(--u))}
+#pad button{font-size:calc(var(--u) * .7)}
+#topGrp{margin-bottom:8px}#botGrp{margin-top:8px}
+body.short #app{grid-template-columns:minmax(118px,17%) 1fr minmax(150px,19%)}
+body.short #lp{gap:4px;font-size:11px;padding:6px 6px 6px 8px}
+body.short .card{padding:4px 7px;border-radius:9px}
+body.short .word{font-size:14px}
+body.short #time{font-size:15px}
+body.short .lbtn{min-height:26px;font-size:10px}
+
+/* tilt mode: no arrows, slim single column of buttons, bigger maze */
+body.tiltmode #app{grid-template-columns:minmax(118px,17%) 1fr 104px}
+body.tiltmode #pad{display:none}
+body.tiltmode #rp .bgrid{grid-template-columns:1fr}
+body.tiltmode #tiltBtn{grid-column:auto!important}
+body.tiltmode #rp .btn{font-size:calc(var(--u) * .25)}
+
+#padMid{display:flex;align-items:center;justify-content:center;font:400 calc(var(--u) * .62) Bungee,system-ui;color:#1fd760;opacity:0;pointer-events:none}
+#padMid.go,#goBig.go{animation:goFlash 1.1s ease-out forwards}
+@keyframes goFlash{0%{opacity:0;transform:scale(.4)}15%{opacity:1;transform:scale(1.25);text-shadow:0 0 18px rgba(31,215,96,.95)}35%{transform:scale(1)}100%{opacity:0;transform:scale(1.05)}}
+#goBig{position:absolute;left:0;right:0;top:50%;margin-top:-.6em;text-align:center;font:400 72px Bungee,system-ui;color:#1fd760;opacity:0;pointer-events:none;-webkit-text-stroke:2px #07070c}
+
+/* ghost arrows: the start-light show over the maze when tilt mode hides the real arrows */
+#ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,64px);gap:8px;pointer-events:none;z-index:3}
+body.tiltmode #ghost.on{display:grid}
+#ghost .g{display:flex;align-items:center;justify-content:center;border-radius:16px;background:rgba(20,20,32,.55);border:2px solid rgba(255,255,255,.35);color:rgba(255,255,255,.85);font-size:28px;font-weight:400;backdrop-filter:blur(2px)}
+#ghost .g.red{background:rgba(255,43,74,.8);border-color:#ff8a9b;box-shadow:0 0 18px rgba(255,43,74,.8)}
+#ghost .g.green{background:rgba(31,215,96,.8);border-color:#9bffbf;box-shadow:0 0 18px rgba(31,215,96,.8)}
+#ghost .g.pulse{animation:gwave .6s ease-in-out 2 both}
+#ghost .g.final{animation:gpls .5s ease-in-out 1}
+@keyframes gwave{0%,55%,100%{background:rgba(20,20,32,.55);box-shadow:none;color:rgba(255,255,255,.85)}22%{background:#fff;color:#111;box-shadow:0 0 24px rgba(255,255,255,.95)}}
+@keyframes gpls{0%,100%{background:rgba(20,20,32,.55);box-shadow:none}50%{background:#fff;color:#111;box-shadow:0 0 24px rgba(255,255,255,.95)}}
+#ghostMid{display:flex;align-items:center;justify-content:center;font:400 30px Bungee,system-ui;color:#1fd760;opacity:0;-webkit-text-stroke:1px #07070c}
+#ghostMid.go{animation:goFlash 1.1s ease-out forwards}
+#ghost.fade{transition:opacity .5s;opacity:0}
+
+/* slim tab: chevron, green digital clock with a sideways colon, and an LED seconds bar; the panel is a drawer that slides out over the maze */
+#app{grid-template-columns:44px 1fr minmax(160px,20%)!important}
+body.tiltmode #app{grid-template-columns:44px 1fr 104px!important}
+#tab{position:relative;background:linear-gradient(90deg,#12121b,#1b1b29);border-right:2px solid #ff2bd6;box-shadow:0 0 12px rgba(255,43,214,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;z-index:26;touch-action:manipulation}
+#chev{position:absolute;top:8px;left:0;right:0;text-align:center;font:900 22px system-ui;color:#ff8ae6;transition:transform .3s}
+#tab.open #chev{transform:scaleX(-1)}
+#tab.flash{animation:tabGlow .8s ease-in-out infinite}
+#startBtn{display:none;width:100%;margin:6px 0 2px;min-height:46px;border-radius:12px;border:2px solid #3dff8f;background:#0f2a1b;color:#3dff8f;font:900 18px system-ui;letter-spacing:2px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;animation:startGlow 1s ease-in-out infinite}
+#startBtn span{font:600 10px system-ui;letter-spacing:.5px;color:#9fdcb8;margin-top:1px}
+body.waitTab #startBtn{display:flex}
+@media (max-height:430px){ body.waitTab #msg{display:none} }
+@keyframes startGlow{0%,100%{box-shadow:0 0 6px rgba(61,255,143,.35)}50%{box-shadow:0 0 20px rgba(61,255,143,.9)}}
+#tab.flash #chev{animation:chevFlash .8s ease-in-out infinite;font-size:30px;color:#fff}
+@keyframes tabGlow{0%,100%{box-shadow:0 0 10px rgba(255,43,214,.5)}50%{box-shadow:0 0 26px #ff2bd6,0 0 6px #fff;background:#3a1435}}
+@keyframes chevFlash{0%,100%{opacity:.35;text-shadow:none}50%{opacity:1;text-shadow:0 0 12px #ff2bd6,0 0 4px #fff}}
+#clk{display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:-30px}
+#clk #tMin,#clk #tSec{font:700 23px/1 'Courier New',ui-monospace,monospace;color:#3dff8f;text-shadow:0 0 8px #3dff8f;letter-spacing:1px}
+#clk .dots{display:flex;gap:6px}#clk .dots i{width:5px;height:5px;border-radius:50%;background:#3dff8f;box-shadow:0 0 6px #3dff8f}
+#lbar{position:absolute;bottom:12px;display:flex;flex-direction:column-reverse;gap:3px}
+#lbar i{display:block;width:16px;height:5px;border-radius:2px;background:#123a22}
+#lbar i.on{background:#3dff8f;box-shadow:0 0 6px #3dff8f}
+#lp{position:fixed;left:44px;top:0;bottom:0;width:min(250px,42vw);z-index:25;background:rgba(10,10,16,.96);border-right:2px solid #ff2bd6;box-shadow:6px 0 18px rgba(0,0,0,.5);transform:translateX(-110%);transition:transform .35s ease;box-sizing:border-box;padding-top:max(10px,env(safe-area-inset-top))}
+#lp.open{transform:none}
+body.short #app{grid-template-columns:44px 1fr minmax(150px,19%)!important}
+body.short.tiltmode #app{grid-template-columns:44px 1fr 104px!important}
+
+/* tilt mode right margin: slim strip of round letter buttons (black on white) + sound meter; a white-on-black key pulls out */
+#rstrip{display:none}
+body.tiltmode #app{grid-template-columns:44px 1fr 62px!important}
+body.tiltmode #rp{padding:0;overflow:visible}
+body.tiltmode #rp > :not(#rstrip){display:none!important}
+body.tiltmode #rstrip{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:0;height:100%;box-sizing:border-box;padding:4px 0 8px;background:linear-gradient(270deg,#12121b,#1b1b29);border-left:2px solid #19e6ff;box-shadow:0 0 12px rgba(25,230,255,.45);position:relative}
+#rchev{flex:none;text-align:center;font:900 22px/1 system-ui;width:100%;padding:4px 0;color:#7fefff;cursor:pointer;transition:transform .3s}
+#rstrip.open #rchev{transform:scaleX(-1)}
+#rstrip .lb{flex:none;width:min(40px,9.6vh);height:min(40px,9.6vh);font-size:min(18px,4.4vh)!important;border-radius:50%;background:#fff;color:#111;border:3px solid #fff;font:900 18px system-ui;padding:0;cursor:pointer;touch-action:manipulation}
+#rstrip .lb:active{transform:scale(.92)}
+#rstrip .lb.ok{border-color:#2bd96b;box-shadow:0 0 10px rgba(43,217,107,.8)}
+#rstrip .lb.amber{border-color:#ffb020;box-shadow:0 0 10px rgba(255,176,32,.8)}
+#rstrip .lb:disabled{opacity:.35}
+#rstrip .dbl,#rkey .kdbl{flex:none;width:34px;height:12px;border-top:2px solid #bbb;border-bottom:2px solid #bbb;background:linear-gradient(#bbb,#bbb) center/100% 2px no-repeat;margin:4px 0}
+#meter{flex:none;position:relative;width:16px;height:min(64px,13vh);border:2px solid #ddd;border-radius:4px;overflow:hidden;cursor:pointer;margin-top:4px}
+#meter b{position:absolute;left:0;right:0;bottom:0;height:0;background:#2bd96b;transition:height .2s}
+#meter i{position:absolute;left:0;width:6px;height:2px;background:#ddd}
+#rkey{position:fixed;right:62px;top:0;bottom:0;width:min(270px,46vw);z-index:25;background:rgba(8,8,12,.97);color:#fff;border-left:2px solid #19e6ff;box-shadow:-6px 0 18px rgba(0,0,0,.5);transform:translateX(120%);transition:transform .35s ease;padding:10px 12px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:13px;overflow:auto}
+#rkey.open{transform:none}
+body:not(.tiltmode) #rkey{display:none}
+body.tiltmode #ver{right:auto;left:74px}
+#rkey .kr{display:flex;gap:10px;align-items:center}
+#rkey .kl{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;font:900 15px system-ui}
+#rkey small{color:#aab}
+#rkey .dg{display:inline-flex;align-items:center;gap:2px;margin-left:6px;color:#999}
+#rkey .dg i{display:inline-flex;width:12px;height:12px;border-radius:50%;align-items:center;justify-content:center;font:900 8px system-ui;font-style:normal}
+#rkey .dg .m{background:#ccd;color:#111}#rkey .dg .o{background:#2bd96b}#rkey .dg .o.tick{outline:2px dashed #ffb020;outline-offset:1px}#rkey .dg .q{background:none;border:1.5px solid #ffb020;color:#ffb020;width:11px;height:11px}
+#rkey .lv{display:flex;gap:5px;margin-top:5px}
+#rkey .lv button{font:800 11px system-ui;padding:5px 7px;border-radius:7px;background:#14141f;color:#fff;border:2px solid #444}
+#rkey .lv .g{border-color:#2bd96b}#rkey .lv .a{border-color:#ffb020}#rkey .lv .r{border-color:#ff4b4b}
+#rkey .lv button.on{background:#fff!important;color:#111!important}
+
+/* black outer margins: black | clock tab | border | maze | border | letter strip | black */
+#clk .cl{font:700 8px system-ui;letter-spacing:1.5px;color:#7fae8f}
+#app{padding-left:calc(22px + env(safe-area-inset-left))!important}
+#lp{left:calc(66px + env(safe-area-inset-left))!important}
+body.tiltmode #app{padding-right:calc(31px + env(safe-area-inset-right))!important}
+body.tiltmode #rkey{right:calc(93px + env(safe-area-inset-right))!important}
+#lp:not(.open){transform:translateX(calc(-100% - 120px))!important}
+#rkey:not(.open){transform:translateX(calc(100% + 160px))!important}
+html,body{background:#000}
+
+/* matching outer stripes: pink | clock | pink  and  blue | letters | blue */
+#tab{border-left:2px solid #ff2bd6!important;box-shadow:0 0 12px rgba(255,43,214,.5),inset 0 0 0 0 transparent}
+body.tiltmode #rstrip{border-right:2px solid #19e6ff!important}
+
+/* iPhone Safari: let one upward swipe happen so Safari tucks its bar away, then lock the page again */
+body.needSwipe,html.needSwipe{overflow:auto!important;touch-action:pan-y!important;height:auto!important}
+body.needSwipe{min-height:calc(100vh + 160px)}
+/* after the swipe the page stays scrolled down (Safari keeps its bar tucked away); the game itself is fixed to the screen */
+html.swiped{overflow:auto!important;height:auto!important}
+body.swiped{height:auto!important;min-height:calc(100vh + 160px);overflow:visible!important}
+#swipe{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(5,5,10,.9);color:#fff;text-align:center;touch-action:pan-y}
+body.needSwipe #swipe{display:flex}
+#swipe .arr{font:900 54px system-ui;color:#19e6ff;text-shadow:0 0 14px #19e6ff;animation:sw 1.1s ease-in-out infinite}
+@keyframes sw{0%,100%{transform:translateY(14px);opacity:.5}50%{transform:translateY(-14px);opacity:1}}
+#swipe .t{font:400 24px Bungee,system-ui}
+#swipe .s{font-size:13px;color:#aab}
+
+/* splash: choose Tilt or Arrows, with an optional How to play */
+#splash,#explain{position:fixed;inset:0;z-index:44;display:none;align-items:center;justify-content:center;background:rgba(5,5,10,.93);padding:10px 14px;box-sizing:border-box}
+#splash.on,#explain.on{display:flex}
+#pauseOv{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;text-align:center;background:rgba(5,5,10,.9);color:#eee;font:16px system-ui;cursor:pointer}
+#pauseOv.on{display:flex}
+#sndOv{position:fixed;inset:0;z-index:55;display:none;align-items:center;justify-content:center;background:rgba(5,5,10,.93);padding:10px}
+#sndOv.on{display:flex}
+#sndOv .sprof.on{border-color:#3dff8f;box-shadow:0 0 14px rgba(61,255,143,.55)}
+#sndOv .sprof[data-p=neon] b{color:#ff8ae6}#sndOv .sprof[data-p=nursery] b{color:#9fe8ff}
+#sndOv .svol button{min-width:70px;min-height:36px;border-radius:10px;border:2px solid #444a5a;background:#161622;color:#eee;font:700 13px system-ui;cursor:pointer}
+#sndOv .svol button.on{border-color:#3dff8f;color:#3dff8f;box-shadow:0 0 10px rgba(61,255,143,.5)}
+#explain{z-index:46}
+.sp{max-width:720px;width:100%;max-height:100%;overflow:auto;background:#12121b;border:2px solid #ff2bd6;box-shadow:0 0 18px rgba(255,43,214,.45),inset 0 0 0 2px #07070c,0 0 0 4px #19e6ff55;border-radius:16px;padding:14px 16px;box-sizing:border-box;color:#e9e9f2;text-align:center}
+.sp .sh{display:flex;align-items:center;justify-content:center;gap:12px}
+.sp .ball{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#c7ccd4 45%,#5d636e);color:#1d2230;font:900 24px system-ui;display:flex;align-items:center;justify-content:center}
+.sp .ttl{font:400 26px Bungee,system-ui;letter-spacing:1px}
+.sp .sub{font-size:12px;color:#9aa;text-align:left}
+.sp .mis{margin:8px 0 4px;font-size:14px}
+.sp .ch{margin:6px 0;font-weight:800;color:#cfd2ff}
+.sp .opts{display:flex;gap:10px;justify-content:center}
+.sp .opt{flex:1;max-width:300px;display:flex;flex-direction:column;gap:3px;align-items:center;padding:10px 12px;border-radius:14px;background:#1b1b29;border:2px solid #34344d;color:#fff;cursor:pointer;touch-action:manipulation}
+.sp .opt b{font:400 18px Bungee,system-ui}
+.sp .opt span{font-size:12px;color:#aab}
+#chooseTilt{border-color:#2bd96b;box-shadow:0 0 12px rgba(43,217,107,.45)}
+#chooseTilt:disabled{opacity:.4;box-shadow:none}
+.sp .ex{margin-top:10px;background:none;border:none;color:#19e6ff;font:700 14px system-ui;text-decoration:underline;cursor:pointer}
+.ex2{text-align:left}
+.ex2 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 10px;font-size:12.5px;line-height:1.4}
+.ex2 h4{margin:0 0 4px;font-size:14px;color:#ff8ae6}
+.ex2 p{margin:0 0 6px}
+.ex2 .k{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#fff;color:#111;align-items:center;justify-content:center;font-size:11px}
+@media (max-height:360px){ .sp{padding:10px 12px} .sp .ttl{font-size:21px} .sp .ball{width:34px;height:34px;font-size:19px} .ex2 .cols{font-size:11.5px} }
+</style>
+</head>
+<body>
+<div id="pwg" style="position:fixed;inset:0;z-index:100;background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:system-ui,sans-serif;padding:24px;text-align:center">
+  <div style="font:400 30px Bungee,system-ui,sans-serif">SCREWBALLS</div>
+  <div style="color:#aaa;font-size:14px">Private test version · Column v1</div>
+  <form id="pwf" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><label for="pwi" style="position:absolute;left:-9999px">Password</label><input id="pwi" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Password" style="-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:manipulation;min-height:46px;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid #444;background:#1c1c1c;color:#fff;width:220px"><button style="min-height:46px;padding:0 20px;border-radius:12px;border:0;background:#fff;color:#111;font:800 16px system-ui,sans-serif">Enter</button></form>
+  <div id="pwm" role="status" style="color:#ff9a9a;font-size:13px;min-height:18px"></div>
+</div>
+<script>
+/* Screwballs testers' password (PBKDF2-SHA256, 150,000 rounds); only the scrambled code is in this file. Remembered on this device after the first time. */
+(()=>{const HASH='62f7ab5170f7ac403a872ceada42789f4086533b05b5f28474107ec441d6ab1b',K='tmg-screwballs-ok',g=document.getElementById('pwg');
+let ok=null;try{ok=localStorage.getItem(K)}catch(e){} if(ok===HASH){g.remove();return}
+async function code(pw){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode('tmg-stats-2026'),iterations:150000},k,256);
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+document.getElementById('pwf').onsubmit=async e=>{e.preventDefault();const i=document.getElementById('pwi'),m=document.getElementById('pwm');m.textContent='Checking…';
+  const v=i.value,t=v.trim(),q=t.replace(/[\u2018\u2019\u201B\u2032]/g,"'").replace(/[\u201C\u201D\u201E\u2033]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u2026/g,'...'),f=q?(q[0]===q[0].toUpperCase()?q[0].toLowerCase():q[0].toUpperCase())+q.slice(1):q;let c='';for(const x of [...new Set([v,t,q,f])]){if(!x)continue;c=await code(x);if(c===HASH)break}if(c===HASH){try{localStorage.setItem(K,HASH)}catch(err){}g.remove();return}
+  i.value='';m.textContent='That’s not right. Please try again.'}})();
+</script>
+<div id="app">
+  <div id="tab" title="Show / hide the panel"><div id="chev">›</div><div id="clk"><div class="cl">MIN</div><div id="tMin">00</div><div class="dots"><i></i><i></i></div><div id="tSec">00</div><div class="cl">SEC</div></div><div id="lbar"></div></div>
+  <aside id="lp">
+    <div class="word">SCREWBALLS</div>
+    <div class="small" style="opacity:.7;margin-top:-6px">Foundation · v12</div>
+    <div class="card"><b>Mission:</b> sort the balls. All <span class="dot g" style="margin-left:2px"></span>green in one storage, all <span class="dot r" style="margin-left:2px"></span>red in the other.</div>
+    <div class="card" id="counts" style="white-space:nowrap;font-size:12px"></div>
+    <div class="card"><div>Time <span id="time">0:00.0</span></div><div>Best <b id="best">–</b></div><div>In: <b id="where">Centre</b></div></div>
+    <div class="row"><button class="btn lbtn" id="tiltBtn">Tilt: off</button><button class="btn lbtn" id="helpBtn">How to play</button><button class="btn lbtn ok" id="newBtn">New game</button><button class="btn lbtn" id="lvlBtn" style="display:none">Set level</button></div>
+    <button class="btn" id="startBtn">▶ START<span>closes this panel</span></button>
+    <div id="msg"></div>
+  </aside>
+  <main id="view"><canvas id="cv"></canvas><div id="goBig">GO</div><div id="ghost"><span></span><b class="g" data-g="u">▲</b><span></span><b class="g" data-g="l">◀</b><span id="ghostMid">GO</span><b class="g" data-g="r">▶</b><span></span><b class="g" data-g="d">▼</b><span></span></div></main>
+  <aside id="rp">
+    <div id="rstrip">
+      <div id="rchev" title="Show / hide the key">‹</div>
+      <button class="lb" data-for="flickBtn" aria-label="Flick Flack">F</button>
+      <button class="lb" data-for="conBtn" aria-label="Connect">C</button>
+      <div class="dbl"></div>
+      <button class="lb" data-for="detBtn" aria-label="Detach">D</button>
+      <button class="lb" data-for="endBtn" aria-label="Other end">O</button>
+      <button class="lb" data-for="detMBtn" aria-label="Mball detach">M</button>
+      <button class="lb" data-for="sndBtn" aria-label="Sound">S</button>
+      <div id="meter" title="Sound level"><b></b><i style="bottom:33%"></i><i style="bottom:66%"></i></div>
+    </div>
+    <div class="bgrid" id="topGrp">
+      <button class="btn" id="endBtn" title="Key: E" disabled>OTHER END</button>
+      <button class="btn" id="sndBtn">SOUND ON</button>
+      <button class="btn" id="detMBtn" title="Key: M">DETACH M</button>
+      <button class="btn" id="flickBtn" title="Key: F">FLICK FLACK</button>
+    </div>
+    <div id="padWrap"><div id="pad">
+      <span></span><button class="btn" data-d="u" aria-label="Up">▲</button><span></span>
+      <button class="btn" data-d="l" aria-label="Left">◀</button><span id="padMid">GO</span><button class="btn" data-d="r" aria-label="Right">▶</button>
+      <span></span><button class="btn" data-d="d" aria-label="Down">▼</button><span></span>
+    </div></div>
+    <div class="bgrid" id="botGrp">
+      <button class="btn" id="conBtn" title="Key: C">CONNECT</button>
+      <button class="btn" id="detBtn" title="Key: X">DETACH</button>
+    </div>
+  </aside>
+</div>
+<div id="rkey">
+  <div class="kr"><span class="kl">F</span><div><b>Flick Flack</b><br><small>Swap the Mball to the other end of the chain</small></div></div>
+  <div class="kr"><span class="kl">C</span><div><b>Connect</b><br><small>Join the ball next to your chain</small></div></div>
+  <div class="kdbl"></div>
+  <div class="kr"><span class="kl">D</span><div><b>Detach</b> <span class="dg"><i class="m">M</i>–<i class="o"></i>–<i class="o tick"></i></span><br><small>Drop the end ball (press twice)</small></div></div>
+  <div class="kr"><span class="kl">O</span><div><b>Other End</b> <span class="dg"><i class="q">?</i>–<i class="m">M</i>–<i class="q">?</i></span><br><small>Pick which end comes off</small></div></div>
+  <div class="kr"><span class="kl">M</span><div><b>Mball detach</b> <span class="dg"><i class="m">M</i>–[<i class="o"></i>–<i class="o"></i>–<i class="o"></i>]</span><br><small>Mball leaves, the row stays parked</small></div></div>
+  <div class="kr"><span class="kl">S</span><div><b>Sound</b><div class="lv"><button data-l="0" class="g">LOW</button><button data-l="1" class="a">MED</button><button data-l="2" class="r">HIGH</button><button data-l="3" class="x">OFF</button></div></div></div>
+</div>
+<div class="ov" id="helpOv"><div class="box">
+  <h2>How to play</h2>
+  <p><b>Mission:</b> both storage areas (two rows deep) start with 2 green and 2 red balls, mixed up. Get all the greens into one storage area and all the reds into the other. The clock starts on your first move.</p>
+  <ul>
+    <li><b>Move:</b> arrows (hold to keep rolling), arrow keys or WASD, or tilt your phone (Tilt: on).</li>
+    <li><b>Doors are one way</b> and swap sides each level, so you always have to cross the maze: going down, you come in at the top-left and leave at the bottom-right, then the next maze the other way round. The arrow on each door shows which way. You arrive standing in the door, then find your own way through the maze. <b>Door mats:</b> with tilt on, rolling onto the mat in front of a door stops you for a moment, so you can choose to go through. <b>Backing out:</b> while any ball of your chain is still in a doorway, the whole chain can reverse back through it. Once the whole chain is through, the door shuts behind you (the Mball on its own can never go back the wrong way).</li>
+    <li><b>Push</b> a loose ball, a parked row, or a whole line of them by rolling into it: everything in front moves together if the far one has room. Pushing never connects you.</li>
+    <li><b>CONNECT</b> joins the ball next to the end of your chain, exactly where it is. Press again to join the next one. The ball that will join glows green.</li>
+    <li><b>DETACH</b> works in two presses: the first shows which end ball will go, <b>OTHER END</b> swaps to the other end, the second press drops it.</li>
+    <li><b>DETACH M</b> slips the Mball out. The balls stay joined together as a parked row; come back and CONNECT to its end ball to pick the whole row up again.</li>
+    <li><b>FLICK FLACK</b> swaps the Mball to the other end of the chain. Nothing else ever flips it.</li>
+    <li>The Mball does the driving: it goes where you press and the balls trail behind it round corners. If a joined ball is straight in front of it, the Mball pushes the chain instead. <b>Steering:</b> while you're pushing, left and right steer the front ball (engine at the back); while you're pulling, the Mball steers. <b>Reverse:</b> press a way the Mball can't go but the far end of the chain can, and the whole chain backs up along its own path, like a train.</li>
+    <li>Frames are neon pink until you've been in a maze, then they zap blue.</li>
+  </ul>
+  <p class="small" id="checkLine"></p>
+  <p class="small">Keys: C connect · X detach · E other end · M detach Mball · F flick flack</p>
+  <p class="small"><b>New in v43:</b> doors sit in the black gap between mazes so the neon frames run unbroken; sharper arrows. <b>v42:</b> a second pink stripe outside the clock and a second blue stripe outside the letters. <b>v41:</b> black margins outside the clock tab and the letter strip; tiny MIN and SEC on the clock. <b>v40:</b> a third line between C and D for a clearer gap. <b>v39:</b> tilt mode right margin: a slim strip of letter buttons (F C / D O M S) with a sound meter, and a key that pulls out. <b>v38:</b> left panel row reads Tilt, How to play, New game. <b>v37:</b> New game moved into the left panel. <b>v36:</b> more maze: the left panel slides away at GO into a slim tab with a green digital clock and an LED seconds bar; tap the tab to pull the panel out. <b>v35:</b> sound back to a proper level (LOW is half the old volume, HIGH is full), and the password box takes typing on iPhone. <b>v34:</b> SB Column home-screen app: Share, then Add to Home Screen, for full screen with no Safari bar; it always opens the latest version. <b>v33:</b> smooth rolling (tilt and held arrows), sound levels LOW/MED/HIGH/OFF, update button when a newer version is out. <b>v32:</b> doors are half the height and sit flush between the two frame borders. <b>v31:</b> typing the password works (game shortcuts ignore the password box). <b>v30:</b> with tilt on, the start lights play on ghost arrows over the maze. <b>v29:</b> every area has its own tune and instrument: Storage 1 marimba, Top deep bells with reverb, Centre bells, Bottom Hammond organ, Storage 2 steel drum. <b>v28:</b> GO flashes up in the middle of the arrows after the start lights. <b>v27:</b> each maze has its own instrument (Top: deep with reverb, Centre: bells, Bottom: Hammond organ); quieter harps with six different strums each; harps in every maze. <b>v26:</b> Harps fixed: only two-square stubs, marked with a white dot. <b>v25:</b> Harps: roll into a small pillar and it plays a harp strum that harmonises with the tune; every harp is different. <b>v24:</b> with the Mball in the middle of a chain, turns are led by the end that was in front. <b>v23:</b> the music: 4-phrase tunes over chord progressions, a new tune for each ball you connect, deeper the more balls you move, doors harmonise. <b>v22:</b> a harmonic chord every time a ball goes through a door (rising going up, falling going down). <b>v21:</b> the Screwballs tune: each step plays the next note of a six-note motif. <b>v20:</b> arrow keys work straight after the start lights (click the game once if it is inside a preview). <b>v19:</b> metallic rolling sound. <b>v18:</b> with tilt on, the arrows hide and the maze gets bigger. <b>v17:</b> controls shrink to fit short phone screens, so nothing overlaps. <b>v16:</b> one final pulse after the wave. <b>v15:</b> Mexican wave round the arrows. <b>v14:</b> quicker pulse. <b>v13:</b> start lights a quarter of a second each. <b>v12:</b> half a second. <b>v11:</b> start lights: the arrows light up red, then green, then pulse white, and you go. <b>v10:</b> Connect and Detach just above New Game, arrows centred between. <b>v9:</b> buttons grouped round the arrows. <b>v8:</b> arrows in the middle. <b>v7:</b> when pushing, the front ball steers. <b>v6:</b> chains reverse like a train. <b>v5:</b> a chain still in a doorway can back out. <b>v4:</b> push a whole line of balls in one go. <b>v3:</b> doors follow Jonathan's sketch (they alternate sides), and the Mball always does the driving. <b>v2:</b> storage areas two rows deep.</p>
+  <p class="small"><b>Coming next (v3+):</b> bombs and crates on the doors, the Power Ball chaser, countdown timer, yellow and blue balls with random missions.</p>
+  <button class="btn ok" id="helpClose">Got it</button>
+</div></div>
+<div class="ov" id="winOv"><div class="box" style="text-align:center;border-color:#19e6ff;box-shadow:0 0 18px rgba(25,230,255,.5)">
+  <h2>Sorted!</h2><p id="winTxt"></p><button class="btn ok" id="again">Play again</button>
+</div></div>
+<div id="splash" class="on">
+  <div class="sp">
+    <div class="sh"><div class="ball">M</div><div><div class="ttl">SCREWBALLS</div><div class="sub">Column · Foundation · <b id="spVer" style="color:#3dff8f">v12</b></div></div></div>
+    <div class="mis">Sort the balls: all <span class="dot g"></span>greens into one storage area, all <span class="dot r"></span>reds into the other.</div>
+    <div class="ch">How do you want to play?</div>
+    <div class="opts">
+      <button id="chooseTilt" class="opt"><b>⟲ TILT</b><span>Roll the ball by tilting your phone</span></button>
+      <button id="chooseArrows" class="opt"><b>✥ ARROWS</b><span>Use the on-screen arrows</span></button>
+    </div>
+    <button id="openExplain" class="ex">New here? How to play</button>
+    <div id="oneTip" style="font-size:11px;opacity:.6;margin-top:8px;text-align:center">Feels slow or jerky? Close any other Screwballs tabs or the home-screen app first, then reopen.</div>
+  </div>
+</div>
+<div id="explain">
+  <div class="sp ex2">
+    <div class="ttl" style="font-size:20px">How to play</div>
+    <div class="cols">
+      <div><h4>Left side</h4>
+        <p><b class="k">›</b> Tap the tab to slide out the panel: the mission, how many balls are in each store, and the <b>Tilt</b>, <b>How to play</b> and <b>New game</b> buttons. Tap again to tuck it away.</p>
+        <p>The <b style="color:#3dff8f">green clock</b> shows minutes and seconds. The bar under it fills up over every minute.</p></div>
+      <div><h4>Right side</h4>
+        <p><b>Arrows:</b> the pad moves the Mball (hold to keep rolling). Connect, Detach, Detach M, Flick Flack, Other end and Sound sit around it.</p>
+        <p><b>Tilt:</b> the letters <b class="k">F</b> Flick Flack, <b class="k">C</b> Connect, <b class="k">D</b> Detach, <b class="k">O</b> Other end, <b class="k">M</b> Mball detach, <b class="k">S</b> Sound (style and volume). The meter shows the sound level; <b class="k">‹</b> opens a key.</p></div>
+      <div><h4>Moving</h4>
+        <p>Doors only go one way: follow the arrow on the door. With tilt, the <b>mat</b> in front of a door stops you so you can go through.</p>
+        <p>Roll into balls to push them, <b>Connect</b> to pull them along. The white-dot stubs are <b>Harps</b>: roll into one and listen.</p></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center"><button id="toMap" class="opt" style="max-width:220px;margin:0"><b>See the map ›</b><span>Where everything is</span></button><button id="closeExplain" class="opt" style="max-width:220px;margin:0"><b>Got it</b><span>Back to the game</span></button></div>
+  </div>
+  <div class="sp ex2" id="exMap" style="display:none;text-align:center">
+    <div class="ttl" style="font-size:18px;margin-bottom:2px">The map</div><div style="font-size:11px;color:#aab;margin-bottom:4px">Doors go one way: follow the arrows.</div>
+    <canvas id="mapCv" style="display:block;margin:0 auto"></canvas>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:6px"><button id="mapBack" class="opt" style="max-width:180px;margin:0;padding:6px"><b>‹ How to play</b></button><button id="mapClose" class="opt" style="max-width:180px;margin:0;padding:6px"><b>Got it</b></button><button id="tourAgain" class="opt" style="max-width:180px;margin:0;padding:6px"><b>Show the tour</b><span>next game</span></button></div>
+  </div>
+</div>
+<div id="sndOv"><div class="sp" style="max-width:560px;text-align:center">
+  <div class="ttl" style="font-size:20px;margin-bottom:6px">Sound</div>
+  <div class="opts" style="margin-bottom:10px">
+    <button class="opt sprof" data-p="neon"><b>NEON TENSION</b><span>Dark synths, deep bass, a heartbeat that quickens as you move more balls</span></button>
+    <button class="opt sprof" data-p="nursery"><b>NURSERY CALM</b><span>Bright bells, marimba and steel drum, gentle and happy</span></button>
+  </div>
+  <div class="small" style="margin-bottom:6px;opacity:.8">Volume</div>
+  <div class="lv svol" style="display:flex;gap:8px;justify-content:center;margin-bottom:12px"><button data-l="0">LOW</button><button data-l="1">MED</button><button data-l="2">HIGH</button><button data-l="3">NO SOUND</button></div>
+  <button id="sndDone" class="opt" style="max-width:200px;margin:0 auto"><b>Done</b></button>
+</div></div>
+<div id="pauseOv"><div><div style="font:900 24px system-ui;color:#3dff8f;margin-bottom:8px">Paused</div><div>Tap to carry on</div><div style="font-size:12px;color:#99a;margin-top:10px">The game sleeps whenever it is not on screen.</div></div></div>
+<div id="swipe"><div class="arr">⇡</div><div class="t">Swipe up for full screen</div><div class="s">or tap to play with the Safari bar</div></div>
+<div id="turn"><div style="font:400 26px Bungee,system-ui">Turn sideways</div><div style="color:#aab">Screwballs plays in landscape.</div></div>
+<div id="ver">ColumnF v12</div><button class="btn ok" id="updBtn" style="display:none;position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:40;min-height:38px;padding:0 16px">New version — tap to update</button>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+/* ---------- the world: Storage 1 / Top / Centre / Bottom / Storage 2 ---------- */
+const W=21, ROWS=37, SEP=[0,3,13,23,33,36], DOORROWS=[3,13,23,33], DL=3, DR=17;
+const AREAS=[{n:"Storage 1",r0:1,r1:2,st:true},{n:"Top",r0:4,r1:12},{n:"Centre",r0:14,r1:22},{n:"Bottom",r0:24,r1:32},{n:"Storage 2",r0:34,r1:35,st:true}];
+const PINK="#ff2bd6", BLUE="#19e6ff";
+let grid, doors, mats={};               // grid[r][c]: 0 floor, 1 wall, 2 door; doors[key]=+1 (down) / -1 (up)
+const K=(r,c)=>r*W+c;
+function rng(seed){ return ()=>{ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }; }
+function build(){
+  const R=rng(20261202);
+  grid=[]; for(let r=0;r<ROWS;r++){ grid.push(new Array(W).fill(1)); }
+  doors={};
+  // storage rows: fully open
+  for(const a of AREAS) if(a.st) for(let r=a.r0;r<=a.r1;r++) for(let c=1;c<W-1;c++) grid[r][c]=0;
+  // mazes: recursive backtracker on a 21 x 11 local grid, then a few extra openings for loops
+  for(const a of AREAS){ if(a.st) continue;
+    const L=[]; for(let r=0;r<11;r++) L.push(new Array(W).fill(1));
+    const st=[[1,1]]; L[1][1]=0;
+    while(st.length){ const [r,c]=st[st.length-1];
+      const nb=[[0,2],[0,-2],[2,0],[-2,0]].map(([dr,dc])=>[r+dr,c+dc,dr,dc]).filter(([nr,nc])=>nr>0&&nr<10&&nc>0&&nc<W-1&&L[nr][nc]===1);
+      if(!nb.length){ st.pop(); continue; }
+      const [nr,nc,dr,dc]=nb[Math.floor(R()*nb.length)]; L[r+dr/2][c+dc/2]=0; L[nr][nc]=0; st.push([nr,nc]); }
+    for(let r=1;r<10;r++) for(let c=1;c<W-1;c++){ if(L[r][c]===1&&((r%2===1&&c%2===0)||(r%2===0&&c%2===1))&&R()<.06) L[r][c]=0; }
+    for(let lr=1;lr<10;lr++) for(let c=1;c<W-1;c++) grid[a.r0+lr-1][c]=L[lr][c];
+  }
+  // doors in every inner wall row: left ones go down, right ones go up (in above = out below)
+  // Harps in every maze: leave a two-square stub standing at the top and bottom edge (only opens walls, never closes any)
+  for(const ar of AREAS){ if(ar.st) continue;
+    for(const edge of ["top","bottom"]){
+      for(const c of [10,8,12,6,14,4,16]){
+        const r1=edge==="top"?ar.r0:ar.r1-1, r2=r1+1, beyond=edge==="top"?r2+1:r1-1;
+        if(grid[r1][c]!==1||grid[r2][c]!==1) continue;
+        // open the squares around the stub so it stands on its own
+        const around=[[r1,c-1],[r1,c+1],[r2,c-1],[r2,c+1],[beyond,c]];
+        around.forEach(([r,cc])=>{ if(r>=ar.r0&&r<=ar.r1&&cc>0&&cc<W-1) grid[r][cc]=0; });
+        break; } } }
+  // doors as Jonathan's sketch: they alternate, so going down you enter top-left and leave bottom-right (and so on): you always have to cross the maze
+  DOORROWS.forEach((r,i)=>{ const d=i%2===0?1:-1; grid[r][DL]=2; doors[K(r,DL)]=d; grid[r][DR]=2; doors[K(r,DR)]=-d; });
+  mats={}; for(const r of DOORROWS) for(const c of [DL,DR]){ const d=doors[K(r,c)], mr=r-d; if(grid[mr]&&grid[mr][c]===0) mats[K(mr,c)]=K(r,c); }
+}
+let harpAt={}, harpN=0; const harpT={}, harpLast={};
+function findHarps(){ harpAt={}; harpN=0; const seen=new Set();
+  const inner=(r,c)=>r>=0&&r<ROWS&&c>0&&c<W-1&&!SEP.includes(r)&&grid[r][c]===1;
+  for(let r=0;r<ROWS;r++) for(let c=1;c<W-1;c++){ if(!inner(r,c)||seen.has(K(r,c))) continue;
+    const comp=[], q=[[r,c]]; seen.add(K(r,c));
+    while(q.length){ const [a,b]=q.shift(); comp.push(K(a,b)); for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){ const x=a+dr,y=b+dc; if(inner(x,y)&&!seen.has(K(x,y))){ seen.add(K(x,y)); q.push([x,y]); } } }
+    if(comp.length===2&&Math.abs(comp[0]-comp[1])===W){ comp.forEach(k=>harpAt[k]=harpN); harpN++; } } }
+function passable(fr,fc,tr,tc){
+  if(tr<0||tr>=ROWS||tc<0||tc>=W) return false;
+  const t=grid[tr][tc]; if(t===1) return false;
+  const dr=tr-fr, dc=tc-fc;
+  if(t===2&&!(dc===0&&dr===doors[K(tr,tc)])) return false;
+  if(grid[fr][fc]===2&&!(dc===0&&dr===doors[K(fr,fc)])) return false;
+  return true;
+}
+function areaOf(r){ for(let i=0;i<AREAS.length;i++) if(r>=AREAS[i].r0&&r<=AREAS[i].r1) return i; return -1; }
+/* every floor square can be reached from the start, and the start from every square (doors one way) */
+function checkMazes(sr,sc){
+  const bfs=(rev)=>{ const seen=new Set([K(sr,sc)]), q=[[sr,sc]];
+    while(q.length){ const [r,c]=q.shift();
+      for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nr=r+dr, nc=c+dc; if(nr<0||nr>=ROWS||nc<0||nc>=W) continue;
+        const ok=rev?passable(nr,nc,r,c):passable(r,c,nr,nc); if(ok&&!seen.has(K(nr,nc))){ seen.add(K(nr,nc)); q.push([nr,nc]); } } }
+    return seen; };
+  const f=bfs(false), b=bfs(true); let bad=0;
+  for(let r=0;r<ROWS;r++) for(let c=0;c<W;c++) if(grid[r][c]!==1&&!(f.has(K(r,c))&&b.has(K(r,c)))) bad++;
+  return bad;
+}
+/* ---------- balls, chain and groups ---------- */
+let lastLead=null, drive="pull", ents, groups, occ, visited, pending, started, t0, elapsed, won, curArea;
+const START={r:18,c:9};
+function newGame(){
+  ents={ M:{r:START.r,c:START.c,col:"M"} }; groups=[["M"]];
+  let n=0;
+  for(const row of [1,35]){
+    const cols=[6,8,10,12,14].sort(()=>Math.random()-.5).slice(0,4).sort((a,b)=>a-b);
+    const cl=["G","G","R","R"].sort(()=>Math.random()-.5);
+    cols.forEach((c,i)=>{ const id="b"+(n++); ents[id]={r:row,c,col:cl[i]}; groups.push([id]); });
+  }
+  for(const id in ents){ const e=ents[id]; const p=px(e.r,e.c); e.fx=e.x=p.x; e.fy=e.y=p.y; e.t=0; e.spin=0; }
+  rebuildOcc(); drive="pull"; visited=new Set([2]); pending=null; started=false; elapsed=0; won=false; curArea=2;
+  $("winOv").classList.remove("on"); updateUI(); camSnap=true; if(document.body.classList.contains("needSwipe")||splashPending) holdIntro=true; else askTab();
+}
+/* start-of-game light sequence: up, right, down, left in red, then in green, then all arrows pulse white: go */
+let intro=false, introTimers=[], holdIntro=false, splashPending=true, waitTab=false, tabTimer=0;
+/* before the start lights: panel stays out, a short pause, then the chevron flashes; tapping it tucks the panel in and the lights begin */
+function askTab(){ introTimers.forEach(clearTimeout); introTimers=[]; panY=null; document.body.classList.remove("waitTab"); intro=true; waitTab=true; drawer(true); $("tab").classList.remove("flash");
+  say("Ready when you are."); clearTimeout(tabTimer); tabTimer=setTimeout(()=>{ if(!waitTab) return; $("tab").classList.add("flash"); document.body.classList.add("waitTab");
+    const tap=(window.matchMedia&&matchMedia("(pointer:coarse)").matches)?"Tap":"Click"; say(tap+" START to begin."); },900); }
+function tabGo(){ waitTab=false; clearTimeout(tabTimer); $("tab").classList.remove("flash"); document.body.classList.remove("waitTab"); drawer(false);
+  if(panned){ introTimers.push(setTimeout(startIntro,450)); return; }
+  /* first game: pan up to Storage 1 and down to Storage 2 to show where the coloured balls are, then back to the Mball */
+  panned=true; try{ localStorage.setItem("sb-toured","1"); }catch(e){} const at=(ms,f)=>introTimers.push(setTimeout(f,ms));
+  at(350,()=>{ panY=-1e9; say("The coloured balls start in the two storage areas: one at the very top…"); });
+  at(2100,()=>{ panY=1e9; say("…and one at the very bottom. Sort greens into one, reds into the other."); });
+  at(4300,()=>{ panY=null; panBack=performance.now()+1500; say("You start here in the Centre."); });
+  at(5400,startIntro); }
+function startIntro(){
+  introTimers.forEach(clearTimeout); introTimers=[]; intro=true;
+  const both=d=>[document.querySelector('#pad button[data-d="'+d+'"]'),document.querySelector('#ghost .g[data-g="'+d+'"]')];
+  const btn=d=>{ const els=both(d); return { classList:{ add:(...c)=>els.forEach(e=>e.classList.add(...c)), remove:(...c)=>els.forEach(e=>e.classList.remove(...c)) },
+      set animationDelay(v){ els.forEach(e=>e.style.animationDelay=v); }, get offsetWidth(){ return els.map(e=>e.offsetWidth)[0]; }, style:{ set animationDelay(v){ els.forEach(e=>e.style.animationDelay=v); } } }; }, all=["u","r","d","l"];
+  drawer(false);
+  const gh=$("ghost"); gh.classList.remove("fade"); gh.classList.add("on"); $("ghostMid").classList.remove("go");
+  all.forEach(d=>btn(d).classList.remove("red","green","pulse","final")); $("padMid").classList.remove("go"); $("goBig").classList.remove("go");
+  say("Get ready…");
+  const at=(ms,f)=>introTimers.push(setTimeout(f,ms));
+  ["red","green"].forEach((col,ci)=>all.forEach((d,i)=>{ const t=(ci*4+i)*250;
+    at(t,()=>{ all.forEach(x=>btn(x).classList.remove("red","green")); btn(d).classList.add(col); snd(col==="red"?"beepLo":"beepHi"); }); }));
+  // Mexican wave: a white flash runs round the arrows (up, right, down, left), twice
+  at(2000,()=>{ all.forEach((x,i)=>{ const b=btn(x); b.classList.remove("red","green"); b.style.animationDelay=(i*.15)+"s"; void b.offsetWidth; b.classList.add("pulse"); }); snd("beepHi"); });
+  // one final pulse, all arrows together
+  at(3700,()=>{ all.forEach(x=>{ const b=btn(x); b.classList.remove("pulse"); b.style.animationDelay=""; void b.offsetWidth; b.classList.add("final"); }); snd("go"); });
+  at(4250,()=>{ const at=(ms,f)=>introTimers.push(setTimeout(f,ms)); drawer(false); all.forEach(x=>btn(x).classList.remove("final")); const go=document.body.classList.contains("tiltmode")?$("ghostMid"):$("padMid"); at(900,()=>gh.classList.add("fade")); at(1500,()=>gh.classList.remove("on","fade")); go.classList.remove("go"); void go.offsetWidth; go.classList.add("go"); intro=false; glowUntil=performance.now()+3000; if(tiltOn&&lastRaw){ base={...lastRaw}; fx=fy=sx=sy=0; } say(document.hasFocus()?"Go! You're in the Centre maze. Find the storage areas.":"Go! Click anywhere on the game once, then your arrow keys will work."); });
+}
+function rebuildOcc(){ occ={}; for(const id in ents) occ[K(ents[id].r,ents[id].c)]=id; }
+const groupOf=id=>groups.find(g=>g.includes(id));
+const chain=()=>groupOf("M");
+let doorHit=0;
+let stepDur=115, stepLin=false;
+function setPos(id,r,c,dur){ const e=ents[id]; if(grid[r][c]===2&&grid[e.r][e.c]!==2) doorHit=doors[K(r,c)]; e.fx=e.x; e.fy=e.y; e.r=r; e.c=c; e.t=performance.now(); e.dur=dur||stepDur; e.lin=!dur&&stepLin; e.spin+=1; }
+function pushGroup(g,dr,dc,exclude){
+  // push this group and everything lined up in front of it (a whole row of balls), if the far end has room
+  const moving=new Set(), queue=[g];
+  while(queue.length){ const grp=queue.shift(); if(grp.some(id=>moving.has(id))) continue; grp.forEach(id=>moving.add(id));
+    for(const id of grp){ const e=ents[id], nr=e.r+dr, nc=e.c+dc;
+      if(!passable(e.r,e.c,nr,nc)) return false;
+      const o=occ[K(nr,nc)]; if(o&&!moving.has(o)){ if(exclude&&exclude.includes(o)) return false; queue.push(groupOf(o)); } } }
+  for(const id of moving){ const e=ents[id]; setPos(id,e.r+dr,e.c+dc); }
+  pushedN=moving.size; rebuildOcc(); return true;
+}
+// a joined chain that is still partly in a doorway can back out through it, even the wrong way (the Mball alone can't)
+function chainPass(ch,fr,fc,tr,tc){
+  if(passable(fr,fc,tr,tc)) return true;
+  if(ch.length<2||fc!==tc||Math.abs(tr-fr)!==1||tr<0||tr>=ROWS||grid[tr][tc]===1) return false;
+  const door=grid[tr][tc]===2?K(tr,tc):grid[fr][fc]===2?K(fr,fc):null;
+  return door!==null&&ch.includes(occ[door]);
+}
+function snake(ch,leadIdx,dr,dc){
+  const seq=leadIdx===0?ch.slice():ch.slice().reverse();
+  const L=ents[seq[0]], tr=L.r+dr, tc=L.c+dc;
+  if(!chainPass(ch,L.r,L.c,tr,tc)) return "wall";
+  const o=occ[K(tr,tc)];
+  let pushed=false;
+  if(o){ if(ch.includes(o)) return "self"; const g=groupOf(o); if(!pushGroup(g,dr,dc,ch)) return "stuck"; pushed=true; }
+  for(let i=1;i<seq.length;i++){ const a=ents[seq[i]], b=ents[seq[i-1]]; if(!chainPass(ch,a.r,a.c,b.r,b.c)) return "door"; }
+  const old=seq.map(id=>({r:ents[id].r,c:ents[id].c}));
+  setPos(seq[0],tr,tc);
+  for(let i=1;i<seq.length;i++) setPos(seq[i],old[i-1].r,old[i-1].c);
+  rebuildOcc(); return pushed?"push":"ok";
+}
+function move(dr,dc){
+  if(won||intro||sndOpen) return false; doorHit=0; pushedN=0;
+  if(pending){ pending=null; }
+  const ch=chain(); let res, mi=ch.indexOf("M"), last=ch.length-1;
+  if(ch.length===1){ res=snake(ch,0,dr,dc); if(res==="ok"||res==="push") lastLead="M"; }
+  else{
+    const m=ents.M;
+    // the Mball drives: it goes where you press. If the ball next to it is in the way (straight ahead), the chain is pushed from that side;
+    // otherwise the Mball leads and the balls trail behind it round the corner.
+    const mi=ch.indexOf("M"), at=(id,r,c)=>id&&ents[id].r===r&&ents[id].c===c;
+    const tr=m.r+dr, tc=m.c+dc, br=m.r-dr, bc=m.c-dc, before=ch[mi-1], after=ch[mi+1];
+    let order;
+    if(mi===0||mi===last){
+      // Mball at one end: pushing (chain in front) or pulling (chain behind). Sideways: whoever is driving steers:
+      // pushing -> the front ball steers, pulling -> the Mball steers. If that way is blocked, the other end tries.
+      const nb=mi===0?after:before, far=mi===0?last:0;
+      if(at(nb,tr,tc)) order=[far];
+      else if(at(nb,br,bc)) order=[mi];
+      else order=drive==="push"?[far,mi]:[mi,far];
+    } else {
+      if(at(before,tr,tc)) order=[0];
+      else if(at(after,tr,tc)) order=[last];
+      else if(lastLead===ch[0]) order=[0];          // turning: the end that was leading (the front of the train) steers
+      else if(lastLead===ch[last]) order=[last];
+      else{ const pr=id=>(ents[id].r-m.r)*dr+(ents[id].c-m.c)*dc; order=pr(ch[0])>=pr(ch[last])?[0]:[last]; }
+      if(order.length===1) order.push(order[0]===0?last:0);
+    }
+    for(const li of order){ res=snake(ch,li,dr,dc); if(res==="ok"||res==="push"){ lastLead=ch[li]; if(mi===0||mi===last) drive=(li===mi)?"pull":"push"; break; } }
+  }
+  if(res==="ok"||res==="push"){
+    if(!started){ started=true; t0=performance.now(); }
+    snd(res==="push"?"push":"roll");
+    if(doorHit){ snd(doorHit>0?"doorDown":"doorUp"); }
+    const a=areaOf(ents.M.r); if(a>=0){ if(a!==curArea){ curArea=a; camSnap=false; newTune(); } if(!visited.has(a)){ visited.add(a); snd("zap"); say("New area: "+AREAS[a].n+". Its frame just zapped blue."); } }
+    checkWin(); updateUI(); return true;
+  }
+  { const ch2=chain(), cells=[ents.M,ents[ch2[0]],ents[ch2[ch2.length-1]]]; let h=-1;
+    for(const e of cells){ const k=K(e.r+dr,e.c+dc); if(k in harpAt){ h=harpAt[k]; break; } }
+    const now=performance.now();
+    if(h>=0){ if(!(now-(harpLast[h]||0)<450)){ harpLast[h]=now; harpT[h]=now; harp(h); } updateUI(); return false; } }
+  snd("bump");
+  if(res==="door") say("One-way door: that part of the chain can't go back through it.");
+  else if(res==="stuck") say("Blocked: there's nowhere for that ball to go.");
+  updateUI(); return false;
+}
+function connectCandidate(){
+  const ch=chain(); const ends=ch.length===1?[["back",ch[0]]]:[["front",ch[0]],["back",ch[ch.length-1]]];
+  const c=[];
+  for(const [side,id] of ends){ const e=ents[id];
+    for(const [dr,dc] of [[-1,0],[1,0],[0,-1],[0,1]]){ const o=occ[K(e.r+dr,e.c+dc)]; if(!o||ch.includes(o)) continue;
+      const g=groupOf(o); if(g[0]!==o&&g[g.length-1]!==o) continue;
+      c.push({side,o,g,r:e.r+dr,cc:e.c+dc}); } }
+  c.sort((a,b)=>a.r-b.r||b.cc-a.cc);
+  return c[0]||null;
+}
+function connect(){
+  if(won||intro) return; const cand=connectCandidate();
+  if(!cand){ say("Nothing to connect: roll next to a ball (or the end ball of a parked row)."); snd("bump"); return; }
+  pending=null;
+  const ch=chain(), gi=groups.indexOf(ch);
+  const gg=cand.g[0]===cand.o?cand.g.slice():cand.g.slice().reverse();
+  const nc=cand.side==="front"?gg.slice().reverse().concat(ch):ch.concat(gg);
+  groups=groups.filter(g=>g!==cand.g&&g!==ch); groups.push(nc);
+  drive="pull"; newTune(); snd("clunk"); say(gg.length>1?"Reconnected a row of "+gg.length+" balls.":"Connected "+name(cand.o)+".");
+  updateUI();
+}
+function detachSides(){ const ch=chain(), s=[]; if(ch.length>1){ if(ch[0]!=="M") s.push("front"); if(ch[ch.length-1]!=="M") s.push("back"); } return s; }
+function detach(){
+  if(won||intro) return; const s=detachSides();
+  if(!s.length){ say("Nothing is connected."); snd("bump"); return; }
+  if(!pending||!s.includes(pending)){ pending=s.includes("back")?"back":s[0]; snd("tick");
+    say("Drop "+name(endId(pending))+"? Press DETACH again."+(s.length>1?" Or OTHER END.":"")); updateUI(); return; }
+  const ch=chain(), id=endId(pending);
+  const nc=pending==="front"?ch.slice(1):ch.slice(0,-1);
+  groups=groups.filter(g=>g!==ch); groups.push(nc,[id]); pending=null; newTune();
+  snd("grind"); say("Dropped "+name(id)+". You can push it now."); updateUI();
+}
+function otherEnd(){ const s=detachSides(); if(pending&&s.length>1){ pending=pending==="front"?"back":"front"; snd("tick"); say("Drop "+name(endId(pending))+"? Press DETACH again."); updateUI(); } }
+function endId(side){ const ch=chain(); return side==="front"?ch[0]:ch[ch.length-1]; }
+function detachM(){
+  if(won||intro) return; const ch=chain(); if(ch.length===1){ say("The Mball is already free."); snd("bump"); return; }
+  pending=null; const i=ch.indexOf("M"), a=ch.slice(0,i), b=ch.slice(i+1);
+  groups=groups.filter(g=>g!==ch); if(a.length) groups.push(a); if(b.length) groups.push(b); groups.push(["M"]); newTune();
+  snd("grind"); say("Mball is free. The balls stay joined as a parked row."); updateUI();
+}
+function flick(){
+  if(won||intro) return; const ch=chain(); if(ch.length===1){ say("Flick Flack needs at least one connected ball."); snd("bump"); return; }
+  pending=null; const pos=ch.map(id=>({r:ents[id].r,c:ents[id].c})), rev=ch.slice().reverse();
+  rev.forEach((id,i)=>setPos(id,pos[i].r,pos[i].c,170));
+  groups[groups.indexOf(ch)]=rev; drive="pull"; rebuildOcc(); snd("flick"); say("Flick Flack: the Mball swapped ends."); updateUI();
+}
+const name=id=>id==="M"?"the Mball":(ents[id].col==="G"?"a green ball":"a red ball");
+function storeCounts(ai){ const A=AREAS[ai]; let g=0,r=0; for(const id in ents){ const e=ents[id]; if(id!=="M"&&e.r>=A.r0&&e.r<=A.r1){ if(e.col==="G") g++; else r++; } } return {g,r}; }
+function checkWin(){
+  const a=storeCounts(0), b=storeCounts(4);
+  if((a.g===4&&b.r===4)||(a.r===4&&b.g===4)){
+    won=true; elapsed=performance.now()-t0; let best=null; try{ best=+localStorage.getItem("sb-colF5-best")||null; }catch(e){}
+    const nb=!best||elapsed<best; if(nb) try{ localStorage.setItem("sb-colF5-best",String(Math.round(elapsed))); }catch(e){}
+    $("winTxt").innerHTML="Time <b>"+fmt(elapsed)+"</b>"+(nb?"<br>New best time!":"<br>Best "+fmt(best));
+    setTimeout(()=>{ $("winOv").classList.add("on"); snd("win"); },350); updateUI();
+  }
+}
+function fmt(ms){ const s=ms/1000, m=Math.floor(s/60); return m+":"+(s-m*60).toFixed(1).padStart(4,"0"); }
+function say(t){ $("msg").textContent=t; }
+function updateUI(){
+  const a=storeCounts(0), b=storeCounts(4);
+  const line=(n,o)=>"<div>"+n+":<span class='dot g'></span>"+o.g+"<span class='dot r'></span>"+o.r+"</div>";
+  $("counts").innerHTML=line("Store 1",a)+line("Store 2",b);
+  $("where").textContent=AREAS[curArea].n;
+  let best=null; try{ best=+localStorage.getItem("sb-colF5-best")||null; }catch(e){} $("best").textContent=best?fmt(best):"–";
+  const cand=connectCandidate(); $("conBtn").classList.toggle("ok",!!cand);
+  const s=detachSides(); $("detBtn").classList.toggle("ok",s.length>0&&!pending); $("detBtn").classList.toggle("amber",!!pending);
+  $("detBtn").textContent=pending?"DROP IT":"DETACH";
+  $("endBtn").disabled=!(pending&&s.length>1);
+  $("detMBtn").disabled=chain().length===1; $("flickBtn").disabled=chain().length===1; if(typeof syncStrip==="function") syncStrip();
+}
+/* ---------- drawing ---------- */
+const cv=$("cv"), ctx=cv.getContext("2d"), view=$("view");
+let panY=null, panBack=0, panned=false, glowUntil=0; try{ panned=localStorage.getItem("sb-toured")==="1"; }catch(e){}
+let cs=24, rowTop=[], colLeft=[], totW=0, totH=0, vw=0, vh=0, camY=0, camSnap=true, offX=0;
+const rh=r=>SEP.includes(r)?cs*.5:cs, cw=c=>(c===0||c===W-1)?cs*.5:cs;
+function fit(){
+  const H=window.innerHeight; document.body.classList.toggle("short",H<380);
+  const tm=document.body.classList.contains("tiltmode"); const rw=$("rp").clientWidth||160; const u=Math.max(26,Math.min(44,Math.floor((($("rp").clientHeight||H)-(tm?80:62))/(tm?7.6:7)),Math.floor((rw-22)/3.4))); document.documentElement.style.setProperty("--u",u+"px");
+  vw=view.clientWidth; vh=view.clientHeight; const dpr=Math.min(window.devicePixelRatio||1,2);
+  cs=Math.max(10,Math.floor(Math.min(vw/20.2,vh/(document.body.classList.contains("tiltmode")?11.6:13))));
+  rowTop=[0]; for(let r=0;r<ROWS;r++) rowTop.push(rowTop[r]+rh(r));
+  colLeft=[0]; for(let c=0;c<W;c++) colLeft.push(colLeft[c]+cw(c));
+  totW=colLeft[W]; totH=rowTop[ROWS]; offX=Math.floor((vw-totW)/2);
+  cv.width=vw*dpr; cv.height=vh*dpr; cv.style.width=vw+"px"; cv.style.height=vh+"px"; ctx.setTransform(dpr,0,0,dpr,0,0);
+  for(const id in (ents||{})){ const e=ents[id], p=px(e.r,e.c); e.x=e.fx=p.x; e.y=e.fy=p.y; e.t=0; }
+  camSnap=true;
+}
+function px(r,c){ return {x:colLeft[c]+cw(c)/2, y:rowTop[r]+rh(r)/2}; }
+function rr(x,y,w,h,rad){ ctx.beginPath(); ctx.moveTo(x+rad,y); ctx.arcTo(x+w,y,x+w,y+h,rad); ctx.arcTo(x+w,y+h,x,y+h,rad); ctx.arcTo(x,y+h,x,y,rad); ctx.arcTo(x,y,x+w,y,rad); ctx.closePath(); }
+function areaRect(a){ return {x:colLeft[1],y:rowTop[a.r0],w:colLeft[W-1]-colLeft[1],h:rowTop[a.r1+1]-rowTop[a.r0]}; }
+const mTip={a:0,v:0,y:0,vy:0,px:null,py:null,t:0}; window.__mt=mTip;
+function draw(now){
+  // camera: centre the maze the Mball is in, showing the neighbours peeking in
+  // the area must also match where the Mball really is (in case a move was missed), and the view always keeps the Mball on screen
+  { const am=areaOf(ents.M.r); if(am>=0&&am!==curArea){ curArea=am; if(!visited.has(am)) visited.add(am); } }
+  const a=AREAS[curArea], R=areaRect(a); let target=R.y+R.h/2-vh/2;
+  const my=(ents.M.y!=null?ents.M.y:px(ents.M.r,ents.M.c).y), edge=cs*1.6;
+  if(my-target<edge) target=my-edge; if(my-target>vh-edge) target=my-vh+edge;
+  target=Math.max(-cs*.3,Math.min(totH-vh+cs*.3,target));
+  if(totH<=vh) target=(totH-vh)/2;
+  if(panY!=null){ target=Math.max(-cs*.3,Math.min(totH-vh+cs*.3,panY)); if(totH<=vh) target=(totH-vh)/2; }
+  camY=camSnap?target:camY+(target-camY)*(panY!=null||panBack>now?.07:.12); camSnap=false;
+  ctx.fillStyle="#07070c"; ctx.fillRect(0,0,vw,vh);
+  ctx.save(); ctx.translate(offX,-camY);
+  const vis=r=>rowTop[r+1]>camY-cs&&rowTop[r]<camY+vh+cs;
+  // floors and walls
+  for(let r=0;r<ROWS;r++){ if(!vis(r)||SEP.includes(r)) continue;
+    for(let c=1;c<W-1;c++){ const x=colLeft[c], y=rowTop[r];
+      ctx.fillStyle="#eceef6"; ctx.fillRect(x,y,cs+.5,cs+.5); } }
+  for(let r=0;r<ROWS;r++){ if(!vis(r)||SEP.includes(r)) continue;
+    for(let c=1;c<W-1;c++){ if(grid[r][c]!==1) continue; const x=colLeft[c], y=rowTop[r];
+      const wl=(rr2,cc)=>rr2>=0&&rr2<ROWS&&cc>=0&&cc<W&&grid[rr2][cc]===1&&!SEP.includes(rr2)&&cc>0&&cc<W-1;
+      const u=wl(r-1,c),dn=wl(r+1,c),lf=wl(r,c-1),rt=wl(r,c+1),k=cs*.3, X=x, Y=y, S=cs+.5;
+      const tl=(!u&&!lf)?k:0, tr=(!u&&!rt)?k:0, br=(!dn&&!rt)?k:0, bl=(!dn&&!lf)?k:0;
+      ctx.fillStyle="#0d0d14"; ctx.beginPath(); ctx.moveTo(X+tl,Y); ctx.lineTo(X+S-tr,Y); ctx.arcTo(X+S,Y,X+S,Y+tr,tr); ctx.lineTo(X+S,Y+S-br); ctx.arcTo(X+S,Y+S,X+S-br,Y+S,br);
+      ctx.lineTo(X+bl,Y+S); ctx.arcTo(X,Y+S,X,Y+S-bl,bl); ctx.lineTo(X,Y+tl); ctx.arcTo(X,Y,X+tl,Y,tl); ctx.closePath(); ctx.fill();
+      if(!u){ ctx.fillStyle="rgba(255,255,255,.13)"; ctx.fillRect(X+(lf?0:k*.6),Y+cs*.1,S-(lf?0:k*.6)-(rt?0:k*.6),cs*.14); } } }
+  // light bleed from each frame, half a square in
+  for(let i=0;i<AREAS.length;i++){ const ar=AREAS[i], q=areaRect(ar); if(q.y+q.h<camY-cs||q.y>camY+vh+cs) continue;
+    const col=visited.has(i)?"25,230,255":"255,43,214", d=cs*.5;
+    const lg=(x0,y0,x1,y1,x,y,w,h)=>{ const g=ctx.createLinearGradient(x0,y0,x1,y1); g.addColorStop(0,"rgba("+col+",.42)"); g.addColorStop(1,"rgba("+col+",0)"); ctx.fillStyle=g; ctx.fillRect(x,y,w,h); };
+    lg(0,q.y,0,q.y+d,q.x,q.y,q.w,d); lg(0,q.y+q.h,0,q.y+q.h-d,q.x,q.y+q.h-d,q.w,d);
+    lg(q.x,0,q.x+d,0,q.x,q.y,d,q.h); lg(q.x+q.w,0,q.x+q.w-d,0,q.x+q.w-d,q.y,d,q.h); }
+  // neon frames
+  for(let i=0;i<AREAS.length;i++){ const q=areaRect(AREAS[i]); const col=visited.has(i)?BLUE:PINK;
+    ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=2.6; ctx.shadowColor=col; ctx.shadowBlur=9; ctx.strokeRect(q.x-1.3,q.y-1.3,q.w+2.6,q.h+2.6); ctx.restore(); }
+  // white light between neighbouring frames
+  for(const r of DOORROWS){ const y=rowTop[r]+rh(r)/2; ctx.save(); ctx.strokeStyle="rgba(255,255,255,.95)"; ctx.lineWidth=1.4; ctx.shadowColor="#fff"; ctx.shadowBlur=6;
+    ctx.beginPath(); ctx.moveTo(colLeft[1]-4,y); ctx.lineTo(colLeft[W-1]+4,y); ctx.stroke(); ctx.restore(); }
+  // doors: steel double doors straddling the wall
+  // door mats: a small mat in the middle of the path in front of each door
+  for(const k in mats){ const r=Math.floor(k/W), c=k%W; if(!vis(r)) continue; const d=doors[mats[k]], col=d>0?"255,43,214":"25,230,255";
+    const x=colLeft[c]+cs*.2, y=rowTop[r]+cs*.2, w=cs*.6; const on=ents.M.r===r&&ents.M.c===c;
+    ctx.save(); ctx.fillStyle="rgba("+col+","+(on?.45:.22)+")"; ctx.strokeStyle="rgba("+col+",.85)"; ctx.lineWidth=1.5; rr(x,y,w,w,cs*.1); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle="rgba("+col+",.45)"; ctx.lineWidth=1; for(let i=1;i<4;i++){ ctx.beginPath(); ctx.moveTo(x+w*i/4,y+3); ctx.lineTo(x+w*i/4,y+w-3); ctx.stroke(); } ctx.restore(); }
+  // doors sit inside the black gap between the two neon frames (the frames stay unbroken), white line through the middle, crisp arrow
+  for(const r of DOORROWS) for(const c of [DL,DR]){ const dir=doors[K(r,c)], x=colLeft[c], y=rowTop[r], w=cs, h=rh(r);
+    const inset=4, open=!!occ[K(r,c)], dw=Math.round(w*.74), dh=Math.max(6,Math.round(h-inset*2)), dx=Math.round(x+(w-dw)/2), dy=Math.round(y+inset), pw=open?dw*.16:dw/2;
+    ctx.fillStyle="#0e0e14"; ctx.fillRect(dx-1,dy-1,dw+2,dh+2);
+    for(const sd of [0,1]){ const px0=sd?dx+dw-pw:dx; const g=ctx.createLinearGradient(px0,0,px0+pw,0);
+      g.addColorStop(0,"#8c929c"); g.addColorStop(.5,"#e2e5ea"); g.addColorStop(1,"#7d838d"); ctx.fillStyle=g; ctx.fillRect(px0,dy,pw,dh);
+      ctx.fillStyle="rgba(0,0,0,.3)"; if(!open) for(let k=1;k<3;k++) ctx.fillRect(Math.round(px0+pw*k/3),dy+1,1,dh-2); }
+    // the white line carries on straight through the door
+    const ly=Math.round(y+h/2)+.5; ctx.save(); ctx.strokeStyle="rgba(255,255,255,.95)"; ctx.lineWidth=1.2; ctx.shadowColor="#fff"; ctx.shadowBlur=4; ctx.beginPath(); ctx.moveTo(dx-1,ly); ctx.lineTo(dx+dw+1,ly); ctx.stroke(); ctx.restore();
+    // sharp arrow: solid colour with a dark outline, sized to the door
+    const ax=Math.round(x+w/2)+.5, ay=Math.round(y+h/2)+.5, ah=Math.max(5,dh*.82), aw=ah*1.05;
+    ctx.beginPath(); if(dir>0){ ctx.moveTo(ax-aw/2,ay-ah/2); ctx.lineTo(ax+aw/2,ay-ah/2); ctx.lineTo(ax,ay+ah/2); } else { ctx.moveTo(ax-aw/2,ay+ah/2); ctx.lineTo(ax+aw/2,ay+ah/2); ctx.lineTo(ax,ay-ah/2); }
+    ctx.closePath(); ctx.lineJoin="miter"; ctx.lineWidth=1.5; ctx.strokeStyle="#0b0b10"; ctx.stroke(); ctx.fillStyle=dir>0?"#ff2bd6":"#19e6ff"; const onMat=Object.keys(mats).some(m=>mats[m]===K(r,c)&&+m===K(ents.M.r,ents.M.c)); if(onMat){ ctx.shadowColor=ctx.fillStyle; ctx.shadowBlur=12; } ctx.fill(); ctx.shadowBlur=0; }
+  // Harps: a white dot in the centre of each stub, glowing for a moment when plucked
+  const hdone={};
+  for(const k in harpAt){ const hid=harpAt[k]; if(hdone[hid]) continue; const cells=Object.keys(harpAt).filter(x=>harpAt[x]===hid).map(Number);
+    hdone[hid]=1; const r1=Math.floor(Math.min(...cells)/W), c1=cells[0]%W; if(!vis(r1)) continue;
+    const x=colLeft[c1]+cs/2, y=rowTop[r1]+cs, age=(now-(harpT[hid]||-9999))/1000;
+    ctx.save(); ctx.fillStyle="#fff"; if(age<1){ ctx.shadowColor="#fff"; ctx.shadowBlur=14*(1-age); }
+    ctx.beginPath(); ctx.arc(x,y,cs*(age<1?.13+.06*(1-age):.11),0,7); ctx.fill(); ctx.restore(); }
+  // tween positions
+  for(const id in ents){ const e=ents[id], p=px(e.r,e.c), k=e.t?Math.min(1,(now-e.t)/e.dur):1, s=e.lin?k:k*(2-k);
+    e.x=e.fx+(p.x-e.fx)*s; e.y=e.fy+(p.y-e.fy)*s; e.rot=(e.spin-1+s)*Math.PI/2; }
+  // links between joined balls
+  for(const g of groups){ if(g.length<2) continue; const live=g.includes("M");
+    ctx.save(); ctx.strokeStyle=live?"#c9ced8":"#8a8fa0"; ctx.lineWidth=cs*.16; ctx.lineCap="round"; if(!live) ctx.setLineDash([cs*.12,cs*.12]);
+    ctx.beginPath(); g.forEach((id,i)=>{ const e=ents[id]; i?ctx.lineTo(e.x,e.y):ctx.moveTo(e.x,e.y); }); ctx.stroke(); ctx.restore(); }
+  const cand=connectCandidate(), pendId=pending?endId(pending):null, rad=cs*.38;
+  for(const id in ents){ const e=ents[id]; if(!vis(e.r)) continue;
+    ctx.fillStyle="rgba(0,0,0,.25)"; ctx.beginPath(); ctx.ellipse(e.x+rad*.15,e.y+rad*.75,rad*.8,rad*.28,0,0,7); ctx.fill();
+    let g;
+    if(id==="M"){ g=ctx.createRadialGradient(e.x-rad*.35,e.y-rad*.4,rad*.1,e.x,e.y,rad); g.addColorStop(0,"#ffffff"); g.addColorStop(.45,"#c7ccd4"); g.addColorStop(1,"#5d636e"); }
+    else{ const base=e.col==="G"?["#c9ffd9","#2bd96b","#0f6b33"]:["#ffd0d0","#ff4b4b","#8a1414"]; g=ctx.createRadialGradient(e.x-rad*.35,e.y-rad*.4,rad*.1,e.x,e.y,rad); g.addColorStop(0,base[0]); g.addColorStop(.5,base[1]); g.addColorStop(1,base[2]); }
+    if(id==="M"&&now<glowUntil){ const left=(glowUntil-now)/1000, a=Math.min(1,left/.5)*(.65+.35*Math.sin(now/110));
+      ctx.save(); ctx.globalAlpha=a; ctx.strokeStyle="#3dff8f"; ctx.lineWidth=3; ctx.shadowColor="#3dff8f"; ctx.shadowBlur=18; ctx.beginPath(); ctx.arc(e.x,e.y,rad+3+2*Math.sin(now/110),0,7); ctx.stroke();
+      ctx.fillStyle="rgba(61,255,143,.22)"; ctx.beginPath(); ctx.arc(e.x,e.y,rad*1.9,0,7); ctx.fill(); ctx.restore(); }
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(e.x,e.y,rad,0,7); ctx.fill();
+    // rolling sparkle that turns as the ball rolls
+    ctx.fillStyle="rgba(255,255,255,.55)"; const sa=e.rot||0; ctx.beginPath(); ctx.arc(e.x+Math.cos(sa)*rad*.55,e.y+Math.sin(sa)*rad*.55,rad*.12,0,7); ctx.fill();
+    if(id==="M"){ // rolling M: tips the way it rolls, springs back upright with a spinner-rim wobble
+      const T=mTip, dt=Math.min(.05,Math.max(0,(now-(T.t||now))/1000)); T.t=now;
+      const dx=T.px==null?0:e.x-T.px, dy=T.py==null?0:e.y-T.py; T.px=e.x; T.py=e.y;
+      const mv=Math.hypot(dx,dy)>cs*.004, ta=mv&&Math.abs(dx)>=Math.abs(dy)?Math.sign(dx)*.62:0, ty=mv&&Math.abs(dy)>Math.abs(dx)?Math.sign(dy)*.42:0;
+      for(let i=0;i<4;i++){ const h=dt/4; T.v+=(-150*(T.a-ta)-5.5*T.v)*h; T.a+=T.v*h; T.vy+=(-150*(T.y-ty)-5.5*T.vy)*h; T.y+=T.vy*h; }
+      ctx.save(); ctx.beginPath(); ctx.arc(e.x,e.y,rad,0,7); ctx.clip(); ctx.translate(e.x,e.y+rad*.06+T.y*rad*.75); ctx.rotate(T.a); ctx.scale(1,1-Math.min(.55,Math.abs(T.y)*.9));
+      ctx.fillStyle="#1d2230"; ctx.font="900 "+Math.round(rad*1.25)+"px system-ui,sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("M",0,0); ctx.restore(); }
+    if(cand&&cand.o===id){ ctx.save(); ctx.strokeStyle="#2bd96b"; ctx.lineWidth=3; ctx.shadowColor="#2bd96b"; ctx.shadowBlur=8; ctx.beginPath(); ctx.arc(e.x,e.y,rad+4,0,7); ctx.stroke(); ctx.restore(); }
+    if(pendId===id){ ctx.save(); ctx.strokeStyle="#ffb020"; ctx.lineWidth=3; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.arc(e.x,e.y,rad+5,0,7); ctx.stroke(); ctx.restore(); }
+  }
+  ctx.restore();
+}
+/* ---------- input: arrows, keys, tilt ---------- */
+const DIRS={u:[-1,0],d:[1,0],l:[0,-1],r:[0,1]};
+let hold=null, holdNext=0;
+function startHold(d){ ensureAudio(); hold=d; stepDur=115; stepLin=false; move(...DIRS[d]); holdNext=performance.now()+200; }
+function stopHold(d){ if(!d||hold===d) hold=null; }
+document.querySelectorAll("#pad button").forEach(b=>{ const d=b.dataset.d;
+  b.addEventListener("pointerdown",e=>{ e.preventDefault(); b.setPointerCapture&&b.setPointerCapture(e.pointerId); startHold(d); });
+  for(const ev of ["pointerup","pointercancel","lostpointercapture"]) b.addEventListener(ev,()=>stopHold(d)); });
+const KEYS={ArrowUp:"u",ArrowDown:"d",ArrowLeft:"l",ArrowRight:"r",w:"u",s:"d",a:"l",d:"r",W:"u",S:"d",A:"l",D:"r"};
+const typing=e=>!!document.getElementById("pwg")||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||"");
+addEventListener("keydown",e=>{ if(typing(e)||e.repeat) return; const d=KEYS[e.key]; if(d){ e.preventDefault(); startHold(d); return; }
+  const k=e.key.toLowerCase(); if(k==="c") connect(); else if(k==="x") detach(); else if(k==="e") otherEnd(); else if(k==="m") detachM(); else if(k==="f") flick(); });
+addEventListener("keyup",e=>{ if(typing(e)) return; const d=KEYS[e.key]; if(d) stopHold(d); });
+let matLast=null, tiltOn=false, fx=0, fy=0, tdir=null, sx=0, sy=0, base=null, lastRaw=null, tiltNext=0;
+let TUNE={sens:22}; try{ const t=JSON.parse(localStorage.getItem("sb-tune")||"null"); if(t&&t.sens>=8&&t.sens<=40) TUNE.sens=t.sens; }catch(e){}
+function savedLevel(){ try{ const v=JSON.parse(localStorage.getItem("sb-level")||"null"); return v&&typeof v.x==="number"?v:null; }catch(e){ return null; } }
+/* Tilt reading. The phone's beta/gamma angles flip over when it is held fairly upright (that is why "down" could vanish),
+   so we turn them into the phone's real "up" direction, which never flips, and measure the tilt from that. */
+function onOri(e){ if(e.gamma==null||e.beta==null) return;
+  const ang=(screen.orientation&&screen.orientation.angle)||window.orientation||0, d=Math.PI/180, b=e.beta*d, g=e.gamma*d;
+  const ux=-Math.sin(g)*Math.cos(b), uy=Math.sin(b), uz=Math.cos(g)*Math.cos(b);
+  let sR=-ux, sD=uy; if(ang===90){ sR=uy; sD=ux; } else if(ang===-90||ang===270){ sR=-uy; sD=-ux; } else if(ang===180){ sR=ux; sD=-uy; }
+  const x=Math.asin(Math.max(-1,Math.min(1,sR)))/d, y=Math.atan2(sD,uz)/d;
+  lastRaw={x,y}; if(!base) base=savedLevel()||{x,y};
+  let dy=y-base.y; if(dy>180) dy-=360; if(dy<-180) dy+=360;
+  sx=Math.max(-1,Math.min(1,(x-base.x)/TUNE.sens)); sy=Math.max(-1,Math.min(1,dy/TUNE.sens)); }
+$("tiltBtn").onclick=async()=>{ ensureAudio();
+  if(!tiltOn){ try{ if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){ const p=await DeviceOrientationEvent.requestPermission(); if(p!=="granted"){ say("Tilt needs permission for motion and orientation."); return; } } }catch(e){}
+    if(!window._ori){ window._ori=1; addEventListener("deviceorientation",onOri); }
+    tiltOn=true; $("lvlBtn").style.display=""; say(savedLevel()?"Tilt on, using your saved level from Find your angle.":"Tilt on. Hold the phone how you like and press Set level.");
+    try{ const d=document.documentElement; if(!document.fullscreenElement&&d.requestFullscreen) await d.requestFullscreen(); if(screen.orientation&&screen.orientation.lock) await screen.orientation.lock("landscape"); }catch(e){}
+  } else { tiltOn=false; $("lvlBtn").style.display="none"; say("Tilt off."); }
+  $("tiltBtn").textContent="Tilt: "+(tiltOn?"on":"off"); $("tiltBtn").classList.toggle("ok",tiltOn);
+  document.body.classList.toggle("tiltmode",tiltOn); setTimeout(fit,30); };
+$("lvlBtn").onclick=()=>{ if(lastRaw){ base={...lastRaw}; try{ localStorage.setItem("sb-level",JSON.stringify(base)); }catch(e){} say("Level saved: hold the phone like this to keep the Mball still."); } };
+function tick(now){
+  if(sleeping||dead) return;
+  if(now>fitCheck){ fitCheck=now+500; if(view.clientWidth!==vw||view.clientHeight!==vh) fit(); if(panY!=null&&!intro) panY=null; }
+  try{ neonTick(now); }catch(e){}
+  if(started&&!won&&!sndOpen){ $("time").textContent=fmt(now-t0); clock(now-t0); } else if(!started){ $("time").textContent="0:00.0"; clock(0); }
+  if(hold&&now>=holdNext){ stepDur=165; stepLin=true; move(...DIRS[hold]); holdNext=now+150; }
+  if(tiltOn&&!hold){ fx+=(sx-fx)*.25; fy+=(sy-fy)*.25; const ax=Math.abs(fx), ay=Math.abs(fy);
+    // keep the current direction unless the other axis is clearly stronger (stops flicking between directions)
+    let d=null; if(tdir&&((tdir==="l"||tdir==="r")?ax>.3&&ax>ay*.75:ay>.3&&ay>ax*.75)) d=tdir; else if(Math.max(ax,ay)>.38) d=ax>ay?(fx>0?"r":"l"):(fy>0?"d":"u");
+    if(d&&d!==tdir&&tdir) tiltNext=Math.min(tiltNext,now);
+    const m=d==="l"||d==="r"?ax:ay;
+    if(d&&now>=tiltNext){ const iv=250-140*Math.min(1,(m-.3)/.7); stepDur=iv+15; stepLin=!!tdir; if(move(...DIRS[d])){ tdir=d; } else tdir=null; tiltNext=now+iv;
+      // door mat: stop here for a moment so you can choose to go through the door
+      const mk=K(ents.M.r,ents.M.c); if(mk in mats&&matLast!==mk){ matLast=mk; tdir=null; tiltNext=now+stepDur+750; snd("mat"); } else if(!(mk in mats)) matLast=null; }
+    if(!d){ tdir=null; tiltNext=Math.min(tiltNext,now+40); } }
+  draw(now); if(!dead&&!sleeping) requestAnimationFrame(tick);
+}
+/* ---------- sound (Web Audio, made on the fly) ---------- */
+const LEVELS=[["LOW",.5],["MED",.75],["HIGH",1],["OFF",0]];
+let lvl=0; try{ const v=localStorage.getItem("sb-col2-vol"); if(v!==null&&+v>=0&&+v<4) lvl=+v; }catch(e){}
+let ac=null, master=null, soundOn=LEVELS[lvl][1]>0;
+const OUT=()=>{ if(!master){ master=ac.createGain(); master.gain.value=LEVELS[lvl][1]; master.connect(ac.destination); } return master; };
+function ensureAudio(){ if(ac) { if(ac.state==="suspended") ac.resume(); return; }
+  try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
+  try{ ac=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){}
+  try{ const a=new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="); a.play().catch(()=>{}); }catch(e){} }
+function tone(type,f0,f1,dur,vol,delay){ const T=ac.currentTime+(delay||0), o=ac.createOscillator(), g=ac.createGain(); o.type=type; o.frequency.setValueAtTime(f0,T); o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),T+dur);
+  g.gain.setValueAtTime(0.0001,T); g.gain.exponentialRampToValueAtTime(vol,T+.008); g.gain.exponentialRampToValueAtTime(0.0001,T+dur); o.connect(g).connect(OUT()); o.start(T); o.stop(T+dur+.05); return o; }
+function noise(dur,freq,q,vol,delay,ftype){ const T=ac.currentTime+(delay||0), n=Math.floor(ac.sampleRate*dur), buf=ac.createBuffer(1,n,ac.sampleRate), d=buf.getChannelData(0); for(let i=0;i<n;i++) d[i]=Math.random()*2-1;
+  const s=ac.createBufferSource(); s.buffer=buf; const f=ac.createBiquadFilter(); f.type=ftype||"bandpass"; f.frequency.value=freq; f.Q.value=q; const g=ac.createGain();
+  g.gain.setValueAtTime(vol,T); g.gain.exponentialRampToValueAtTime(0.0001,T+dur); s.connect(f).connect(g).connect(OUT()); s.start(T); return f; }
+/* Screwballs music. Each tune = 4 phrases x 6 notes, every phrase over its own chord (a progression), in C major.
+   Tune 1 opens with C E G A G E. Each ball connected switches to the next tune (new melody shape + new progression).
+   The more balls moving (in the chain + being pushed), the deeper it plays: 2 semitones lower per ball.
+   Doors play the chord of the phrase that's playing, at the same depth, so they always harmonise. */
+/* Two sound profiles. Nursery Calm: the original bright C-major bells, marimba, organ and steel drum.
+   Neon Tension (default): A minor, dark synth plucks and a synth bass that match the neon look, a low pad underneath
+   and a heartbeat pulse that quickens the more balls you are moving. */
+let prof="neon"; try{ const p=localStorage.getItem("sb-sndProf"); if(p==="nursery"||p==="neon") prof=p; }catch(e){}
+const NEON=()=>prof==="neon";
+const SCALE_MAJ=[0,2,4,5,7,9,11], SCALE_MIN=[0,2,3,5,7,8,10];
+let SCALE=SCALE_MAJ;
+const TUNES_MIN=[
+  {shape:[0,2,4,2,0,-1], prog:[0,5,2,6]},   // Am F  C  G
+  {shape:[4,2,0,2,4,6],  prog:[0,3,5,4]},   // Am Dm F  Em
+  {shape:[0,4,2,4,7,4],  prog:[0,6,5,6]},   // Am G  F  G
+  {shape:[7,4,2,0,2,4],  prog:[5,6,0,0]},   // F  G  Am Am
+  {shape:[0,2,0,4,2,0],  prog:[0,3,0,4]},   // Am Dm Am Em
+  {shape:[2,4,6,4,2,0],  prog:[3,6,0,5]}    // Dm G  Am F
+];
+const TUNES_MAJ=[
+  {shape:[0,2,4,5,4,2], prog:[0,5,3,4]},   // C  Am F  G   (I vi IV V)
+  {shape:[0,4,2,4,7,4], prog:[5,3,0,4]},   // Am F  C  G   (vi IV I V)
+  {shape:[4,2,0,2,4,7], prog:[0,4,5,3]},   // C  G  Am F   (I V vi IV)
+  {shape:[0,2,4,2,0,-1],prog:[0,3,4,3]},   // C  F  G  F   (I IV V IV)
+  {shape:[7,4,2,4,5,4], prog:[3,4,2,5]},   // F  G  Em Am  (IV V iii vi)
+  {shape:[2,4,7,4,2,0], prog:[1,4,0,5]}    // Dm G  C  Am  (ii V I vi)
+];
+let TUNES=TUNES_MAJ;
+function applyProf(){ SCALE=NEON()?SCALE_MIN:SCALE_MAJ; TUNES=NEON()?TUNES_MIN:TUNES_MAJ; if(!NEON()) padOff(); }
+const MOTIF=[523.25,659.25,783.99,880.00,783.99,659.25]; // the brand phrase, used by the win sound
+let motifI=0, motifLast=0, curPhrase=0, pushedN=0;
+const semi=deg=>{ const o=Math.floor(deg/7); return SCALE[((deg%7)+7)%7]+12*o; };
+const hz=(st,tr)=>(NEON()?440:523.25)*Math.pow(2,(st+tr)/12);
+let revIn=null;
+function outNode(){ if(curArea!==1) return OUT();
+  if(!revIn){ const len=Math.floor(ac.sampleRate*2.4), ir=ac.createBuffer(2,len,ac.sampleRate);
+    for(let ch=0;ch<2;ch++){ const d=ir.getChannelData(ch); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6); }
+    const conv=ac.createConvolver(); conv.buffer=ir; const wet=ac.createGain(); wet.gain.value=.55; revIn=ac.createGain();
+    revIn.connect(OUT()); revIn.connect(conv); conv.connect(wet).connect(OUT()); }
+  return revIn; }
+const voice=()=>["marimba","deep","bell","organ","steel"][curArea]||"bell";
+function marimba(f,vol,delay){ const T=ac.currentTime+(delay||0), dest=outNode();
+  for(const [m,a,d] of [[1,1,.42],[3.93,.35,.09],[9.2,.08,.03]]){ const o=ac.createOscillator(), g=ac.createGain(); o.type="sine"; o.frequency.value=f*m;
+    g.gain.setValueAtTime(0.0001,T); g.gain.exponentialRampToValueAtTime(vol*a,T+.004); g.gain.exponentialRampToValueAtTime(0.0001,T+d); o.connect(g).connect(dest); o.start(T); o.stop(T+d+.05); } }
+function steel(f,vol,delay){ const T=ac.currentTime+(delay||0), dest=outNode();
+  for(const [m,a,d] of [[1,1,.6],[2.0,.55,.4],[3.01,.3,.25],[4.98,.12,.12]]){ const o=ac.createOscillator(), g=ac.createGain(); o.type="sine";
+    o.frequency.setValueAtTime(f*m*1.012,T); o.frequency.exponentialRampToValueAtTime(f*m,T+.05);
+    g.gain.setValueAtTime(0.0001,T); g.gain.exponentialRampToValueAtTime(vol*a,T+.008); g.gain.exponentialRampToValueAtTime(0.0001,T+d); o.connect(g).connect(dest); o.start(T); o.stop(T+d+.05); } }
+function organ(f,vol,delay){ const T=ac.currentTime+(delay||0), dest=outNode(), g=ac.createGain(), lfo=ac.createOscillator(), lg=ac.createGain();
+  lfo.frequency.value=6.3; lg.gain.value=f*.004; lfo.connect(lg); lfo.start(T); lfo.stop(T+.4);
+  g.gain.setValueAtTime(0.0001,T); g.gain.exponentialRampToValueAtTime(vol,T+.012); g.gain.setValueAtTime(vol,T+.2); g.gain.exponentialRampToValueAtTime(0.0001,T+.32); g.connect(dest);
+  for(const [m,a] of [[.5,.55],[1,1],[1.5,.45],[2,.55],[3,.22],[4,.18]]){ const o=ac.createOscillator(), og=ac.createGain(); o.type="sine"; o.frequency.value=f*m; lg.connect(o.frequency); og.gain.value=a*.28; o.connect(og).connect(g); o.start(T); o.stop(T+.36); }
+  const p=ac.createOscillator(), pg=ac.createGain(); p.frequency.value=f*3; pg.gain.setValueAtTime(vol*.5,T); pg.gain.exponentialRampToValueAtTime(0.0001,T+.09); p.connect(pg).connect(dest); p.start(T); p.stop(T+.1); }
+function bell(f,vol,delay){ if(NEON()) return synth(f,vol*.3,delay); const v=voice(); if(v==="organ") return organ(f,vol*.9,delay); if(v==="marimba") return marimba(f,vol*1.5,delay); if(v==="steel") return steel(f,vol*1.1,delay); if(v==="deep"){ f=f/2; vol=vol*1.25; }
+  const T=ac.currentTime+(delay||0), dest=outNode();
+  const v2=voice(); for(const [m,v,d] of [[1,1,.35],[2.01,.28,.18],[3.0,.12,.1]]){ const o=ac.createOscillator(), g=ac.createGain(); o.type=m===1?"triangle":"sine"; o.frequency.value=f*m;
+    g.gain.setValueAtTime(0.0001,T); g.gain.exponentialRampToValueAtTime(vol*v,T+.006); g.gain.exponentialRampToValueAtTime(0.0001,T+(v2==="deep"?d*1.8:d)); o.connect(g).connect(dest); o.start(T); o.stop(T+d*2+.05); } }
+/* Neon voices: detuned saw/square plucks through a sweeping low-pass filter, a different colour per area */
+const NV=[{w:"square",cut:1400,q:6,d:.22,det:4},{w:"sawtooth",cut:900,q:9,d:.5,det:7},{w:"sawtooth",cut:1800,q:7,d:.28,det:6},{w:"square",cut:1100,q:10,d:.3,det:9},{w:"triangle",cut:2600,q:4,d:.35,det:3}];
+function synth(f,vol,delay,o){ o=o||NV[curArea]||NV[2]; const T=ac.currentTime+(delay||0), dest=outNode(), lp=ac.createBiquadFilter(), g=ac.createGain();
+  lp.type="lowpass"; lp.Q.value=o.q; lp.frequency.setValueAtTime(Math.min(9000,o.cut*2.6),T); lp.frequency.exponentialRampToValueAtTime(Math.max(120,o.cut*.35),T+o.d);
+  g.gain.setValueAtTime(0.0001,T); g.gain.exponentialRampToValueAtTime(vol,T+.006); g.gain.exponentialRampToValueAtTime(0.0001,T+o.d+.08); lp.connect(g).connect(dest);
+  for(const dt of [-o.det,o.det]){ const x=ac.createOscillator(); x.type=o.w; x.frequency.value=f; x.detune.value=dt; x.connect(lp); x.start(T); x.stop(T+o.d+.15); } }
+function bass(f,vol,delay){ synth(f,vol,delay,{w:"sawtooth",cut:420,q:5,d:.2,det:3}); const T=ac.currentTime+(delay||0), o=ac.createOscillator(), g=ac.createGain();
+  o.type="sine"; o.frequency.value=f/2; g.gain.setValueAtTime(0.0001,T); g.gain.exponentialRampToValueAtTime(vol*.9,T+.01); g.gain.exponentialRampToValueAtTime(0.0001,T+.25); o.connect(g).connect(outNode()); o.start(T); o.stop(T+.3); }
+/* the pad and heartbeat run underneath while you play (Neon only) */
+let pad=null, beatNext=0;
+function padOn(root){ if(!ac||!soundOn) return; const f=110*Math.pow(2,root/12);
+  if(!pad){ const g=ac.createGain(), lp=ac.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=380; lp.Q.value=2; g.gain.value=0.0001; lp.connect(g).connect(OUT());
+    const os=[0,7,12].map((st,i)=>{ const o=ac.createOscillator(); o.type="sawtooth"; o.detune.value=(i-1)*8; o.frequency.value=f*Math.pow(2,st/12); o.connect(lp); o.start(); return o; });
+    const lfo=ac.createOscillator(), lg=ac.createGain(); lfo.frequency.value=.15; lg.gain.value=160; lfo.connect(lg).connect(lp.frequency); lfo.start();
+    pad={g,os,lfo,root:null}; g.gain.setTargetAtTime(.022,ac.currentTime,.8); }
+  if(pad.root!==root){ pad.root=root; pad.os.forEach((o,i)=>o.frequency.setTargetAtTime(f*Math.pow(2,[0,7,12][i]/12),ac.currentTime,.4)); } }
+function padOff(){ if(!pad) return; const p=pad; pad=null; try{ p.g.gain.setTargetAtTime(0.0001,ac.currentTime,.4); setTimeout(()=>{ try{ p.os.forEach(o=>o.stop()); p.lfo.stop(); }catch(e){} },2000); }catch(e){} }
+function thump(vol){ const T=ac.currentTime, o=ac.createOscillator(), g=ac.createGain(); o.type="sine"; o.frequency.setValueAtTime(95,T); o.frequency.exponentialRampToValueAtTime(42,T+.16);
+  g.gain.setValueAtTime(0.0001,T); g.gain.exponentialRampToValueAtTime(vol,T+.008); g.gain.exponentialRampToValueAtTime(0.0001,T+.22); o.connect(g).connect(OUT()); o.start(T); o.stop(T+.25);
+  const o2=ac.createOscillator(), g2=ac.createGain(); o2.type="sine"; o2.frequency.setValueAtTime(80,T+.17); o2.frequency.exponentialRampToValueAtTime(40,T+.3);
+  g2.gain.setValueAtTime(0.0001,T+.17); g2.gain.exponentialRampToValueAtTime(vol*.6,T+.18); g2.gain.exponentialRampToValueAtTime(0.0001,T+.36); o2.connect(g2).connect(OUT()); o2.start(T+.17); o2.stop(T+.4); }
+function neonTick(now){ if(!NEON()||!ac||!soundOn||ac.state!=="running"){ if(pad&&(!NEON()||!soundOn)) padOff(); return; }
+  if(!started||won||intro){ if(pad) padOff(); return; }
+  const {tune}=musicState(); padOn(semi(tune.prog[curPhrase])%12-12);
+  if(now>=beatNext){ const balls=chain().length-1+pushedN, gap=Math.max(480,1050-balls*110); thump(.07+Math.min(.04,balls*.008)); beatNext=now+gap; } }
+const AOFF=[3,1,0,2,4]; // each area starts on its own tune (Centre = tune 1, the brand tune)
+function musicState(){ const balls=chain().length-1, tune=TUNES[(balls+AOFF[curArea])%TUNES.length], moving=balls+pushedN; return {tune, tr:-2*moving}; }
+function rollKick(){ if(!soundOn||!ac) return;
+  const now=performance.now(); if(now-motifLast>900) motifI=0; motifLast=now;
+  const {tune,tr}=musicState(), step=motifI%24, ph=Math.floor(step/6), root=tune.prog[ph];
+  curPhrase=ph;
+  if(NEON()){ const b=hz(semi(root)+(step%2?7:0)-24,tr); bass(b,.075); if(step%2===0) synth(hz(semi(root+tune.shape[step%6]),tr),.03,.02); }
+  else bell(hz(semi(root+tune.shape[step%6]),tr), tr<0?.19:.16);
+  motifI++;
+}
+function doorChord(up){ if(!soundOn||!ac) return;
+  const {tune,tr}=musicState(), root=tune.prog[curPhrase], st=[0,2,4,7].map(d=>semi(root+d));
+  (up?st:st.slice().reverse()).forEach((x,i)=>bell(hz(x,tr),.13,i*.045));
+  [hz(semi(root)-12,tr),hz(semi(root+4)-12,tr)].forEach(f=>tone("sine",f,f,.7,.07,.02)); tone("sine",hz(semi(root)+24,tr),hz(semi(root)+24,tr),.5,.025,.18);
+}
+function newTune(){ motifI=0; }
+function pluck(f,vol,delay){ const sr=ac.sampleRate, len=Math.floor(sr*1.6), buf=ac.createBuffer(1,len,sr), y=buf.getChannelData(0), N=Math.max(2,Math.round(sr/f));
+  for(let i=0;i<N;i++) y[i]=Math.random()*2-1;
+  y[N]=.996*y[0]; for(let i=N+1;i<len;i++) y[i]=.996*.5*(y[i-N]+y[i-N-1]);
+  const src=ac.createBufferSource(); src.buffer=buf; const g=ac.createGain(), T=ac.currentTime+(delay||0); g.gain.setValueAtTime(vol,T); g.gain.setTargetAtTime(0,T+1.1,.25);
+  const lp=ac.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=voice()==="organ"?2600:4200; src.connect(lp).connect(g).connect(outNode()); src.start(T); }
+const harpHits={};
+function harp(id){ if(!soundOn||!ac) return;
+  const {tune,tr}=musicState(), root=tune.prog[curPhrase], hits=harpHits[id]=(harpHits[id]||0)+1;
+  // six different strums per harp (cycling), offset per harp so no two harps sound alike; every note is a chord tone
+  const v=(hits-1+id*2)%6, tones=[0,2,4,7,9,11,14].map(d=>semi(root+d));
+  const start=(v+id)%4, up=v%2===0, oct=v>=3?12:0, n=v%3===0?6:v%3===1?4:5, gap=[.05,.075,.035][v%3], dep=voice()==="deep"?-12:0;
+  for(let i=0;i<n;i++){ const j=up?start+i:start+n-1-i; pluck(hz(tones[j%7]+12*Math.floor(j/7)+oct-12+dep,tr),.12,i*gap); } }
+function snd(k){ if(!soundOn||!ac) return;
+  if(k==="roll"){ rollKick(); }
+  else if(k==="push"){ rollKick(); }
+  else if(k==="bump"){ tone("sine",120,95,.1,.25); noise(.04,900,2,.12); }
+  else if(k==="clunk"){ tone("square",520,500,.09,.12); tone("triangle",780,700,.12,.14); tone("sine",160,110,.15,.3); noise(.03,3500,3,.2,0,"highpass"); }
+  else if(k==="grind"){ const o=tone("sawtooth",95,70,.42,.18); const l=ac.createOscillator(), lg=ac.createGain(); l.frequency.value=23; lg.gain.value=30; l.connect(lg).connect(o.frequency); l.start(); l.stop(ac.currentTime+.45);
+    const f=noise(.4,900,4,.25); f.frequency.exponentialRampToValueAtTime(2600,ac.currentTime+.35); }
+  else if(k==="doorUp"||k==="doorDown"){ doorChord(k==="doorUp"); }
+  else if(k==="door"){ tone("sine",140,90,.18,.3); noise(.22,2200,1.5,.12,.03); }
+  else if(k==="zap"){ tone("sawtooth",2200,500,.16,.06); noise(.08,4000,2,.08); }
+  else if(k==="tick"){ tone("triangle",900,880,.04,.08); }
+  else if(k==="flick"){ tone("triangle",300,900,.12,.12); noise(.12,1500,1,.08); }
+  else if(k==="mat"){ tone("sine",110,70,.18,.25); noise(.12,300,.8,.12); }
+  else if(k==="beepLo"){ tone("square",440,440,.16,.07); }
+  else if(k==="beepHi"){ tone("square",660,660,.16,.07); }
+  else if(k==="go"){ tone("square",880,880,.5,.08); tone("triangle",1320,1320,.5,.06); }
+  else if(k==="win"&&NEON()){ padOff(); [0,2,4,5,4,2].forEach((d,i)=>synth(hz(semi(d),0),.07,i*.11)); [0,2,4,7].forEach(d=>synth(hz(semi(d),0),.045,.75)); bass(110,.1,.75); }
+  else if(k==="win"){ MOTIF.forEach((f,i)=>bell(f,.2,i*.11)); [523.25,659.25,783.99,1046.5].forEach(f=>bell(f,.14,.75)); bell(1046.5,.2,.75); }
+}
+function showLvl(){ $("sndBtn").textContent=lvl===3?"NO SOUND":"SOUND "+LEVELS[lvl][0]; }
+function setLvl(n){ ensureAudio(); lvl=n; soundOn=LEVELS[lvl][1]>0; if(ac) OUT().gain.value=LEVELS[lvl][1]; try{ localStorage.setItem("sb-col2-vol",lvl); }catch(e){} showLvl(); syncSnd(); if(typeof syncStrip==="function") syncStrip(); }
+function demo(){ if(!soundOn||!ac) return; const st=SCALE===SCALE_MIN; [0,2,4,2].forEach((d,i)=>bell(hz(semi(d),0),.14,i*.13)); if(NEON()){ bass(110,.08,0); bass(110,.08,.26); } }
+function setProf(p){ ensureAudio(); prof=p; try{ localStorage.setItem("sb-sndProf",p); }catch(e){} applyProf(); syncSnd(); setTimeout(demo,30); }
+function syncSnd(){ document.querySelectorAll("#sndOv .sprof").forEach(b=>b.classList.toggle("on",b.dataset.p===prof)); document.querySelectorAll("#sndOv .svol button").forEach(b=>b.classList.toggle("on",+b.dataset.l===lvl)); }
+let sndOpen=false, sndAt=0;
+function openSnd(){ ensureAudio(); sndOpen=true; sndAt=performance.now(); hold=null; syncSnd(); $("sndOv").classList.add("on"); }
+function closeSnd(){ if(!sndOpen) return; sndOpen=false; $("sndOv").classList.remove("on"); if(started&&!won) t0+=performance.now()-sndAt; }
+$("sndBtn").onclick=openSnd;
+document.querySelectorAll("#sndOv .sprof").forEach(b=>b.addEventListener("click",()=>setProf(b.dataset.p)));
+document.querySelectorAll("#sndOv .svol button").forEach(b=>b.addEventListener("click",()=>{ setLvl(+b.dataset.l); setTimeout(demo,30); }));
+window.__snd={tilt:()=>[+sx.toFixed(2),+sy.toFixed(2)],ac:()=>ac,out:()=>OUT(),prof:()=>prof,pad:()=>!!pad,lvl:()=>lvl}; $("sndDone").onclick=closeSnd; $("sndOv").addEventListener("click",e=>{ if(e.target.id==="sndOv") closeSnd(); });
+applyProf();
+showLvl(); setTimeout(()=>typeof syncStrip==="function"&&syncStrip(),0);
+$("conBtn").onclick=()=>{ ensureAudio(); connect(); };
+$("detBtn").onclick=()=>{ ensureAudio(); detach(); };
+$("endBtn").onclick=()=>{ ensureAudio(); otherEnd(); };
+$("detMBtn").onclick=()=>{ ensureAudio(); detachM(); };
+$("flickBtn").onclick=()=>{ ensureAudio(); flick(); };
+$("newBtn").onclick=()=>{ ensureAudio(); newGame(); };
+$("again").onclick=()=>newGame();
+$("helpBtn").onclick=()=>{ exPage(false); $("explain").classList.add("on"); };
+$("helpClose").onclick=()=>$("helpOv").classList.remove("on");
+addEventListener("resize",fit);
+/* iPhone home-screen apps don't always send a resize when they turn sideways, so measure again a few times after any change,
+   and check the screen size ourselves twice a second; the view can then never think the screen is a different shape */
+function refit(){ fit(); [150,500,1000].forEach(t=>setTimeout(fit,t)); }
+addEventListener("orientationchange",refit); if(window.visualViewport) visualViewport.addEventListener("resize",refit);
+addEventListener("pageshow",refit); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) refit(); });
+let fitCheck=0;
+document.querySelectorAll("#rstrip .lb").forEach(b=>b.addEventListener("click",()=>{ ensureAudio(); $(b.dataset.for).click(); syncStrip(); }));
+function syncStrip(){ document.querySelectorAll("#rstrip .lb").forEach(b=>{ const t=$(b.dataset.for); b.disabled=t.disabled; b.classList.toggle("ok",t.classList.contains("ok")); b.classList.toggle("amber",t.classList.contains("amber")); });
+  const L=typeof lvl==="number"?lvl:0, m=$("meter").firstElementChild; m.style.height=["33%","66%","100%","0%"][L]; m.style.background=["#2bd96b","#ffb020","#ff4b4b","#2bd96b"][L];
+  document.querySelectorAll("#rkey .lv button").forEach(x=>x.classList.toggle("on",+x.dataset.l===L)); }
+function keyOpen(o){ $("rkey").classList.toggle("open",o); $("rstrip").classList.toggle("open",o); }
+$("rchev").addEventListener("click",()=>keyOpen(!$("rkey").classList.contains("open")));
+$("meter").addEventListener("click",openSnd);
+document.querySelectorAll("#rkey .lv button").forEach(x=>x.addEventListener("click",()=>{ setLvl(+x.dataset.l); }));
+for(let i=0;i<12;i++) $("lbar").appendChild(document.createElement("i"));
+function drawer(open){ $("lp").classList.toggle("open",open); $("tab").classList.toggle("open",open); }
+$("startBtn").addEventListener("click",()=>{ ensureAudio(); if(waitTab) tabGo(); });
+$("tab").addEventListener("click",()=>{ ensureAudio(); if(waitTab){ tabGo(); return; } drawer(!$("lp").classList.contains("open")); });
+let lastClk=-1;
+function clock(ms){ const t=Math.floor(ms/1000); if(t===lastClk) return; lastClk=t; const m=Math.min(99,Math.floor(t/60)), sc=t%60;
+  $("tMin").textContent=String(m).padStart(2,"0"); $("tSec").textContent=String(sc).padStart(2,"0");
+  const lit=ms>0?Math.floor(sc/5)+1:0; [...$("lbar").children].forEach((e,i)=>e.classList.toggle("on",i<lit)); }
+addEventListener("pointerdown",function un(e){ if(typing(e)) return; ensureAudio(); removeEventListener("pointerdown",un); });
+/* iPhone only allows sound to start on a completed tap (finger lifted), so unlock it on touchend / click as well, until it is running */
+["touchend","click"].forEach(ev=>addEventListener(ev,e=>{ if(typing(e)) return; ensureAudio(); try{ if(ac&&ac.state!=="running") ac.resume(); }catch(x){} },{capture:true,passive:true}));
+/* make sure key presses reach the game (inside a preview frame the browser only sends keys after a click) */
+if(!document.getElementById("pwg")) try{ window.focus(); }catch(e){}
+addEventListener("pointerdown",e=>{ if(typing(e)) return; try{ window.focus(); }catch(e){} if(!intro&&/Click anywhere/.test($("msg").textContent)) say("Go! You're in the Centre maze. Find the storage areas."); });
+(function(){ const ios=/iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1&&innerWidth<1000);
+  const standalone=navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches);
+  if(ios&&!standalone){ document.body.classList.add("needSwipe"); document.documentElement.classList.add("needSwipe"); } })();
+function swipeDone(){ if(!document.body.classList.contains("needSwipe")) return; if(scrollY>20){ document.body.classList.add("swiped"); document.documentElement.classList.add("swiped"); } document.body.classList.remove("needSwipe"); document.documentElement.classList.remove("needSwipe"); keepDown();
+  setTimeout(()=>{ fit(); if(holdIntro&&!splashPending){ holdIntro=false; askTab(); } },250); }
+let swipeH0=innerHeight, maxHs={};
+const iosSafari=(()=>{ const ios=/iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1&&innerWidth<1000);
+  const sa=navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches); return ios&&!sa; })();
+function reSwipe(){ if(!iosSafari||document.body.classList.contains("needSwipe")) return; const k=innerWidth>innerHeight?"L":"P"; if(innerHeight>=(maxHs[k]||0)-20) return;
+  document.body.classList.remove("swiped"); document.documentElement.classList.remove("swiped"); window.scrollTo(0,0);
+  document.body.classList.add("needSwipe"); document.documentElement.classList.add("needSwipe"); swipeH0=innerHeight; }
+function noteH(){ const k=innerWidth>innerHeight?"L":"P"; if(innerHeight>(maxHs[k]||0)) maxHs[k]=innerHeight; } noteH();
+addEventListener("resize",()=>{ noteH(); setTimeout(reSwipe,400); });
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeout(reSwipe,500); });
+addEventListener("pageshow",()=>setTimeout(reSwipe,500));
+function keepDown(){ if(!document.body.classList.contains("swiped")) return; const y=document.documentElement.scrollHeight; if(scrollY<y-innerHeight-4) window.scrollTo(0,y); }
+addEventListener("resize",()=>setTimeout(keepDown,60)); addEventListener("orientationchange",()=>setTimeout(keepDown,300));
+addEventListener("scroll",()=>{ if(scrollY>20) swipeDone(); },{passive:true});
+addEventListener("resize",()=>{ if(innerHeight>swipeH0+20) swipeDone(); });
+document.getElementById("swipe").addEventListener("click",swipeDone);
+function chosen(){ $("splash").classList.remove("on"); splashPending=false; setTimeout(fit,60); if(holdIntro){ holdIntro=false; askTab(); } }
+$("chooseArrows").addEventListener("click",()=>{ ensureAudio(); if(tiltOn) $("tiltBtn").click(); chosen(); });
+$("chooseTilt").addEventListener("click",()=>{ ensureAudio(); if(!tiltOn) $("tiltBtn").click(); chosen(); });
+$("openExplain").addEventListener("click",()=>{ $("explain").classList.add("on"); });
+(function(){ const sa=navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches);
+  const ios=/iPhone|iPod|iPad/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1); const t=$("oneTip"); if(!ios) return;
+  let seen=false; try{ seen=!!localStorage.getItem("sb-iconTip"); }catch(e){}
+  if(sa&&!seen){ t.innerHTML="<b>First time on the icon?</b> If Screwballs is still open in Safari, swipe it away in Safari's tabs first."; t.style.cssText+=";opacity:1;color:#111;background:#ffb020;border-radius:8px;padding:6px 10px";
+    try{ localStorage.setItem("sb-iconTip","1"); }catch(e){} }
+  else if(!sa){ t.innerHTML="Playing on the home-screen icon too? Only keep one open."; } })();
+function exPage(map){ $("exMap").style.display=map?"":"none"; $("explain").querySelector(".sp:not(#exMap)").style.display=map?"none":""; if(map) drawMap(); }
+$("toMap").addEventListener("click",()=>exPage(true)); $("mapBack").addEventListener("click",()=>exPage(false));
+$("tourAgain").addEventListener("click",()=>{ panned=false; try{ localStorage.removeItem("sb-toured"); }catch(e){} const b=$("tourAgain"); b.querySelector("b").textContent="Tour on ✓"; });
+$("mapClose").addEventListener("click",()=>{ exPage(false); $("explain").classList.remove("on"); });
+/* the map: the whole column drawn small, with labels saying what each part is */
+function drawMap(){ const cv=$("mapCv"), dpr=Math.min(2,devicePixelRatio||1), H=Math.max(190,Math.min(560,innerHeight-128)), c=H/ROWS, MW=c*W, LW=Math.min(260,innerWidth-MW-60), CW=MW+LW+16;
+  cv.width=CW*dpr; cv.height=H*dpr; cv.style.width=CW+"px"; cv.style.height=H+"px"; const x=cv.getContext("2d"); x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,CW,H);
+  for(let r=0;r<ROWS;r++) for(let q=0;q<W;q++){ const t=grid[r][q]; x.fillStyle=SEP.includes(r)?"#07070c":(t===1?"#14141d":"#e9f1fb"); x.fillRect(q*c,r*c,c+.4,c+.4); }
+  AREAS.forEach((a,i)=>{ const y=a.r0*c, h=(a.r1-a.r0+1)*c; x.strokeStyle=i===2?"#19e6ff":"#ff2bd6"; x.lineWidth=1.6; x.strokeRect(c,y,MW-2*c,h); });
+  for(const r of DOORROWS) for(const q of [DL,DR]){ const d=doors[K(r,q)], cx=q*c+c/2, cy=r*c+c/2, s=c*.9; x.fillStyle=d>0?"#ff2bd6":"#19e6ff"; x.beginPath();
+    if(d>0){ x.moveTo(cx-s/2,cy-s/2); x.lineTo(cx+s/2,cy-s/2); x.lineTo(cx,cy+s/2); } else { x.moveTo(cx-s/2,cy+s/2); x.lineTo(cx+s/2,cy+s/2); x.lineTo(cx,cy-s/2); } x.fill(); }
+  for(const id in ents){ const e=ents[id]; x.fillStyle=id==="M"?"#c7ccd4":(e.col==="G"?"#2bd96b":"#ff4b4b"); x.beginPath(); x.arc(e.c*c+c/2,e.r*c+c/2,c*.42,0,7); x.fill();
+    if(id==="M"){ x.strokeStyle="#3dff8f"; x.lineWidth=2; x.beginPath(); x.arc(e.c*c+c/2,e.r*c+c/2,c*.9,0,7); x.stroke(); } }
+  const L=[["Storage 1","coloured balls start here"],["Top maze",""],["Centre maze","you (the M ball) start here"],["Bottom maze",""],["Storage 2","coloured balls start here"]];
+  x.textAlign="left"; x.textBaseline="middle";
+  AREAS.forEach((a,i)=>{ const y=(a.r0+a.r1+1)/2*c, lx=MW+16; x.strokeStyle="rgba(255,255,255,.35)"; x.lineWidth=1; x.beginPath(); x.moveTo(MW-c,y); x.lineTo(lx-4,y); x.stroke();
+    x.fillStyle=i===2?"#19e6ff":"#ff8ae6"; x.font="700 13px system-ui"; x.fillText(L[i][0],lx,L[i][1]?y-7:y); if(L[i][1]){ x.fillStyle="#cfd3dc"; x.font="11.5px system-ui"; x.fillText(L[i][1],lx,y+8); } });
+ }
+$("closeExplain").addEventListener("click",()=>{ $("explain").classList.remove("on"); });
+if(!("ontouchstart" in window)&&!(window.matchMedia&&matchMedia("(pointer:coarse)").matches)){ $("chooseTilt").disabled=true; $("chooseTilt").querySelector("span").textContent="Phones and tablets only"; }
+build(); findHarps(); const bad=checkMazes(START.r,START.c);
+$("checkLine").textContent=bad?"Maze check: "+bad+" squares can't be reached (please tell Claude)":"Maze check: passed. Every square in all five areas can be reached, and you can always get back.";
+fit(); newGame(); setTimeout(fit,400);
+window.__sb={mats:()=>mats,harps:()=>harpAt,harpN:()=>harpN,door:()=>doorHit,place:(id,r,c)=>{ents[id].r=r;ents[id].c=c;rebuildOcc();},setGroups:g=>{groups=g;},ents:()=>ents,groups:()=>groups,move,connect,detach,otherEnd,detachM,flick,grid:()=>grid,bad};
+requestAnimationFrame(tick);
+let dead=false; const myId=Math.random().toString(36).slice(2);
+function shutDown(){ if(dead) return; dead=true; hold=null; introTimers.forEach(clearTimeout);
+  try{ removeEventListener("deviceorientation",onOri); }catch(e){} try{ ac&&ac.close(); }catch(e){}
+  const o=document.createElement("div"); o.id="closedOv"; o.style.cssText="position:fixed;inset:0;z-index:99;background:rgba(5,5,10,.96);color:#eee;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font:16px system-ui";
+  o.innerHTML="<div><div style='font:900 22px system-ui;color:#ff8ae6;margin-bottom:10px'>Game closed</div>This Screwballs game was shut down because you opened a new one.<br>You can close this tab.</div>"; document.body.appendChild(o); }
+try{ const bc=new BroadcastChannel("screwballs-game");
+  bc.onmessage=e=>{ const m=e.data||{}; if(m.id===myId) return;
+    if(m.t==="hello"&&!dead){ bc.postMessage({t:"closed",id:myId}); shutDown(); }
+    else if(m.t==="closed"&&!dead){ const t=$("oneTip"); t.textContent="Closed your older Screwballs game that was still open, so this one runs smoothly."; t.style.color="#3dff8f"; t.style.opacity="1"; } };
+  bc.postMessage({t:"hello",id:myId}); }catch(e){}
+/* when the game is not on screen (another app, the home-screen icon, a locked phone, another tab) it goes fully to sleep:
+   no sound, no game loop, no motion sensor, clock paused. So a copy left open in Safari can never fight the one you are playing. */
+let sleeping=false, sleptAt=0, sleptInIntro=false;
+function sleep(){ if(sleeping||dead) return; sleeping=true; sleptAt=performance.now(); hold=null; fx=fy=sx=sy=0;
+  sleptInIntro=intro||waitTab; if(sleptInIntro){ introTimers.forEach(clearTimeout); introTimers=[]; clearTimeout(tabTimer); panY=null; }
+  try{ if(window._ori){ removeEventListener("deviceorientation",onOri); window._ori=0; } }catch(e){}
+  try{ ac&&ac.suspend(); }catch(e){} }
+function wakeUI(){ if(!sleeping||dead) return; const o=$("pauseOv"); if(!$("splash").classList.contains("on")) o.classList.add("on"); else wake(); }
+function wake(){ if(!sleeping||dead) return; $("pauseOv").classList.remove("on"); const gap=performance.now()-sleptAt; if(started&&!won) t0+=gap;
+  sleeping=false; if(tiltOn&&!window._ori){ window._ori=1; addEventListener("deviceorientation",onOri); }
+  ensureAudio(); try{ ac&&ac.resume(); }catch(e){} if(sleptInIntro&&!splashPending) askTab(); requestAnimationFrame(tick); }
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) sleep(); else wakeUI(); });
+addEventListener("pagehide",sleep); document.addEventListener("freeze",sleep);
+addEventListener("pageshow",e=>{ if(e.persisted) wakeUI(); });
+$("pauseOv").addEventListener("click",wake);
+const MYV=12;
+function checkUpdate(){ fetch("/screwballs/columnF/latest.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{ const n=parseInt(String(j.v).replace(/\D/g,""),10);
+  if(n>MYV){ const b=$("updBtn"); b.textContent="New version "+j.v+" — tap to update"; b.style.display=""; b.onclick=()=>location.href="/screwballs/columnF/"+j.v+"/"; } }).catch(()=>{}); }
+if(location.protocol.startsWith("http")&&location.pathname.startsWith("/screwballs/columnF/")){ checkUpdate(); setInterval(checkUpdate,120000); }
+})();
+</script>
+</body>
+</html>
