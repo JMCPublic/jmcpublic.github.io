@@ -1,0 +1,21 @@
+name: eCodji daily feed
+on:
+  schedule:
+    - cron: '7 0 * * *'     # 00:07 UTC = just after midnight UK in winter
+    - cron: '7 23 * * *'    # 23:07 UTC = just after midnight UK in summer (BST); harmless in winter
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python .github/scripts/ecodji_feed.py
+      - run: |
+          git config user.name "eCodji feed bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add ecodji/feed.xml
+          git diff --cached --quiet || (git commit -m "eCodji feed: yesterday's puzzle" && git push)

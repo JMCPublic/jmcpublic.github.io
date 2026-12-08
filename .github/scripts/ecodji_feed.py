@@ -1,0 +1,74 @@
+"""Build ecodji/feed.xml: one item per day for YESTERDAY's puzzle, with Try again links,
+"show me the answers" links and a nudge to play today's. Brevo's RSS campaign turns the newest
+item into the daily email. Run daily just after midnight UK time (see .github/workflows/ecodji-feed.yml)."""
+import json, re, pathlib, datetime as dt
+from zoneinfo import ZoneInfo
+from email.utils import format_datetime
+from html import escape
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+SITE = 'https://twominute.games'
+START = dt.date(2026, 12, 7)                       # puzzle No. 1
+LEVELS = [('easy', 'Easy'), ('hard', 'Hard'), ('fiendish', 'Fiendish')]
+UK = ZoneInfo('Europe/London')
+
+redirect = (ROOT / 'ecodji/index.html').read_text()
+version = re.search(r'/ecodji/(v[\d.]+)/', redirect).group(1)
+page = (ROOT / f'ecodji/{version}/index.html').read_text()
+puzzles = json.loads(re.search(r'const PUZZLES = (\[.*?\]);\s', page, re.S).group(1))
+have = {(p['lvl'], p['n']) for p in puzzles}
+
+today = dt.datetime.now(UK).date()
+today_n = (today - START).days + 1
+
+def btn(href, text, dark):
+    bg, fg = ('#111111', '#ffffff') if dark else ('#ffffff', '#111111')
+    return (f'<a href="{href}" style="display:inline-block;margin:4px;padding:10px 18px;border:1px solid #111111;'
+            f'border-radius:22px;background:{bg};color:{fg};font-weight:600;text-decoration:none">{text}</a>')
+
+items = []
+for back in range(1, 8):                           # yesterday and the six days before
+    n = today_n - back
+    if n < 1: break
+    day = START + dt.timedelta(days=n - 1)
+    lv = [(k, name) for k, name in LEVELS if (k, n) in have]
+    if not lv: continue
+    nice = f"{day:%A} {day.day} {day:%B}"
+    tries = ''.join(btn(f'{SITE}/ecodji/?n={n}&l={k}', f'Try again: {name}', False) for k, name in lv)
+    answers = ' · '.join(f'<a href="{SITE}/ecodji/?n={n}&l={k}&reveal=1" style="color:#2557b8">{name}</a>' for k, name in lv)
+    nxt = n + 1
+    body = f'''<div style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#111111;text-align:center;line-height:1.5">
+<p style="font-size:18px;margin:0 0 6px"><b>Yesterday's eCodji, No. {n}</b><br><span style="color:#777777;font-size:14px">{nice}</span></p>
+<p style="margin:0 0 10px">Didn't crack it? Have one more go before you peek.</p>
+<p style="margin:0 0 16px">{tries}</p>
+<p style="margin:0 0 22px;font-size:14px;color:#777777">Still stuck? Show me the answers: {answers}</p>
+<hr style="border:0;border-top:1px solid #111111;margin:0 0 18px">
+<p style="margin:0 0 10px"><b>Feed your eCodji brain.</b><br>Today's puzzle, No. {nxt}, is ready: Easy, Hard and Fiendish.</p>
+<p style="margin:0">{btn(f"{SITE}/ecodji/", "Play today's eCodji", True)}</p>
+</div>'''
+    pub = dt.datetime.combine(day + dt.timedelta(days=1), dt.time(0, 5), UK)
+    items.append(f'''  <item>
+    <title>eCodji No. {n}: try again?</title>
+    <link>{SITE}/ecodji/?n={n}&amp;l=easy</link>
+    <guid isPermaLink="false">ecodji-{n}</guid>
+    <pubDate>{format_datetime(pub)}</pubDate>
+    <description><![CDATA[{body}]]></description>
+  </item>''')
+
+feed = f'''<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>eCodji: yesterday's puzzle</title>
+  <link>{SITE}/ecodji/</link>
+  <description>Yesterday's eCodji to try again, the answers, and today's puzzle.</description>
+  <language>en-gb</language>
+  <lastBuildDate>{format_datetime(dt.datetime.now(UK))}</lastBuildDate>
+{chr(10).join(items)}
+</channel>
+</rss>
+'''
+out = ROOT / 'ecodji/feed.xml'
+if not out.exists() or out.read_text() .split('<lastBuildDate>')[0] + out.read_text().split('</lastBuildDate>')[-1] != feed.split('<lastBuildDate>')[0] + feed.split('</lastBuildDate>')[-1]:
+    out.write_text(feed); print(f'feed.xml written: {len(items)} items, latest No. {today_n - 1} ({version})')
+else:
+    print('feed.xml unchanged')
