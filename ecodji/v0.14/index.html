@@ -299,7 +299,7 @@ function render() {
       const left = rowsHTML.filter((_, r) => r % 2 === 0).join(''), right = rowsHTML.filter((_, r) => r % 2 === 1).join('');
       return `<div class="g"><div class="gcol">${left}</div><div class="gcol">${right}<div class="keycell" id="keys" style="order:99"></div></div></div>`; })()}
     <p class="legal">eCodji&trade; &copy; 2026 twominute.games</p></div>`;
-  inputs = [...document.querySelectorAll('.ans')];
+  inputs = [...document.querySelectorAll('.ans')].sort((a, b) => a.dataset.k - b.dataset.k);   // puzzle order (rows 1-5), not on-screen column order
   emojis = [...new Set(P.rows.flatMap(r => r[2]))];
   inputs.forEach((x, j) => x.value = S.boxes[j] || '');
   drawKeys(); bind(); bindClueBoxes(); refresh(false); drawArchive();
