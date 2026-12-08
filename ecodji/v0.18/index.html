@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>eCodji · daily emoji code puzzle</title>
+<meta name="description" content="A daily emoji code puzzle. Every emoji is a letter. Crack the five answers.">
+<meta property="og:title" content="eCodji">
+<meta property="og:description" content="A daily emoji code puzzle. Every emoji is a letter. Crack the five answers.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+/* eCodji v0.18, unlisted test (8 Dec 2026). A celebration when you solve: one of ten, a different one each day. Left/right arrows jump to the previous/next empty box. How to play explains the two codes on Fiendish. Adds play reporting to the site's stats (no visible change). Each column is a straight block: rows left-aligned, block centred under its box above. One wide puzzle box: hints in two centred columns, code key in the sixth place. Fiendish decode boxes fill one at a time (matching animals highlight); code key holds the grid emojis only. Fiendish: a half-size box above each animal in the hints for its decoded letter (linked to the clue code key). Fiendish hints in red-lined boxes; animal key tiles in red. Code key: the same gap between every column. Code key lines left-aligned, a gap between each emoji column. Fiendish key: clue and grid codes on one row, no divider. Code key split evenly over five lines; extras on the lowest lines. 2x2 grid: how-to + daily/archive on top, puzzle + key (same size) below. Code key in five lines beside the puzzle rows, sorted by hidden letter. Layout: how-to-play on top, puzzle and code key side by side below (a triangle); stacked on phones. Newspaper style: white page, black rules, emojis are the only colour.
+   Easy: auto-fill (switchable). Hard: no auto-fill. Fiendish: every 2nd clue letter is an animal, no auto-fill.
+   Code key strips under the puzzle let players note what they think each emoji stands for. */
+:root{--ink:#111;--soft:#777;--box:#999;--tab:#f4f4f4;--hi:#fff3c4;--ok:#2e8b4a;--bad:#c93c3c;--c:clamp(24px,calc((100vw - 150px)/9),34px)}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:inherit}
+main{max-width:520px;margin:0 auto;padding:14px 10px 96px;display:flex;flex-direction:column;align-items:center}
+.top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.tmghome{width:40px;height:40px;border:1px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink);flex:none;text-decoration:none}
+.masthead{text-align:center;flex:1}
+.masthead h1{margin:0;font-size:28px;line-height:1;font-style:italic;font-weight:800;transform:skewX(-8deg)}
+.dateline{margin-top:4px;font-size:12px;color:var(--soft);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:3px 0}
+.spacer40{width:40px;flex:none}
+.tabs{display:flex;gap:6px;margin:4px 0 12px;flex-wrap:wrap;justify-content:center}
+.tabs button{font:inherit;font-weight:600;font-size:15px;min-height:40px;padding:0 16px;border:1px solid var(--ink);border-radius:20px;background:#fff;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tick{color:var(--ok);margin-left:4px}
+.tabs button[aria-pressed=true] .tick{color:#9fe0b0}
+details.how{width:100%;max-width:420px;background:#fff;border:1px solid var(--ink);border-radius:6px;padding:8px 12px;margin-bottom:12px;font-size:14px}
+details.how summary{font-weight:700;cursor:pointer}
+details.how ol{margin:6px 0 2px;padding-left:20px}details.how li{margin:3px 0}
+details.how p{margin:6px 0 2px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="tmghome" href="/" aria-label="All games"></a>
+    <div class="masthead"><h1>eCodji</h1><div class="dateline" id="dateline"></div></div>
+    <div class="spacer40"></div>
+  </div>
+
+  <div class="tabs" id="tabs" role="group" aria-label="Level">
+    <button type="button" data-l="easy">Easy</button>
+    <button type="button" data-l="hard">Hard</button>
+    <button type="button" data-l="fiendish">Fiendish</button>
+  </div>
+
+  <div class="grid2">
+  <details class="how" id="how">
+    <summary>How to play</summary>
+    <ol>
+      <li>Every emoji stands for one letter. The same emoji is always the same letter.</li>
+      <li>Each row is one answer. The grey box is a hint; the category is beside it.</li>
+      <li>Type your answers in the boxes under the emojis. Solve all five to finish.</li>
+      <li>Use the code key in the puzzle box to note which letter you think each emoji is.</li>
+    </ol>
+    <p><b>Easy:</b> plain hints, and auto-fill is on: a letter fills every box with the same emoji (you can switch it off). <b>Hard:</b> sideways hints, no auto-fill. <b>Fiendish:</b> each hint is in red boxes, with every second letter swapped for an animal. The animals in the red boxes are a <b>different code</b> from the emojis in the black boxes, so crack each one separately. Note each decoded animal in the small box above it. No auto-fill.</p>
+  </details>
+  <div class="info" id="info">
+  <div class="daily">
+    <h2>A new puzzle every day</h2>
+    <p>There's a fresh Easy, Hard and Fiendish eCodji every day (UK time). To get it daily, add this page to your phone's home screen (<a href="/add/">how</a>), or bookmark it.</p>
+  </div>
+  <div class="arch">
+    <h2>Archive</h2>
+    <ul id="arch"></ul>
+  </div>
+  </div>
+
+  <style>
+  .outer{width:fit-content;max-width:100%;border:1px solid var(--ink);border-radius:6px;padding:14px}
+  .ptitle{margin:0 0 12px;text-align:center;font-size:13px;color:var(--soft)}
+  .row{display:flex;align-items:center;gap:3px}
+  .pair+.pair{margin-top:10px}.pair .row+.row{margin-top:3px}
+  .clue,.sp{width:var(--cw);height:var(--c);flex:none}
+  .clue{display:flex;align-items:center;padding-left:6px;border:1px solid var(--ink);background:var(--tab);font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden}
+  .clue .ce{font-size:13px;margin:0 1px}
+  .clue small{display:none}
+  .cell,.ans{width:var(--c);height:var(--c);flex:none;display:flex;align-items:center;justify-content:center;border:1px solid var(--ink);border-radius:0}
+  .cell{font-size:calc(var(--c)*.55);cursor:pointer;user-select:none;-webkit-user-select:none}
+  .ans{border-color:var(--box);background:transparent;color:var(--ink);font-family:inherit;font-weight:700;font-size:calc(var(--c)*.55);line-height:1;text-align:center;text-transform:uppercase;padding:0;caret-color:transparent;outline:none;transition:background .15s;-webkit-appearance:none;appearance:none}
+  .cat{margin-left:5px;white-space:nowrap;font-size:11px;color:var(--soft)}
+  .same{background:var(--hi)}
+  .ans:focus,.kin:focus{border:2px solid var(--ink)}
+  .ans.clash{color:var(--bad)}
+  .pop{animation:pop .25s ease}
+  @keyframes pop{50%{transform:scale(1.18)}}
+  .solved .ans{border-color:var(--ok);color:var(--ok)}
+  .legal{margin:12px 0 0;text-align:center;font-size:10px;color:var(--soft)}
+  /* Fiendish: the coded hint sits on its own line above each row */
+  .stacked .pair .row:first-child{margin-top:4px}
+  .stacked .cluebar{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid var(--ink);padding:0 2px 3px}
+  .stacked .cluebar b{font-size:17px;letter-spacing:.5px;white-space:nowrap}
+  .stacked .cluebar b .ce{font-size:16px;margin:0 1px}
+  .stacked .cluebar span{font-size:11px;color:var(--soft);white-space:nowrap}
+  .stacked .pair+.pair{margin-top:18px}
+  .cluerow{flex-wrap:wrap;row-gap:4px;margin-bottom:6px;align-items:flex-end}
+  .cbw{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .cbn,.cbs{width:calc(var(--c)*.55);height:calc(var(--c)*.55);flex:none}
+  .cbn{box-sizing:border-box;border:1px solid #e29a9a;background:#fff;color:#d23b3b;font-family:inherit;font-weight:700;font-size:calc(var(--c)*.36);line-height:1;text-align:center;text-transform:uppercase;padding:0;caret-color:transparent;outline:none;border-radius:0;-webkit-appearance:none;appearance:none}
+  .cbn:focus{border:2px solid #d23b3b}
+  .cbn.same,.kin.csame{background:#fde7e7}
+  .cat2{align-self:flex-end;padding-bottom:8px}
+  .cb{width:var(--c);height:var(--c);flex:none;box-sizing:border-box;border:1.5px solid #d23b3b;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--c)*.5);color:#d23b3b;background:#fff}
+  .cb.an{font-size:calc(var(--c)*.55)}
+  .cat2{margin-left:8px;font-size:11px;color:var(--soft);white-space:nowrap}
+  .kgrp.c .ke{border:1.5px solid #d23b3b}
+  .kgrp.c .kin{border-color:#e29a9a}
+  @media (max-width:480px){
+    :root{--c:clamp(24px,calc((100vw - 128px)/9),34px)}
+    main{padding:12px 6px 96px}.outer{padding:10px 8px}
+    .clue{flex-direction:column;align-items:flex-start;justify-content:center;font-size:12px;line-height:1.05;padding-left:4px}
+    .clue small{display:block;font-size:9px;font-weight:400;color:var(--soft)}
+    .cat{display:none}
+    .stacked{--c:clamp(26px,calc((100vw - 60px)/9),36px)}
+  }
+  .status{margin-top:12px;text-align:center;font-size:14px;color:var(--soft);min-height:22px}
+  .status.win{color:var(--ok);font-weight:700;font-size:17px}
+  .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+  .btns button{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+  .btns button.main{background:var(--ink);color:#fff}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f0c400;outline-offset:2px}
+  .none{border:1px solid var(--ink);border-radius:6px;padding:20px;text-align:center;max-width:420px}
+  /* auto-fill switch (Easy only) */
+  .af{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:14px}
+  .af button{position:relative;width:46px;height:26px;border-radius:13px;border:1px solid var(--ink);background:#fff;cursor:pointer;padding:0}
+  .af button::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:transform .15s}
+  .af button[aria-checked=true]{background:var(--ink)}
+  .af button[aria-checked=true]::after{background:#fff;transform:translateX(20px)}
+  </style>
+  <div class="duo"><div class="lcol"><div id="afwrap"></div>
+  <div id="board"></div>
+  <div class="status" id="status" aria-live="polite"></div>
+  <div class="btns" id="btns"></div></div>
+
+  <style>
+  /* code key strips */
+  .keys{width:100%;max-width:440px;margin-top:20px;align-self:center;border:1px solid var(--ink);border-radius:6px;padding:12px 12px 14px}
+  .keys h2{margin:0 0 2px;font-size:15px;text-align:center}
+  .keys .sub{margin:0 0 10px;font-size:12px;color:var(--soft);text-align:center}
+  .keys h3{margin:12px 0 6px;font-size:12px;font-weight:600;color:var(--soft);border-bottom:1px solid #e3e3e3;padding-bottom:3px}
+  .keys h3:first-of-type{margin-top:4px}
+  .klines{display:flex;flex-direction:column;padding-left:6px}
+  .kline{display:flex;align-items:flex-end;justify-content:flex-start;gap:10px}
+  .kline+.kline{margin-top:10px}
+  .kgrp{display:flex;gap:10px}
+  .kgrp.c:empty{display:none}
+  .khead{display:flex;justify-content:center;gap:14px;font-size:11px;color:var(--soft);margin:0 0 6px}
+  .khead span{min-width:60px;text-align:center}
+  .kc{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .kc .ke{width:var(--c);height:var(--c);display:flex;align-items:center;justify-content:center;border:1px solid var(--ink);font-size:calc(var(--c)*.55);background:#fff}
+  .kin{width:var(--c);height:var(--c);border:1px solid var(--box);background:#fff;font-family:inherit;font-weight:700;font-size:calc(var(--c)*.55);text-align:center;text-transform:uppercase;padding:0;color:var(--ink);caret-color:transparent;outline:none;border-radius:0;-webkit-appearance:none;appearance:none}
+  .kin.linked{border-color:var(--ink)}
+  .clr{display:block;margin:12px auto 0;font:inherit;font-size:13px;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:32px}
+  </style>
+  </div>
+  </div>
+
+  <style>
+  .grid2{width:100%;display:flex;flex-direction:column;align-items:center}
+  .duo{display:contents}
+  .how{order:1}.lcol{order:2}.info{order:4}
+  .g{display:flex;flex-direction:column;align-items:center}
+  .gcol{display:contents}
+  .keycell{margin-top:20px;display:flex;flex-direction:column;align-items:center}
+  .keycell h2{margin:0;font-size:15px;text-align:center}
+  .keycell .sub{margin:2px 0 8px;font-size:12px;color:var(--soft);text-align:center}
+  .krow{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;max-width:100%}.krow+.krow{margin-top:8px}
+  @media (max-width:480px){.krow{gap:6px}}
+  .lcol{display:flex;flex-direction:column;align-items:center;max-width:100%}
+  .info{width:100%;max-width:420px;margin-top:22px}
+  .info .daily,.info .arch{width:100%;max-width:none;margin:0}
+  .info .arch{margin-top:16px}
+  .info .arch ul{max-height:190px;overflow-y:auto}
+  @media (min-width:900px){
+    main{max-width:1000px}
+    /* two equal columns, as wide as the wider of puzzle and key */
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:fit-content;gap:22px 24px;align-items:stretch}
+    .how,.info,.lcol{order:0}
+    .grid2{width:100%}
+    details.how,.info{max-width:none;width:100%;margin:0;border:1px solid var(--ink);border-radius:6px;padding:12px 18px;font-size:14px}
+    details.how summary{text-align:center;list-style:none;font-size:16px}
+    details.how summary::-webkit-details-marker{display:none}
+    /* one wide puzzle box; two columns whose centres sit under the two boxes above (gap = 2 x padding + 24) */
+    .lcol{grid-column:1 / -1;align-items:stretch}
+    .lcol .outer{width:100%;max-width:none;padding:16px 26px 20px}
+    .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:76px;justify-items:center;align-items:start}
+    .gcol{display:flex;flex-direction:column;align-items:flex-start;gap:26px;width:fit-content;max-width:100%}
+    .gcol .pair+.pair{margin-top:0}
+    .gcol .keycell{margin-top:0;align-items:flex-start}
+    .gcol .keycell h2,.gcol .keycell .sub{text-align:left}
+    .gcol .krow{justify-content:flex-start}
+    .af{justify-content:center}
+  }
+  section.arch{width:100%;max-width:420px;margin-top:26px}
+  section.arch h2,section.daily h2,.info h2{font-size:15px;margin:0 0 6px;border-bottom:1px solid var(--ink);padding-bottom:3px}
+  .arch ul{list-style:none;margin:0;padding:0}
+  .arch li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #e5e5e5;font-size:14px}
+  .arch li a{margin-left:10px;font-weight:600}
+  .arch .done{color:var(--ok)}
+  section.daily{width:100%;max-width:420px;margin-top:22px;font-size:14px}
+  .daily p{margin:4px 0}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.on{opacity:1}
+  .ver{margin-top:24px;font-size:11px;color:var(--soft)}
+  </style>
+
+  <div class="ver">eCodji&trade; &copy; 2026 twominute.games · v0.18 (test)</div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="fx" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
+
+<script>
+// ---- celebrations (8 Dec 2026): ten of them, one per day, the same for everyone that day
+const CELEB = (() => {
+const cv = document.getElementById('fx'), cx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1, raf = 0;
+function size() { DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+size(); addEventListener('resize', size);
+const rnd = (a, b) => a + Math.random() * (b - a);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function run(stepFn, ms) {
+  cancelAnimationFrame(raf); const t0 = performance.now();
+  const loop = now => { const t = now - t0; cx.clearRect(0, 0, W, H); const more = stepFn(t, Math.min(1, t / ms)); if (t < ms || more) raf = requestAnimationFrame(loop); else cx.clearRect(0, 0, W, H); };
+  raf = requestAnimationFrame(loop);
+}
+
+// ---- hot-air balloons: drawn balloons with stripes and baskets drifting up and swaying
+function balloons() {
+  const cols = [['#e53935', '#fdd835'], ['#1e88e5', '#ffffff'], ['#43a047', '#fb8c00'], ['#8e24aa', '#f48fb1'], ['#fb8c00', '#1e88e5'], ['#00acc1', '#fdd835']];
+  const B = [...Array(Math.round(Math.max(7, W / 110)))].map((_, i) => ({ x: rnd(0.05, 0.95) * W, y: H + rnd(40, 400), s: rnd(0.6, 1.25), v: rnd(0.12, 0.22), ph: rnd(0, 6), c: cols[i % cols.length] }));
+  run((t) => {
+    let alive = false;
+    B.forEach(b => {
+      const y = b.y - t * b.v * (H / 520) * 1.0, x = b.x + Math.sin(t / 700 + b.ph) * 14 * b.s, r = 26 * b.s;
+      if (y > -r * 3) alive = true;
+      cx.save(); cx.translate(x, y);
+      // envelope
+      cx.beginPath(); cx.moveTo(0, r * 1.25); cx.bezierCurveTo(-r * 1.25, r * .2, -r * 1.1, -r * 1.15, 0, -r * 1.15); cx.bezierCurveTo(r * 1.1, -r * 1.15, r * 1.25, r * .2, 0, r * 1.25); cx.closePath();
+      cx.fillStyle = b.c[0]; cx.fill();
+      cx.save(); cx.clip(); cx.fillStyle = b.c[1]; for (let k = -2; k <= 2; k += 2) { cx.beginPath(); cx.ellipse(k * r * .28, 0, r * .14, r * 1.3, 0, 0, Math.PI * 2); cx.fill(); } cx.restore();
+      cx.lineWidth = 1.5; cx.strokeStyle = 'rgba(0,0,0,.55)'; cx.stroke();
+      // ropes and basket
+      cx.beginPath(); cx.moveTo(-r * .32, r * 1.12); cx.lineTo(-r * .2, r * 1.6); cx.moveTo(r * .32, r * 1.12); cx.lineTo(r * .2, r * 1.6); cx.stroke();
+      cx.fillStyle = '#8d6e63'; cx.fillRect(-r * .24, r * 1.6, r * .48, r * .34); cx.strokeRect(-r * .24, r * 1.6, r * .48, r * .34);
+      cx.restore();
+    });
+    return alive && t < 9000;
+  }, 4200);
+}
+
+// ---- fireworks: rockets that burst into coloured sparks with gravity and fade
+function fireworks() {
+  const cols = ['#ff5252', '#ffd740', '#69f0ae', '#40c4ff', '#e040fb', '#ff9100', '#ffffff'];
+  const R = [], S = [];
+  for (let i = 0; i < 9; i++) R.push({ at: i * 380 + rnd(0, 200), x: rnd(.15, .85) * W, ty: rnd(.18, .45) * H, c: cols[i % cols.length], done: false });
+  let last = 0;
+  run((t) => {
+    const dt = Math.min(40, t - last) / 16.7; last = t;
+    // a soft dusk behind the bursts so they read on white
+    cx.fillStyle = 'rgba(15,20,45,' + (0.42 * Math.min(1, t / 400) * Math.max(0, 1 - Math.max(0, t - 4200) / 700)) + ')'; cx.fillRect(0, 0, W, H);
+    R.forEach(r => {
+      const k = (t - r.at) / 650; if (k < 0 || r.done) return;
+      const y = H - (H - r.ty) * Math.min(1, k);
+      if (k < 1) { cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(r.x, y, 2.4, 0, 7); cx.fill(); }
+      else { r.done = true; for (let j = 0; j < 70; j++) { const a = rnd(0, Math.PI * 2), sp = rnd(1.2, 4.6); S.push({ x: r.x, y: r.ty, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: Math.random() < .2 ? '#fff' : r.c }); } }
+    });
+    for (let i = S.length - 1; i >= 0; i--) { const p = S[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += .05 * dt; p.vx *= .985; p.life -= .012 * dt;
+      if (p.life <= 0) { S.splice(i, 1); continue; } cx.globalAlpha = Math.max(0, p.life); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, 2.2, 0, 7); cx.fill(); }
+    cx.globalAlpha = 1;
+    return S.length > 0 && t < 7000;
+  }, 4600);
+}
+
+// ---- geese: a honking V of geese flying across, wings flapping
+function geese() {
+  const n = 11, lead = { x0: -120, y: H * rnd(.22, .35) }, sp = (W + 360) / 3800;
+  run((t) => {
+    const lx = lead.x0 + t * sp;
+    for (let i = 0; i < n; i++) {
+      const rank = Math.ceil(i / 2), side = i === 0 ? 0 : (i % 2 ? -1 : 1);
+      const x = lx - rank * 34, y = lead.y + side * rank * 22 + Math.sin(t / 260 + i) * 2;
+      drawGoose(x, y, Math.sin(t / 110 + i * .7));
+    }
+    return lx - 6 * 34 < W + 60;
+  }, 3800);
+}
+function drawGoose(x, y, flap) {
+  cx.save(); cx.translate(x, y);
+  cx.fillStyle = '#6d5f53'; cx.beginPath(); cx.ellipse(0, 0, 13, 5.5, 0, 0, 7); cx.fill();            // body
+  cx.fillStyle = '#efe7dc'; cx.beginPath(); cx.ellipse(-2, 2, 9, 3, 0, 0, 7); cx.fill();             // pale belly
+  cx.strokeStyle = '#1b1b1b'; cx.lineWidth = 3.2; cx.lineCap = 'round';
+  cx.beginPath(); cx.moveTo(10, -1); cx.quadraticCurveTo(17, -3, 21, -2); cx.stroke();                 // black neck
+  cx.fillStyle = '#1b1b1b'; cx.beginPath(); cx.ellipse(22, -2.2, 3.4, 2.6, 0, 0, 7); cx.fill();       // head
+  cx.fillStyle = '#fff'; cx.beginPath(); cx.ellipse(21.5, -1.4, 1.6, 1, 0, 0, 7); cx.fill();         // white cheek
+  cx.fillStyle = '#4e4339'; cx.beginPath(); cx.moveTo(-3, -1); cx.lineTo(5, -1); cx.lineTo(1, -1 - 15 * flap); cx.closePath(); cx.fill();   // wing
+  cx.restore();
+}
+
+// ---- rabbit from a hat: a top hat appears on the card, a rabbit pops out, sparkles and a little bow
+function rabbit() {
+  const c = document.getElementById('card').getBoundingClientRect();
+  const hx = c.left + c.width / 2, hy = Math.min(H - 60, c.top + c.height * .55);
+  const sp = [...Array(26)].map(() => ({ a: rnd(-Math.PI, 0), d: rnd(40, 120), s: rnd(2, 4.5), c: ['#ffd740', '#fff59d', '#ff80ab', '#80d8ff'][Math.floor(rnd(0, 4))] }));
+  run((t) => {
+    const fadeOut = Math.max(0, 1 - Math.max(0, t - 3600) / 600);
+    cx.globalAlpha = fadeOut;
+    cx.fillStyle = 'rgba(255,255,255,.75)'; cx.fillRect(0, 0, W, H);                       // dim the page so the trick stands out
+    const hatIn = Math.min(1, t / 350);
+    // rabbit rises after 600ms, overshoots, settles
+    const k = Math.max(0, (t - 600) / 700), rise = k >= 1 ? 1 + Math.sin(Math.min(1, (t - 1300) / 500) * Math.PI) * .06 : 1 - Math.pow(1 - k, 3);
+    drawRabbit(hx, hy - 10 - rise * 80, Math.min(1, k * 3), t);
+    drawHat(hx, hy, hatIn);
+    // sparkles burst as the rabbit appears
+    if (t > 900) { const s = Math.min(1, (t - 900) / 900); sp.forEach(p => { const x = hx + Math.cos(p.a) * p.d * s, y = hy - 40 + Math.sin(p.a) * p.d * s;
+      cx.globalAlpha = fadeOut * (1 - s * .6); cx.fillStyle = p.c; star(x, y, p.s * (1 + s)); }); }
+    cx.globalAlpha = 1;
+    return t < 4200;
+  }, 4200);
+}
+function drawHat(x, y, k) {
+  cx.save(); cx.translate(x, y); cx.scale(k, k);
+  cx.fillStyle = '#1b1b1b'; cx.beginPath(); cx.ellipse(0, 26, 62, 13, 0, 0, 7); cx.fill();                      // brim
+  cx.fillRect(-38, -40, 76, 66);                                                                               // crown
+  cx.fillStyle = '#c62828'; cx.fillRect(-38, 6, 76, 12);                                                       // band
+  cx.fillStyle = '#2b2b2b'; cx.beginPath(); cx.ellipse(0, -40, 38, 9, 0, 0, 7); cx.fill();                     // opening
+  cx.restore();
+}
+function drawRabbit(x, y, vis, t) {
+  if (vis <= 0) return;
+  cx.save(); cx.translate(x, y); cx.globalAlpha *= vis;
+  cx.save(); cx.beginPath(); cx.rect(-80, -200, 160, 238); cx.clip();                                         // hidden below the hat's opening
+  const wob = Math.sin(t / 160) * .08;
+  cx.fillStyle = '#f5f5f5'; cx.strokeStyle = '#9e9e9e'; cx.lineWidth = 1.5;
+  [[-12, -1], [12, 1]].forEach(([ex, d]) => { cx.save(); cx.translate(ex, -44); cx.rotate(d * .18 + wob * d); cx.beginPath(); cx.ellipse(0, -26, 9, 28, 0, 0, 7); cx.fill(); cx.stroke();
+    cx.fillStyle = '#f8bbd0'; cx.beginPath(); cx.ellipse(0, -26, 4.5, 20, 0, 0, 7); cx.fill(); cx.restore(); cx.fillStyle = '#f5f5f5'; });
+  cx.beginPath(); cx.ellipse(0, -20, 28, 26, 0, 0, 7); cx.fill(); cx.stroke();                                   // head
+  cx.beginPath(); cx.ellipse(0, 20, 30, 24, 0, 0, 7); cx.fill(); cx.stroke();                                    // body
+  cx.fillStyle = '#212121'; cx.beginPath(); cx.arc(-10, -24, 3.2, 0, 7); cx.arc(10, -24, 3.2, 0, 7); cx.fill();  // eyes
+  cx.fillStyle = '#f48fb1'; cx.beginPath(); cx.ellipse(0, -14, 4, 3, 0, 0, 7); cx.fill();                         // nose
+  cx.strokeStyle = '#757575'; cx.lineWidth = 1; cx.beginPath(); [[-1, -12], [1, -12]].forEach(([s]) => { cx.moveTo(s * 6, -13); cx.lineTo(s * 24, -16); cx.moveTo(s * 6, -11); cx.lineTo(s * 24, -9); }); cx.stroke();
+  // a little wave with one paw
+  cx.fillStyle = '#f5f5f5'; cx.strokeStyle = '#9e9e9e'; cx.lineWidth = 1.5; cx.save(); cx.translate(24, 4); cx.rotate(-1 + Math.sin(t / 180) * .35); cx.beginPath(); cx.ellipse(0, -12, 7, 14, 0, 0, 7); cx.fill(); cx.stroke(); cx.restore();
+  cx.restore(); cx.restore();
+}
+function star(x, y, r) { cx.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? r * .4 : r; cx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } cx.closePath(); cx.fill(); }
+
+// gentle version for reduced motion: a soft green glow behind "Solved!"
+function gentle() { const w = document.getElementById('status'); w.style.transition = 'background .6s'; w.style.background = '#e7f5ec'; setTimeout(() => w.style.background = '', 1600); }
+
+
+// ---- kites: diamond kites with bows on their tails, bobbing up from the bottom on the wind
+function kites() {
+  const cols = [['#e53935', '#fdd835'], ['#1e88e5', '#ff7043'], ['#43a047', '#ffee58'], ['#8e24aa', '#4dd0e1'], ['#fb8c00', '#3949ab']];
+  const K = [...Array(Math.max(5, Math.round(W / 170)))].map((_, i) => ({ x: (i + .5) / Math.max(5, Math.round(W / 170)) * W + rnd(-30, 30), top: rnd(.12, .42) * H, s: rnd(.8, 1.2), ph: rnd(0, 6), c: cols[i % cols.length], d: rnd(0, 500) }));
+  run((t) => {
+    const out = Math.max(0, (t - 3400) / 900);
+    K.forEach(k => {
+      const rise = Math.min(1, Math.max(0, (t - k.d) / 1400)), e = 1 - Math.pow(1 - rise, 3);
+      const x = k.x + Math.sin(t / 600 + k.ph) * 22, y = H + 80 - (H + 80 - k.top) * e - out * (H * .9), sz = 30 * k.s, tilt = Math.sin(t / 500 + k.ph) * .25;
+      // string to the bottom of the screen
+      cx.strokeStyle = 'rgba(60,60,60,.5)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(x, y + sz); cx.quadraticCurveTo(x + 40, y + (H - y) * .6, k.x - 30, H + 20); cx.stroke();
+      // tail with bows
+      cx.strokeStyle = '#555'; cx.beginPath(); for (let j = 0; j <= 6; j++) { const tx = x + Math.sin(t / 220 + j + k.ph) * 10, ty = y + sz * 1.3 + j * 14; j ? cx.lineTo(tx, ty) : cx.moveTo(tx, ty); } cx.stroke();
+      for (let j = 1; j <= 3; j++) { const tx = x + Math.sin(t / 220 + j * 2 + k.ph) * 10, ty = y + sz * 1.3 + j * 28; cx.fillStyle = k.c[j % 2]; cx.beginPath(); cx.moveTo(tx, ty); cx.lineTo(tx - 7, ty - 5); cx.lineTo(tx - 7, ty + 5); cx.closePath(); cx.moveTo(tx, ty); cx.lineTo(tx + 7, ty - 5); cx.lineTo(tx + 7, ty + 5); cx.closePath(); cx.fill(); }
+      // the kite
+      cx.save(); cx.translate(x, y); cx.rotate(tilt);
+      cx.beginPath(); cx.moveTo(0, -sz); cx.lineTo(sz * .7, 0); cx.lineTo(0, sz * 1.3); cx.lineTo(-sz * .7, 0); cx.closePath();
+      cx.fillStyle = k.c[0]; cx.fill(); cx.save(); cx.clip(); cx.fillStyle = k.c[1]; cx.fillRect(0, -sz, sz, sz); cx.fillRect(-sz, 0, sz, sz * 1.3); cx.restore();
+      cx.strokeStyle = 'rgba(0,0,0,.6)'; cx.lineWidth = 1.5; cx.stroke(); cx.beginPath(); cx.moveTo(0, -sz); cx.lineTo(0, sz * 1.3); cx.moveTo(-sz * .7, 0); cx.lineTo(sz * .7, 0); cx.stroke();
+      cx.restore();
+    });
+    return t < 4400;
+  }, 4400);
+}
+
+// ---- plane with a "WELL DONE!" banner across the sky
+function plane() {
+  const y = Math.max(70, H * .2), len = Math.min(320, W * .55), sp = (W + len + 260) / 4200;
+  run((t) => {
+    const px = W + 90 - t * sp;                      // flies right to left
+    const bx = px + 70, wave = k => Math.sin(t / 140 + k / 30) * 5;
+    // tow rope
+    cx.strokeStyle = '#555'; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(px + 30, y); cx.lineTo(bx, y + 4); cx.stroke();
+    // banner, rippling
+    cx.beginPath(); cx.moveTo(bx, y - 16 + wave(0));
+    for (let k = 0; k <= len; k += 10) cx.lineTo(bx + k, y - 16 + wave(k));
+    for (let k = len; k >= 0; k -= 10) cx.lineTo(bx + k, y + 22 + wave(k));
+    cx.closePath(); cx.fillStyle = '#fff'; cx.fill(); cx.strokeStyle = '#d32f2f'; cx.lineWidth = 2; cx.stroke();
+    cx.fillStyle = '#d32f2f'; cx.font = `800 ${Math.round(len / 8.5)}px "Segoe UI",system-ui,sans-serif`; cx.textBaseline = 'middle'; cx.textAlign = 'center';
+    cx.fillText('WELL DONE!', bx + len / 2, y + 3 + wave(len / 2));
+    // the plane (a little red biplane)
+    cx.save(); cx.translate(px, y);
+    cx.fillStyle = '#c62828'; cx.beginPath(); cx.ellipse(0, 0, 34, 9, 0, 0, 7); cx.fill();
+    cx.fillStyle = '#ef5350'; cx.fillRect(-6, -22, 18, 6); cx.fillRect(-6, 12, 18, 6); cx.fillStyle = '#555'; cx.fillRect(0, -16, 2, 28); cx.fillRect(8, -16, 2, 28);
+    cx.fillStyle = '#c62828'; cx.beginPath(); cx.moveTo(26, -2); cx.lineTo(40, -18); cx.lineTo(42, -2); cx.closePath(); cx.fill();   // tail fin
+    cx.fillStyle = '#90caf9'; cx.beginPath(); cx.ellipse(-12, -6, 7, 4, 0, 0, 7); cx.fill();
+    cx.strokeStyle = '#333'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(-36, -12 * Math.cos(t / 30)); cx.lineTo(-36, 12 * Math.cos(t / 30)); cx.stroke();   // propeller
+    cx.restore();
+    return bx < W + 40 + len && t < 6000;
+  }, 4200);
+}
+
+// ---- rocket launch: smoke billows at the bottom, the rocket climbs with a flame and leaves a trail
+function launch() {
+  const x0 = W * .5, puffs = [];
+  run((t) => {
+    const k = Math.max(0, (t - 500) / 3000), y = H - 70 - (H + 220) * k * k;
+    const shake = t < 700 ? Math.sin(t / 15) * 2 : 0;
+    if (t % 2 < 1 || puffs.length < 200) puffs.push({ x: x0 + rnd(-10, 10), y: Math.min(H - 20, y + 60), r: rnd(8, 18), vx: rnd(-1.6, 1.6), vy: rnd(0.2, 1.2), a: .9 });
+    puffs.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += .35; p.a *= .985; cx.fillStyle = `rgba(200,200,205,${p.a})`; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); });
+    cx.save(); cx.translate(x0 + shake, y);
+    const fl = 26 + Math.sin(t / 30) * 8;                                       // flame
+    cx.fillStyle = '#ffb300'; cx.beginPath(); cx.moveTo(-10, 40); cx.quadraticCurveTo(0, 40 + fl * 2, 10, 40); cx.fill();
+    cx.fillStyle = '#fff59d'; cx.beginPath(); cx.moveTo(-5, 40); cx.quadraticCurveTo(0, 40 + fl, 5, 40); cx.fill();
+    cx.fillStyle = '#eceff1'; cx.beginPath(); cx.moveTo(0, -60); cx.quadraticCurveTo(18, -30, 16, 36); cx.lineTo(-16, 36); cx.quadraticCurveTo(-18, -30, 0, -60); cx.fill();
+    cx.strokeStyle = '#90a4ae'; cx.lineWidth = 1.5; cx.stroke();
+    cx.fillStyle = '#e53935'; cx.beginPath(); cx.moveTo(0, -60); cx.quadraticCurveTo(10, -46, 12, -36); cx.lineTo(-12, -36); cx.quadraticCurveTo(-10, -46, 0, -60); cx.fill();
+    cx.beginPath(); cx.moveTo(-16, 20); cx.lineTo(-30, 44); cx.lineTo(-16, 38); cx.closePath(); cx.moveTo(16, 20); cx.lineTo(30, 44); cx.lineTo(16, 38); cx.closePath(); cx.fill();
+    cx.fillStyle = '#4fc3f7'; cx.beginPath(); cx.arc(0, -12, 7, 0, 7); cx.fill(); cx.strokeStyle = '#37474f'; cx.lineWidth = 2; cx.stroke();
+    cx.restore();
+    return t < 4000;
+  }, 4000);
+}
+
+// ---- ten-pin strike: a ball rolls up the lane and the pins scatter
+function tenpin() {
+  const baseY = H * .62, px = W * .66, pins = [];
+  const rows = [[0], [-1, 1], [-2, 0, 2], [-3, -1, 1, 3]];
+  rows.forEach((r, ri) => r.forEach(c => pins.push({ x: px + ri * 26, y: baseY + c * 13, vx: 0, vy: 0, a: 0, va: 0, hit: false })));
+  run((t) => {
+    cx.fillStyle = 'rgba(255,248,225,.92)'; cx.fillRect(0, baseY - 90, W, 180);                           // the lane
+    cx.strokeStyle = '#d7b98a'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(0, baseY - 90); cx.lineTo(W, baseY - 90); cx.moveTo(0, baseY + 90); cx.lineTo(W, baseY + 90); cx.stroke();
+    const bx = -40 + t * (px + 60) / 1300, by = baseY + Math.sin(t / 400) * 4;
+    pins.forEach(p => {
+      if (!p.hit && bx > p.x - 30) { p.hit = true; p.vx = rnd(3, 9); p.vy = rnd(-7, 7) + (p.y - baseY) * .12; p.va = rnd(-.35, .35); }
+      if (p.hit) { p.x += p.vx; p.y += p.vy; p.vy += .25; p.a += p.va; }
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a);
+      cx.fillStyle = '#fff'; cx.strokeStyle = '#999'; cx.lineWidth = 1.2;
+      cx.beginPath(); cx.ellipse(0, -16, 5, 6, 0, 0, 7); cx.ellipse(0, 4, 9, 13, 0, 0, 7); cx.fill(); cx.stroke();
+      cx.fillStyle = '#e53935'; cx.fillRect(-5, -10, 10, 3);
+      cx.restore();
+    });
+    if (bx < W + 40) { cx.fillStyle = '#283593'; cx.beginPath(); cx.arc(bx, by, 22, 0, 7); cx.fill(); cx.fillStyle = '#0d1442'; [[-6, -7], [3, -9], [-1, 0]].forEach(([a, b]) => { cx.beginPath(); cx.arc(bx + a, by + b, 3, 0, 7); cx.fill(); }); }
+    if (t > 1500) { cx.fillStyle = '#d32f2f'; cx.font = `800 ${Math.min(64, W / 9)}px "Segoe UI",system-ui,sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      cx.globalAlpha = Math.min(1, (t - 1500) / 300) * Math.max(0, 1 - Math.max(0, t - 3600) / 500); cx.fillText('STRIKE!', W / 2, baseY - 140); cx.globalAlpha = 1; }
+    return t < 4100;
+  }, 4100);
+}
+
+// ---- wickets: a cricket ball flies in, stumps cartwheel and the bails fly off
+function wickets() {
+  const gx = W * .55, gy = H * .66, parts = [];
+  for (let i = -1; i <= 1; i++) parts.push({ kind: 'stump', x: gx + i * 16, y: gy, a: 0, vx: 0, vy: 0, va: 0 });
+  [-1, 1].forEach(i => parts.push({ kind: 'bail', x: gx + i * 8, y: gy - 64, a: 0, vx: 0, vy: 0, va: 0 }));
+  let hit = false;
+  run((t) => {
+    cx.fillStyle = 'rgba(232,245,233,.92)'; cx.fillRect(0, gy - 140, W, 220);
+    cx.fillStyle = '#c8e6c9'; cx.fillRect(gx - 60, gy - 140, 120, 220);
+    cx.strokeStyle = '#fff'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(gx - 60, gy + 10); cx.lineTo(gx + 60, gy + 10); cx.stroke();
+    const k = Math.min(1, t / 900), bx = -30 + (gx + 30) * k, by = gy - 120 + 80 * k + Math.sin(k * Math.PI) * -40;
+    if (k >= 1 && !hit) { hit = true; parts.forEach(p => { p.vx = rnd(2, 8); p.vy = rnd(-9, -4); p.va = rnd(-.3, .3) * (p.kind === 'bail' ? 2 : 1); }); }
+    parts.forEach(p => {
+      if (hit) { p.x += p.vx; p.y += p.vy; p.vy += .35; p.a += p.va; }
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a);
+      if (p.kind === 'stump') { cx.fillStyle = '#f5deb3'; cx.strokeStyle = '#a1887f'; cx.lineWidth = 1; cx.fillRect(-3, -60, 6, 60); cx.strokeRect(-3, -60, 6, 60); }
+      else { cx.fillStyle = '#d7ccc8'; cx.fillRect(-8, -2, 16, 4); }
+      cx.restore();
+    });
+    if (!hit || t < 1600) { const x = hit ? gx + (t - 900) * .5 : bx, y = hit ? gy - 40 - (t - 900) * .2 : by; cx.fillStyle = '#b71c1c'; cx.beginPath(); cx.arc(x, y, 7, 0, 7); cx.fill(); cx.strokeStyle = '#fff'; cx.lineWidth = 1; cx.beginPath(); cx.arc(x, y, 7, -1.2, 1.2); cx.stroke(); }
+    if (t > 1100) { cx.fillStyle = '#1b5e20'; cx.font = `800 ${Math.min(60, W / 9)}px "Segoe UI",system-ui,sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      cx.globalAlpha = Math.min(1, (t - 1100) / 300) * Math.max(0, 1 - Math.max(0, t - 3600) / 500); cx.fillText('HOWZAT!', W / 2, gy - 190); cx.globalAlpha = 1; }
+    return t < 4100;
+  }, 4100);
+}
+
+// ---- ice hockey goal: a puck slides into the net, the net bulges and the goal light flashes
+function hockey() {
+  const nx = W * .72, ny = H * .6;
+  run((t) => {
+    cx.fillStyle = 'rgba(227,242,253,.94)'; cx.fillRect(0, ny - 120, W, 220);                           // ice
+    cx.strokeStyle = '#e53935'; cx.lineWidth = 4; cx.beginPath(); cx.moveTo(nx - 20, ny - 120); cx.lineTo(nx - 20, ny + 100); cx.stroke();   // goal line
+    const k = Math.min(1, t / 900), px = -20 + (nx + 10) * k, py = ny + 30 - 20 * k;
+    const bulge = t > 900 ? Math.sin(Math.min(1, (t - 900) / 300) * Math.PI) * 18 : 0;
+    // net
+    cx.strokeStyle = '#c62828'; cx.lineWidth = 5; cx.beginPath(); cx.moveTo(nx - 20, ny + 50); cx.lineTo(nx - 20, ny - 20); cx.lineTo(nx + 30, ny - 20); cx.lineTo(nx + 30, ny + 50); cx.stroke();
+    cx.strokeStyle = 'rgba(120,120,120,.6)'; cx.lineWidth = 1;
+    for (let i = 0; i <= 6; i++) { cx.beginPath(); cx.moveTo(nx - 20 + i * 8, ny - 20); cx.quadraticCurveTo(nx - 20 + i * 8 + bulge, ny + 15, nx - 20 + i * 8, ny + 50); cx.stroke(); }
+    for (let j = 0; j <= 7; j++) { cx.beginPath(); cx.moveTo(nx - 20, ny - 20 + j * 10); cx.lineTo(nx + 30 + bulge * Math.sin(j / 7 * Math.PI), ny - 20 + j * 10); cx.stroke(); }
+    // puck
+    if (t < 1300) { cx.fillStyle = '#111'; cx.beginPath(); cx.ellipse(t > 900 ? nx + 18 : px, py, 10, 5, 0, 0, 7); cx.fill(); }
+    // goal light and text
+    if (t > 900) { const on = Math.floor((t - 900) / 180) % 2 === 0;
+      cx.fillStyle = on ? '#ff1744' : '#7f0000'; cx.beginPath(); cx.arc(nx + 5, ny - 50, 12, 0, 7); cx.fill();
+      if (on) { cx.fillStyle = 'rgba(255,23,68,.18)'; cx.beginPath(); cx.arc(nx + 5, ny - 50, 40, 0, 7); cx.fill(); }
+      cx.fillStyle = '#c62828'; cx.font = `800 ${Math.min(64, W / 9)}px "Segoe UI",system-ui,sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      cx.globalAlpha = Math.max(0, 1 - Math.max(0, t - 3600) / 500); cx.fillText('GOAL!', W / 2, ny - 170); cx.globalAlpha = 1; }
+    return t < 4100;
+  }, 4100);
+}
+
+
+const FX = [balloons, fireworks, geese, rabbit, kites, plane, launch, tenpin, wickets, hockey];
+return n => reduce ? gentle() : FX[(n - 1) % FX.length]();
+})();
+</script>
+<script>
+{
+const VERSION = 'v0.18';
+const START = '2026-12-07';                 // puzzle No. 1
+const PUZZLES = [{"lvl": "easy", "n": 1, "rows": [["Geography", [["C", 0], ["a", 0], ["p", 0], ["i", 0], ["t", 0], ["a", 0], ["l", 0]], ["⚓", "🍔", "🦀", "🍋", "🐙"]], ["Sport", [["R", 0], ["a", 0], ["c", 0], ["k", 0], ["e", 0], ["t", 0]], ["⛲", "🍇", "🎩", "🎩", "🍋", "🐙"]], ["Science", [["M", 0], ["e", 0], ["t", 0], ["a", 0], ["l", 0]], ["🍋", "🦀", "🐝", "🎩"]], ["Music", [["B", 0], ["e", 0], ["a", 0], ["t", 0], ["l", 0], ["e", 0]], ["🍐", "🍇", "🎩", "🎩", "🐝", "🎩"]], ["Food & drink", [["I", 0], ["t", 0], ["a", 0], ["l", 0], ["i", 0], ["a", 0], ["n", 0]], ["🐙", "⚓", "🍔", "🧣", "🧩", "🍇", "⛲", "⛲", "🍋"]]], "key": "SVRURUhHQVBTfE5PTk5FTHxOT1JJfFNJTk5FVHxTSVJBUA=="}, {"lvl": "easy", "n": 2, "rows": [["Geography", [["R", 0], ["i", 0], ["v", 0], ["e", 0], ["r", 0]], ["🐍", "🪁", "🌽", "🔔", "⛄", "🎸"]], ["Sport", [["F", 0], ["a", 0], ["i", 0], ["r", 0], ["w", 0], ["a", 0], ["y", 0]], ["🎈", "🧲", "🌵", "🎩"]], ["Art", [["S", 0], ["u", 0], ["n", 0], ["f", 0], ["l", 0], ["o", 0], ["w", 0], ["e", 0], ["r", 0], ["s", 0]], ["🦉", "🌽", "🎯", "🎈", "🧲", "🎈", "🪁"]], ["History", [["B", 0], ["a", 0], ["t", 0], ["t", 0], ["l", 0], ["e", 0]], ["🪁", "🌽", "🎸", "🐍", "🍊", "🎯", "🎈", "🎸"]], ["Nature & animals", [["S", 0], ["t", 0], ["r", 0], ["i", 0], ["p", 0], ["e", 0], ["s", 0]], ["🐍", "🍊", "🎈", "⛄", "🐙"]]], "key": "UkVHSVR8U0dOSVRTQUh8SEdPR05BVnxGTE9HfFNFTUFIVA=="}, {"lvl": "easy", "n": 3, "rows": [["Geography", [["E", 0], ["t", 0], ["e", 0], ["r", 0], ["n", 0], ["a", 0], ["l", 0]], ["⚓", "🦋", "🎈", "🧩"]], ["Sport", [["C", 0], ["u", 0], ["e", 0]], ["🦊", "🌙", "🦋", "🦋", "🐝", "🧩", "⚓"]], ["Film & TV", [["W", 0], ["i", 0], ["z", 0], ["a", 0], ["r", 0], ["d", 0]], ["⛄", "🦋", "🦉", "🦉", "🧩", "⚓"]], ["Literature", [["A", 0], ["u", 0], ["s", 0], ["t", 0], ["e", 0], ["n", 0]], ["🧩", "🎈", "🎈", "🍒"]], ["Space", [["R", 0], ["e", 0], ["d", 0], [" ", 0], ["p", 0], ["l", 0], ["a", 0], ["n", 0], ["e", 0], ["t", 0]], ["🎈", "🍒", "⚓", "🦊"]]], "key": "U1JBTXxBTU1FfFJFVFRPUHxSRUtPT05TfEVNT1I="}, {"lvl": "easy", "n": 4, "rows": [["Geography", [["P", 0], ["e", 0], ["a", 0], ["k", 0]], ["⛲", "🎸", "⛲", "🍔", "⛲", "🪁", "🧊"]], ["Sport", [["O", 0], ["a", 0], ["r", 0], ["s", 0]], ["🍔", "🌋", "🦁", "🐳", "🍇", "🎯"]], ["Famous people", [["P", 0], ["h", 0], ["y", 0], ["s", 0], ["i", 0], ["c", 0], ["i", 0], ["s", 0], ["t", 0]], ["⛲", "🐳", "🍇", "🪁", "🧊", "⛲", "🐳", "🍇"]], ["Science", [["C", 0], ["h", 0], ["a", 0], ["r", 0], ["g", 0], ["e", 0]], ["🍩", "🍔", "🌋", "🧊", "🌋", "🍇"]], ["Music", [["M", 0], ["o", 0], ["z", 0], ["a", 0], ["r", 0], ["t", 0]], ["🌋", "🍩", "⛲", "🍔", "🎩"]]], "key": "QVJFUE98Tk9UT1JQfE5JRVRTTklFfEdOSVdPUnxUU0VSRVZF"}, {"lvl": "easy", "n": 5, "rows": [["Geography", [["D", 0], ["e", 0], ["s", 0], ["e", 0], ["r", 0], ["t", 0]], ["🌸", "🔔", "🎩", "🔔", "🍒", "🔔"]], ["Sport", [["B", 0], ["u", 0], ["l", 0], ["l", 0], ["s", 0], ["e", 0], ["y", 0], ["e", 0]], ["🎯", "🔔", "🍒", "🐙", "🌸"]], ["Food & drink", [["B", 0], ["r", 0], ["e", 0], ["a", 0], ["k", 0], ["f", 0], ["a", 0], ["s", 0], ["t", 0]], ["🐙", "🦁", "🔔", "🌸", "🐙"]], ["Art", [["S", 0], ["c", 0], ["u", 0], ["l", 0], ["p", 0], ["t", 0], ["o", 0], ["r", 0]], ["🍒", "🦁", "🎯", "🎸", "🦉"]], ["History", [["Q", 0], ["u", 0], ["e", 0], ["e", 0], ["n", 0]], ["🦋", "🎸", "⚓", "🐙", "🦁", "🍒", "🎸", "🔔"]]], "key": "QUlST1RDSVZ8TklET1J8VFNBT1R8U1RSQUR8QVJBSEFT"}, {"lvl": "easy", "n": 6, "rows": [["Geography", [["V", 0], ["o", 0], ["l", 0], ["c", 0], ["a", 0], ["n", 0], ["o", 0]], ["🦋", "🦀", "🧲", "🦉"]], ["Sport", [["A", 0], ["s", 0], ["h", 0], ["e", 0], ["s", 0]], ["🍔", "🧩", "🚀", "🍔", "🌋", "🦋", "🦀"]], ["Nature & animals", [["A", 0], ["n", 0], ["t", 0], ["l", 0], ["e", 0], ["r", 0], ["s", 0]], ["🧩", "🦋", "🚀", "🧲", "🎈", "🦋", "🦋", "🧩"]], ["Film & TV", [["D", 0], ["o", 0], ["c", 0], ["t", 0], ["o", 0], ["r", 0]], ["🦀", "🦉", "🧩", "🎈", "🚀", "🎯"]], ["Literature", [["O", 0], ["l", 0], ["i", 0], ["v", 0], ["e", 0], ["r", 0]], ["🦀", "🍄", "🚀", "🎯", "🦀"]]], "key": "VFNJV1R8U0lEUkFUfFJFRUROSUVSfFRFS0NJUkN8QU5URQ=="}, {"lvl": "easy", "n": 7, "rows": [["Geography", [["F", 0], ["a", 0], ["l", 0], ["l", 0], ["s", 0]], ["🌽", "🍉", "🐍", "🎸", "🐍", "🌵", "🐍"]], ["Sport", [["T", 0], ["r", 0], ["a", 0], ["c", 0], ["k", 0]], ["🦊", "🍇", "🌵", "🍉", "🌽", "🎯"]], ["Space", [["R", 0], ["i", 0], ["n", 0], ["g", 0], ["e", 0], ["d", 0]], ["🦊", "🐍", "🎯", "🐙", "🌵", "🌽"]], ["Famous people", [["A", 0], ["p", 0], ["p", 0], ["l", 0], ["e", 0]], ["🌽", "🦁", "🪁", "🎯", "🍔", "🌽"]], ["Science", [["L", 0], ["a", 0], ["b", 0]], ["⛄", "🦁", "🐍", "🎈", "🦁", "🌵"]]], "key": "UkVLQUVCfE5PVFdFTnxOUlVUQVN8VE5JUlBTfEFSQUdBSU4="}, {"lvl": "hard", "n": 1, "rows": [["Geography", [["F", 0], ["j", 0], ["o", 0], ["r", 0], ["d", 0], ["s", 0]], ["🍄", "🎈", "🎯", "🧲", "🍉", "🌋"]], ["Sport", [["S", 0], ["a", 0], ["d", 0], ["d", 0], ["l", 0], ["e", 0]], ["🐍", "🎈", "🦊", "🍐", "🍔", "🌋"]], ["Science", [["L", 0], ["i", 0], ["t", 0], ["m", 0], ["u", 0], ["s", 0]], ["🍉", "🦊", "🧣", "🐝"]], ["Music", [["P", 0], ["u", 0], ["r", 0], ["p", 0], ["l", 0], ["e", 0]], ["❤️", "🎯", "🧣", "🍄", "🦊", "🍔"]], ["Food & drink", [["S", 0], ["p", 0], ["a", 0], ["n", 0], ["i", 0], ["s", 0], ["h", 0]], ["❤️", "🍉", "🍔", "🦀", "🦀", "🍉"]]], "key": "QUxMRUFQfEVDTklSUHxESUNBfFlFS0NPSnxZQVdST04="}, {"lvl": "hard", "n": 2, "rows": [["Geography", [["P", 0], ["a", 0], ["m", 0], ["p", 0], ["a", 0], ["s", 0]], ["🚀", "🎯", "🍄", "🦀", "🧩", "🪁", "🐙", "🧩", "🚀"]], ["Sport", [["S", 0], ["a", 0], ["b", 0], ["r", 0], ["e", 0]], ["🌸", "🦀", "🧩", "🐳", "🐙", "🧩", "🍄"]], ["Art", [["C", 0], ["l", 0], ["o", 0], ["c", 0], ["k", 0], ["s", 0]], ["🧲", "🚀", "🐞", "🐙"]], ["History", [["R", 0], ["o", 0], ["s", 0], ["e", 0], ["t", 0], ["t", 0], ["a", 0]], ["🦀", "🍄", "🐍", "🍊", "🪁"]], ["Nature & animals", [["B", 0], ["a", 0], ["m", 0], ["b", 0], ["o", 0], ["o", 0]], ["🍊", "🚀", "🧩", "🧲", "🚀"]]], "key": "QUROQVB8VFBZR0V8SUxBRHxHTklDTkVGfEFOSVRORUdSQQ=="}, {"lvl": "hard", "n": 3, "rows": [["Geography", [["B", 0], ["o", 0], ["s", 0], ["p", 0], ["h", 0], ["o", 0], ["r", 0], ["u", 0], ["s", 0]], ["🎸", "🍋", "🐳", "🌸", "🍐", "🧩", "🍇", "⛲"]], ["Sport", [["S", 0], ["c", 0], ["r", 0], ["u", 0], ["m", 0]], ["🐍", "🍇", "🐙", "🧩", "🧣"]], ["Film & TV", [["R", 0], ["o", 0], ["s", 0], ["e", 0], ["b", 0], ["u", 0], ["d", 0]], ["⚓", "🌸", "🍐", "🎈"]], ["Literature", [["1", 0], ["9", 0], ["8", 0], ["4", 0]], ["🍩", "🐍", "⛄", "🎈", "⛲", "⛲"]], ["Space", [["E", 0], ["a", 0], ["g", 0], ["l", 0], ["e", 0]], ["🌸", "🪁", "🍩", "⛲", "⛲", "🍩"]]], "key": "T0xMT1BBfExMRVdST3xFTkFLfFlCR1VSfExVQk5BVFNJ"}, {"lvl": "hard", "n": 4, "rows": [["Geography", [["I", 0], ["n", 0], ["c", 0], ["a", 0]], ["❤️", "🐝", "🍄", "⚓"]], ["Sport", [["D", 0], ["o", 0], ["h", 0], ["y", 0], ["o", 0]], ["🦊", "⚓", "🪁", "🍐"]], ["Famous people", [["M", 0], ["o", 0], ["o", 0], ["n", 0], ["w", 0], ["a", 0], ["l", 0], ["k", 0]], ["🌽", "🍄", "🪁", "🦊", "🍇", "🍄", "🍐", "🦋", "⛲"]], ["Science", [["H", 0], ["a", 0], ["l", 0], ["f", 0], ["-", 0], ["l", 0], ["i", 0], ["f", 0], ["e", 0]], ["🌋", "🐝", "🚀", "🌽", "🍩"]], ["Music", [["B", 0], ["o", 0], ["l", 0], ["e", 0], ["r", 0], ["o", 0]], ["🍄", "🌽", "🌵", "🐝", "🐞"]]], "key": "TEVWQVJ8WUFDRUR8R05PUlRTTVJBfE9NVVN8VVJFUA=="}, {"lvl": "hard", "n": 5, "rows": [["Geography", [["T", 0], ["u", 0], ["l", 0], ["i", 0], ["p", 0], ["s", 0]], ["🌋", "🎩", "⛲", "⛲", "🦋", "🎈", "❤️"]], ["Sport", [["S", 0], ["h", 0], ["u", 0], ["t", 0], ["t", 0], ["l", 0], ["e", 0], ["c", 0], ["o", 0], ["c", 0], ["k", 0]], ["🚀", "🦋", "❤️", "🐢", "🌙", "🎈", "🎯", "🎩", "🎈"]], ["Food & drink", [["H", 0], ["i", 0], ["g", 0], ["h", 0], ["l", 0], ["a", 0], ["n", 0], ["d", 0]], ["🍔", "🌋", "🌙", "🍇", "🧊", "🍊"]], ["Art", [["L", 0], ["i", 0], ["l", 0], ["i", 0], ["e", 0], ["s", 0]], ["🐢", "🎩", "🎈", "🍒", "🎯"]], ["History", [["A", 0], ["r", 0], ["m", 0], ["a", 0], ["d", 0], ["a", 0]], ["❤️", "🍐", "🦋", "🧊", "🍒"]]], "key": "RUtBUkR8VEVOT018WUtTSUhXfE5PVE5JTURBQnxETkFMTE9I"}, {"lvl": "hard", "n": 6, "rows": [["Geography", [["O", 0], ["u", 0], ["t", 0], ["b", 0], ["a", 0], ["c", 0], ["k", 0]], ["🧩", "🌵", "⛲", "🌙", "🪁", "🧩", "🐢", "🧲", "🧩"]], ["Sport", [["S", 0], ["l", 0], ["a", 0], ["l", 0], ["o", 0], ["m", 0]], ["⛲", "🍉", "🧲", "🧲", "🦋", "🍔"]], ["Nature & animals", [["H", 0], ["u", 0], ["m", 0], ["p", 0]], ["⚓", "🧩", "🌋", "❤️", "🐢"]], ["Film & TV", [["R", 0], ["i", 0], ["p", 0], ["l", 0], ["e", 0], ["y", 0]], ["🧩", "🐢", "🧲", "❤️", "🦋"]], ["Literature", [["L", 0], ["i", 0], ["l", 0], ["l", 0], ["i", 0], ["p", 0], ["u", 0], ["t", 0]], ["🍔", "🌵", "🐢", "🐢", "🧲", "🍋", "❤️", "🪁"]]], "key": "UkVWSUxMVUd8TkVJTEF8TEVNQUN8R05JSUtTfEFJTEFSVFNVQQ=="}, {"lvl": "hard", "n": 7, "rows": [["Geography", [["A", 0], ["t", 0], ["o", 0], ["l", 0], ["l", 0]], ["🌋", "🍇", "🔔", "🎩", "🍔", "🚀", "🦉", "🐙"]], ["Sport", [["P", 0], ["e", 0], ["l", 0], ["o", 0], ["t", 0], ["o", 0], ["n", 0]], ["❤️", "🐍", "❤️", "🔔", "🍔", "🧊", "🦁"]], ["Space", [["C", 0], ["o", 0], ["m", 0], ["e", 0], ["t", 0]], ["⛄", "🍇", "🔔", "🔔", "🦉", "🐍"]], ["Famous people", [["P", 0], ["e", 0], ["n", 0], ["i", 0], ["c", 0], ["i", 0], ["l", 0], ["l", 0], ["i", 0], ["n", 0]], ["🍐", "🔔", "🦉", "🌋", "🍔", "🧊", "🦁"]], ["Science", [["T", 0], ["e", 0], ["c", 0], ["t", 0], ["o", 0], ["n", 0], ["i", 0], ["c", 0]], ["🪁", "🔔", "🍇", "🦋", "🦉"]]], "key": "RVRBTFB8R05JTUVMRnxZRUxMQUh8R05JTENZQ3xTRVZJRExBTQ=="}, {"lvl": "fiendish", "n": 1, "rows": [["Geography", [["G", 0], ["🐞", 1], ["y", 0], ["🐻", 1], ["e", 0], ["🐢", 1], ["s", 0]], ["☂️", "🔔", "🎯", "🧣", "🧊", "⛲", "🎸"]], ["Sport", [["W", 0], ["🐨", 1], ["c", 0], ["🦒", 1], ["e", 0], ["🦊", 1]], ["🔔", "🍊", "☂️", "🔔", "🎩", "🎯", "🍉"]], ["Literature", [["E", 0], ["🐬", 1], ["s", 0], ["🐨", 1], ["n", 0], ["🐷", 1], ["r", 0], ["🐞", 1]], ["🧩", "🧊", "🍔", "🧣", "🎯", "🍉"]], ["Space", [["C", 0], ["🐢", 1], ["a", 0], ["🦊", 1], ["e", 0], ["🐢", 1]], ["🍔", "⛄", "⛄", "⛲"]], ["Famous people", [["G", 0], ["🐢", 1], ["a", 0], ["🦀", 1], ["i", 0], ["🦊", 1], ["y", 0]], ["⛲", "🎯", "🍄", "🍉", "⛄", "⛲"]]], "key": "Tk9UV0VOfE5PT018VEVMTUFIfFRFS0NJUkN8RE5BTEVDSQ==", "clueLetters": {"🐞": "E", "🐨": "I", "🦒": "K", "🐬": "L", "🐷": "O", "🐢": "R", "🐻": "S", "🦊": "T", "🦀": "V"}, "clueKey": ["🐞", "🐻", "🐢", "🐨", "🦒", "🦊", "🐬", "🐷", "🦀"]}, {"lvl": "fiendish", "n": 2, "rows": [["Geography", [["K", 0], ["🐨", 1], ["l", 0], ["🦋", 1], ["s", 0]], ["🧊", "🍋", "🍐", "🍊", "🍄", "⚓", "🧲", "🔑"]], ["Sport", [["B", 0], ["🐮", 1], ["n", 0], ["🐘", 1], ["e", 0], ["🐌", 1]], ["🧩", "🍐", "🍄", "🚀"]], ["Art", [["G", 0], ["🐮", 1], ["e", 0], ["🐌", 1], ["n", 0], ["🐨", 1], ["c", 0], ["🦓", 1]], ["🧣", "🌽", "🍋", "⚓", "🧊", "🧊", "🍐"]], ["History", [["T", 0], ["🐌", 1], ["a", 0], ["🦔", 1], ["a", 0], ["🐙", 1], ["g", 0], ["🦓", 1], ["r", 0]], ["🧲", "🍔", "🍄", "🧊", "🍐", "🧲"]], ["Nature & animals", [["T", 0], ["🐮", 1], ["s", 0], ["🐘", 1], ["s", 0]], ["🍔", "🍄", "🍔", "🧣", "🌙", "⚓", "🧲", "🍊"]]], "key": "VE5BSFBFTEV8Tk9TTEVOfE9TU0FDSVB8RkxPR3xETkFMVE9DUw==", "clueLetters": {"🦓": "A", "🦔": "F", "🐨": "I", "🐘": "K", "🐙": "L", "🐌": "R", "🦋": "T", "🐮": "U"}, "clueKey": ["🐨", "🦋", "🐮", "🐘", "🐌", "🦓", "🦔", "🐙"]}, {"lvl": "fiendish", "n": 3, "rows": [["Geography", [["M", 0], ["🐨", 1], ["t", 0], ["🐨", 1], ["d", 0], ["🐸", 1], ["r", 0]], ["⛄", "🧲", "🌋", "🍇", "🎁"]], ["Sport", [["H", 0], ["🐸", 1], ["o", 0], ["🦊", 1]], ["🧩", "🎸", "🔑", "⚓", "🍊", "🎯", "🍉"]], ["Film & TV", [["J", 0], ["🦓", 1], ["d", 0], ["🐳", 1]], ["⛄", "🍉", "🌋", "🎸", "🪁", "🌋", "🎸", "⛄"]], ["Literature", [["B", 0], ["🐨", 1], ["s", 0], ["🐮", 1], ["e", 0], ["🐵", 1], ["v", 0], ["🐳", 1], ["l", 0], ["🐘", 1], ["e", 0]], ["⛄", "🍄", "🎯", "🎸", "🧊", "🔑", "🧩", "🌵"]], ["Space", [["G", 0], ["🐳", 1], ["a", 0], ["🐍", 1], ["t", 0]], ["🎩", "🍊", "🧲", "🍇", "🍉", "🎯", "🎸"]]], "key": "UkVUSVBVSnxLQ09MUkVIU3xTUkFXUkFUU3xURVVRT1JDfE5JQVBT", "clueLetters": {"🐨": "A", "🦓": "E", "🐳": "I", "🐮": "K", "🐘": "L", "🐍": "N", "🐸": "O", "🦊": "P", "🐵": "R"}, "clueKey": ["🐨", "🐸", "🦊", "🦓", "🐳", "🐮", "🐵", "🐘", "🐍"]}, {"lvl": "fiendish", "n": 4, "rows": [["Geography", [["P", 0], ["🦓", 1], ["a", 0], ["🐙", 1], ["a", 0], ["🐧", 1], ["h", 0], ["🐬", 1]], ["🌙", "🧊", "🎩", "🍊", "🌸"]], ["Sport", [["L", 0], ["🐞", 1], ["n", 0], ["🐢", 1], ["o", 0], ["🐸", 1], ["t", 0]], ["🔔", "🍋", "🧊", "🌵", "🎩"]], ["Famous people", [["P", 0], ["🐢", 1], ["a", 0], ["🦔", 1], ["e", 0]], ["🧊", "🍒", "🍔", "🌋", "⛲", "🍩"]], ["Science", [["P", 0], ["🐙", 1], ["i", 0], ["🐬", 1], ["m", 0]], ["❤️", "🍊", "🌙", "🍐", "🌸", "🔔", "🍋", "🎁"]], ["Music", [["T", 0], ["🐧", 1], ["c", 0], ["🦔", 1], ["a", 0], ["🐘", 1], ["a", 0]], ["🌵", "🍒", "🍐", "⛲"]]], "key": "SENBQnxNVVJUQ0VQU3xJSEROQUd8WUJHVVJ8VFBZR0U=", "clueLetters": {"🦔": "C", "🐢": "E", "🦓": "H", "🐞": "I", "🐧": "O", "🐙": "R", "🐬": "S", "🐘": "T", "🐸": "U"}, "clueKey": ["🦓", "🐙", "🐧", "🐬", "🐞", "🐢", "🐸", "🦔", "🐘"]}, {"lvl": "fiendish", "n": 5, "rows": [["Geography", [["M", 0], ["🦁", 1], ["p", 0], ["🦔", 1], ["e", 0]], ["🍊", "🎸", "🌸", "🎸", "🍔", "🎸"]], ["Sport", [["B", 0], ["🐍", 1], ["t", 0], ["🐙", 1], ["e", 0], ["🐞", 1], ["f", 0], ["🦔", 1], ["y", 0]], ["🎯", "🔔", "🌋", "🍐", "🍐", "🌋", "🌸", "🧲"]], ["Food & drink", [["W", 0], ["🦁", 1], ["s", 0], ["🦁", 1], ["b", 0], ["🐌", 1]], ["🎯", "🌽", "🎯", "🍩", "🌋"]], ["Art", [["B", 0], ["🦁", 1], ["l", 0], ["🦔", 1], ["e", 0], ["🐞", 1], ["i", 0], ["🐷", 1], ["a", 0], ["🦒", 1]], ["🍔", "🔑", "🧲", "🎸", "🎯"]], ["History", [["W", 0], ["🐌", 1], ["v", 0], ["🐢", 1], ["s", 0]], ["🍩", "🔑", "🌸", "❤️", "🍒"]]], "key": "WVJORUh8U0FHRUR8SUhTVVN8R05JTU1JV1N8QURBTkFD", "clueLetters": {"🦁": "A", "🐢": "E", "🐌": "I", "🦔": "L", "🐷": "N", "🐞": "R", "🦒": "S", "🐙": "T", "🐍": "U"}, "clueKey": ["🦁", "🦔", "🐍", "🐙", "🐞", "🐌", "🐷", "🦒", "🐢"]}, {"lvl": "fiendish", "n": 6, "rows": [["Geography", [["M", 0], ["🐧", 1], ["a", 0], ["🐨", 1]], ["🍒", "❤️", "🍋", "⚓", "🎯"]], ["Sport", [["P", 0], ["🐧", 1], ["m", 0], ["🦒", 1], ["e", 0], ["🐮", 1]], ["⛲", "☂️", "🌸", "🌽", "🌋", "🧊", "🪁"]], ["Nature & animals", [["V", 0], ["🦋", 1], ["n", 0], ["🐧", 1], ["m", 0]], ["🍒", "🎈", "🧩", "🎩", "🌋"]], ["Film & TV", [["S", 0], ["🐳", 1], ["a", 0], ["🐬", 1], ["e", 0], ["🐢", 1]], ["🧩", "🎈", "🌽", "🔔"]], ["Literature", [["D", 0], ["🐌", 1], ["r", 0], ["🦊", 1], ["y", 0]], ["🌋", "🚀", "🧊", "🪁", "🎯", "🌽"]]], "key": "TkVUU1VBfEROT0J8QVJCT0N8VFNBTk1ZR3xFTElIQw==", "clueLetters": {"🐌": "A", "🦊": "C", "🦋": "E", "🐳": "H", "🐨": "I", "🐬": "K", "🐮": "L", "🦒": "M", "🐢": "N", "🐧": "O"}, "clueKey": ["🐧", "🐨", "🦒", "🐮", "🦋", "🐳", "🐬", "🐢", "🐌", "🦊"]}, {"lvl": "fiendish", "n": 7, "rows": [["Geography", [["A", 0], ["🐵", 1], ["r", 0], ["🐙", 1], ["p", 0], ["🐙", 1], ["l", 0], ["🦁", 1], ["s", 0]], ["🍐", "🍇", "🔔", "🧊", "🧣", "🌋"]], ["Sport", [["R", 0], ["🐮", 1], ["g", 0], ["🦋", 1], ["t", 0], ["🦒", 1], ["a", 0]], ["🌋", "🍐", "⚓", "🍄", "⚓", "🧣", "🧩"]], ["Space", [["L", 0], ["🦋", 1], ["i", 0], ["🐌", 1], ["a", 0]], ["🌋", "⛄", "🪁", "🍇", "🧣", "⚓", "🔑"]], ["Famous people", [["R", 0], ["🦋", 1], ["d", 0], ["🦁", 1], ["u", 0], ["🐧", 1]], ["🎈", "🪁", "🍊", "⚓", "🧊"]], ["Science", [["A", 0], ["🦒", 1], ["o", 0], ["🐧", 1]], ["🧣", "🪁", "🎈", "🍄", "🧊", "🪁", "🌋"]]], "key": "U1VFTENVTnxFSVJVQ3xLSU5UVVBTfEdOSUxJQVN8U05FSFRB", "clueLetters": {"🦋": "A", "🐵": "C", "🐮": "E", "🦁": "I", "🐌": "K", "🐧": "M", "🐙": "O", "🦒": "T"}, "clueKey": ["🐵", "🐙", "🦁", "🐮", "🦋", "🦒", "🐌", "🐧"]}, {"lvl": "easy", "n": 8, "rows": [["Geography", [["M", 0], ["o", 0], ["u", 0], ["n", 0], ["t", 0], ["a", 0], ["i", 0], ["n", 0], ["s", 0]], ["🎯", "🌵", "🍉", "🦀"]], ["Sport", [["I", 0], ["c", 0], ["e", 0]], ["🍋", "🌙", "🌋", "🌵", "🦁", "🍔", "⛲"]], ["Music", [["S", 0], ["o", 0], ["n", 0], ["g", 0]], ["🍋", "🐍", "🐞", "🌋", "🌙", "🦀"]], ["Food & drink", [["I", 0], ["t", 0], ["a", 0], ["l", 0], ["i", 0], ["a", 0], ["n", 0]], ["🍉", "🎯", "🦀", "🍊", "🎯"]], ["Science", [["G", 0], ["a", 0], ["s", 0]], ["🐍", "🪁", "🌵", "🦁", "🌙", "🧲"]]], "key": "TVVJTEVIfEFUU0FQfFNVUk9IQ3xHTklMUlVDfFNQTEE="}, {"lvl": "hard", "n": 8, "rows": [["Geography", [["L", 0], ["i", 0], ["f", 0], ["f", 0], ["e", 0], ["y", 0]], ["🧣", "🐍", "🍊", "🍩", "🎯", "🍇"]], ["Sport", [["K", 0], ["e", 0], ["i", 0], ["r", 0], ["i", 0], ["n", 0]], ["🐳", "⛲", "🍩", "🌸", "🧣", "🌋", "🌸", "🦀", "⛲"]], ["Music", [["B", 0], ["a", 0], ["s", 0], ["s", 0]], ["🪁", "⛲", "🍩", "🍩", "🌸"]], ["Food & drink", [["W", 0], ["r", 0], ["a", 0], ["p", 0]], ["🍊", "🐍", "🌋", "🌋", "🎯", "❤️", "🌸"]], ["Science", [["R", 0], ["e", 0], ["a", 0], ["c", 0], ["t", 0], ["o", 0], ["r", 0]], ["🐍", "🌋", "🐞", "🍇", "🎯", "🐍", "🦀"]]], "key": "TVVJTkFSVXxPVElSUlVCfE9MTEVDfEVNT1JET0xFVnxOSUxCVUQ="}, {"lvl": "fiendish", "n": 8, "rows": [["Geography", [["F", 0], ["🐧", 1], ["r", 0], ["🐳", 1], ["i", 0], ["🐻", 1], ["d", 0], ["🦔", 1], ["n", 0]], ["🍋", "🔔", "🎈", "⛄", "🎈", "🍇", "☂️"]], ["Sport", [["G", 0], ["🦁", 1], ["n", 0], ["🦉", 1], ["e", 0], ["🐙", 1], ["s", 0]], ["🍒", "🧩", "❤️", "🔔", "🍇", "🍒", "🍉"]], ["Music", [["A", 0], ["🐳", 1], ["b", 0], ["🦔", 1], ["y", 0]], ["🍋", "🔔", "🍒", "🌙", "🍉", "🔔", "❤️"]], ["Food & drink", [["K", 0], ["🐧", 1], ["r", 0], ["🐮", 1], ["a", 0]], ["🌋", "🌵", "🧩", "🧩", "🍐"]], ["Science", [["L", 0], ["🦒", 1], ["z", 0], ["🐢", 1]], ["🎈", "🍇", "🔔", "🧩", "🌙", "🎈", "🍒"]]], "key": "QUlUUkVOSXxZUlJVQ3xTRUxUQUVCfExBTkVTUkF8R05JSklFQg==", "clueLetters": {"🦒": "A", "🐳": "B", "🐻": "D", "🦔": "E", "🐮": "M", "🦉": "N", "🐧": "O", "🐙": "R", "🦁": "U", "🐢": "Y"}, "clueKey": ["🐧", "🐳", "🐻", "🦔", "🦁", "🦉", "🐙", "🐮", "🦒", "🐢"]}, {"lvl": "easy", "n": 9, "rows": [["Geography", [["C", 0], ["i", 0], ["t", 0], ["y", 0]], ["🍔", "🐝", "🧩", "❤️", "🌽", "🐝"]], ["Sport", [["P", 0], ["o", 0], ["o", 0], ["l", 0]], ["🧩", "🎩", "🧲", "🎩", "❤️", "🦊"]], ["Nature & animals", [["A", 0], ["p", 0], ["e", 0]], ["🦊", "🍇", "🪁", "🎩", "🍊", "🍊", "⚓"]], ["Art", [["F", 0], ["r", 0], ["e", 0], ["n", 0], ["c", 0], ["h", 0]], ["🦁", "⚓", "🚀", "🎩", "🍔", "🍔", "🌽"]], ["Film & TV", [["S", 0], ["p", 0], ["a", 0], ["c", 0], ["e", 0]], ["🍔", "🚀", "⚓", "🪁", "🚀", "🪁", "🌽", "🎈"]]], "key": "S0VSVFJBVFN8RVNTSVRBTXxBTExJUk9HfEdOSVZJRHxZRU5EWVM="}, {"lvl": "hard", "n": 9, "rows": [["Geography", [["B", 0], ["o", 0], ["h", 0], ["e", 0], ["m", 0], ["i", 0], ["a", 0]], ["🌵", "🦁", "🧊", "🍇", "🐢", "🍩"]], ["Sport", [["T", 0], ["o", 0], ["n", 0]], ["🍐", "🍩", "❤️", "🍒", "🐢", "🦁", "🍄"]], ["Nature & animals", [["I", 0], ["n", 0], ["k", 0]], ["🚀", "🍐", "🍒", "🚀", "🌵", "🐢", "🎩"]], ["Art", [["S", 0], ["o", 0], ["u", 0], ["p", 0]], ["🍉", "🧊", "🦁", "🍋", "🚀", "🧩"]], ["Film & TV", [["S", 0], ["l", 0], ["o", 0], ["t", 0], ["h", 0]], ["🍇", "🚀", "🚀", "❤️", "⛄", "🍩", "🎩"]]], "key": "U0VJTk9PR3xMT0hSQVd8U1VQT1RDT3xZUlVUTkVDfEVVR0FSUA=="}, {"lvl": "fiendish", "n": 9, "rows": [["Geography", [["P", 0], ["🐢", 1], ["s", 0], ["🐬", 1], ["o", 0]], ["🌽", "🌸", "🍐", "🧊"]], ["Sport", [["A", 0], ["🐳", 1], ["g", 0], ["🐳", 1], ["s", 0], ["🐙", 1], ["a", 0]], ["🍐", "🧊", "🍇", "❤️", "⚓", "🌙", "🍇"]], ["Nature & animals", [["S", 0], ["🐵", 1], ["n", 0], ["🐢", 1], ["c", 0]], ["🚀", "⚓", "🍄", "☂️", "⚓", "🚀", "🍊", "☂️"]], ["Art", [["P", 0], ["🐌", 1], ["i", 0], ["🦋", 1], ["t", 0], ["🦔", 1], ["r", 0]], ["⚓", "🧊", "🍇", "⚓", "🌽"]], ["Film & TV", [["G", 0], ["🐘", 1], ["e", 0], ["🦔", 1], ["n", 0]], ["🚀", "🎈", "🌽", "🌵"]]], "key": "S0xVSHxMRVNBRXxHT0hFR0RFSHxTUkVUU0FNfEFNSUw=", "clueLetters": {"🐌": "A", "🐬": "C", "🦔": "E", "🐢": "I", "🦋": "N", "🐵": "O", "🐘": "R", "🐙": "T", "🐳": "U"}, "clueKey": ["🐢", "🐬", "🐳", "🐙", "🐵", "🐌", "🦋", "🦔", "🐘"]}, {"lvl": "easy", "n": 10, "rows": [["Geography", [["C", 0], ["i", 0], ["t", 0], ["y", 0]], ["🎈", "🌙", "🐢", "🐞", "🎈", "🐝", "🌸"]], ["Sport", [["T", 0], ["e", 0], ["n", 0], ["n", 0], ["i", 0], ["s", 0]], ["🐍", "🍉", "🦊", "🧲", "🍉"]], ["Space", [["P", 0], ["l", 0], ["a", 0], ["n", 0], ["e", 0], ["t", 0]], ["🦊", "🌋", "🐢", "⛲", "🦊", "🐞"]], ["Famous people", [["B", 0], ["i", 0], ["l", 0], ["l", 0], ["i", 0], ["o", 0], ["n", 0], ["a", 0], ["i", 0], ["r", 0], ["e", 0]], ["🎈", "🐢", "🎸", "🍉", "🐞"]], ["History", [["F", 0], ["o", 0], ["r", 0], ["t", 0], ["r", 0], ["e", 0], ["s", 0], ["s", 0]], ["🧲", "🐢", "🐞", "🎸", "🌙", "🍉"]]], "key": "RUxUU0FDfFNFVEFHfFNVTkFSVXxFQ1VFRHxXT0dTQUxH"}, {"lvl": "hard", "n": 10, "rows": [["Geography", [["S", 0], ["h", 0], ["i", 0], ["b", 0], ["u", 0], ["y", 0], ["a", 0]], ["🐳", "❤️", "⛄", "🔔", "❤️"]], ["Sport", [["L", 0], ["a", 0], ["s", 0], ["s", 0], ["o", 0]], ["🦋", "❤️", "🚀", "🧣", "❤️"]], ["Space", [["T", 0], ["r", 0], ["i", 0], ["d", 0], ["e", 0], ["n", 0], ["t", 0]], ["🧊", "🧣", "⚓", "🐳", "🎈", "🧊", "🧣"]], ["Famous people", [["A", 0], ["n", 0], ["t", 0], ["a", 0], ["r", 0], ["c", 0], ["t", 0], ["i", 0], ["c", 0]], ["🌽", "🧲", "❤️", "🐳", "🐳"]], ["History", [["H", 0], ["o", 0], ["r", 0], ["s", 0], ["e", 0]], ["🐳", "🦋", "❤️", "🔔"]]], "key": "WU9SVHxUVE9DU3xFTlVUUEVOfE9FRE9SfE9ZS09U"}, {"lvl": "fiendish", "n": 10, "rows": [["Geography", [["B", 0], ["🦓", 1], ["a", 0], ["🐙", 1], ["m", 0], ["🐵", 1], ["n", 0]], ["🔑", "⛲", "⛄", "❤️", "⚓"]], ["Sport", [["F", 0], ["🐍", 1], ["i", 0], ["🦁", 1], ["b", 0], ["🐵", 1], ["e", 0]], ["🎁", "⛄", "🍋", "🎯", "🍉", "⚓", "🍋", "🌋"]], ["Space", [["L", 0], ["🐸", 1], ["f", 0], ["🐙", 1], ["o", 0], ["🐌", 1], ["f", 0]], ["🧲", "⛲", "🎩", "🧊", "🌋", "🍋"]], ["Famous people", [["S", 0], ["🐮", 1], ["e", 0], ["🦔", 1], ["c", 0], ["🐵", 1], ["r", 0]], ["🍊", "🎯", "⚓", "🍄", "⚓"]], ["History", [["S", 0], ["🐙", 1], ["r", 0], ["🐸", 1], ["k", 0], ["🐵", 1], ["s", 0]], ["🌋", "🍉", "🍐", "🎯", "🧲", "🌋"]]], "key": "RVJJUE1FfEFOQUlEfFRFS0NPUnxFVEFNSVRMVXxBR0xPVg==", "clueLetters": {"🐵": "E", "🐌": "F", "🐸": "I", "🦔": "N", "🦓": "O", "🐮": "P", "🐍": "R", "🦁": "S", "🐙": "T"}, "clueKey": ["🦓", "🐙", "🐵", "🐍", "🦁", "🐸", "🐌", "🐮", "🦔"]}, {"lvl": "easy", "n": 11, "rows": [["Geography", [["I", 0], ["s", 0], ["l", 0], ["a", 0], ["n", 0], ["d", 0]], ["🌵", "🍊", "🍉", "🍋", "🍊"]], ["Sport", [["R", 0], ["a", 0], ["c", 0], ["e", 0]], ["🧩", "🍊", "🧊", "🦊", "🍊", "🍐"]], ["Literature", [["P", 0], ["o", 0], ["e", 0], ["t", 0]], ["🚀", "❤️", "🍐", "🍒", "🧩"]], ["Music", [["G", 0], ["e", 0], ["n", 0], ["r", 0], ["e", 0]], ["🍐", "🐍", "🦋", "🦋", "🍊", "🐍"]], ["Food & drink", [["D", 0], ["a", 0], ["i", 0], ["r", 0], ["y", 0]], ["🚀", "⚓", "🍋", "🍋", "🐍", "🍐"]]], "key": "UkVUVFVCfEVBR0dFUnxOT1JZQnxSQUNTQU58QVRMQU0="}, {"lvl": "hard", "n": 11, "rows": [["Geography", [["D", 0], ["e", 0], ["n", 0], ["v", 0], ["e", 0], ["r", 0]], ["🚀", "🦀", "🧊", "🎈", "🍉", "❤️", "🍋"]], ["Sport", [["E", 0], ["x", 0], ["t", 0], ["r", 0], ["a", 0]], ["🍋", "🦉", "⛄", "🚀", "❤️"]], ["Literature", [["C", 0], ["a", 0], ["n", 0], ["t", 0], ["e", 0], ["r", 0], ["b", 0], ["u", 0], ["r", 0], ["y", 0]], ["🧊", "🦊", "⛄", "🪁", "🧊", "❤️", "🚀"]], ["Music", [["P", 0], ["a", 0], ["r", 0], ["k", 0], ["l", 0], ["i", 0], ["f", 0], ["e", 0]], ["🎩", "🍐", "🪁", "🚀"]], ["Food & drink", [["C", 0], ["u", 0], ["s", 0], ["t", 0], ["a", 0], ["r", 0], ["d", 0]], ["🍊", "🚀", "🍉", "🐞", "🍐", "❤️"]]], "key": "RUxGSVJUfFJVTEJ8UkVDVUFIQ3xFUkFQU3xTRUlLQ09S"}, {"lvl": "fiendish", "n": 11, "rows": [["Geography", [["A", 0], ["🐢", 1], ["h", 0], ["🦀", 1], ["o", 0], ["🐘", 1], ["i", 0], ["🦁", 1], ["e", 0]], ["🎯", "🎸", "🍊", "🎈", "☂️", "🍉"]], ["Sport", [["H", 0], ["🐬", 1], ["m", 0], ["🐷", 1], ["r", 0]], ["🍄", "⚓", "🍉", "❤️", "🍄", "⚓", "🌋", "🌋"]], ["Literature", [["J", 0], ["🐬", 1], ["y", 0], ["🐌", 1], ["e", 0]], ["☂️", "🌋", "🎸", "🍉", "🍉", "❤️", "🍉"]], ["Music", [["G", 0], ["🦀", 1], ["a", 0], ["🐌", 1], ["e", 0], ["🐍", 1], ["a", 0], ["🐞", 1], ["d", 0]], ["❤️", "🌋", "🚀", "⛄", "🍉"]], ["Food & drink", [["B", 0], ["🐧", 1], ["r", 0], ["🐞", 1], ["s", 0]], ["🍐", "⚓", "🍒", "🍒", "⛄", "🍉"]]], "key": "U0lHR0FIfFNJVkxFfFNFU1NZTFV8TExBQkVTQUJ8U1VSUFlD", "clueLetters": {"🐌": "C", "🐘": "D", "🐷": "E", "🐍": "L", "🐞": "N", "🐬": "O", "🐢": "P", "🦀": "R", "🦁": "T", "🐧": "U"}, "clueKey": ["🐢", "🦀", "🐘", "🦁", "🐬", "🐷", "🐌", "🐍", "🐞", "🐧"]}, {"lvl": "easy", "n": 12, "rows": [["Geography", [["C", 0], ["o", 0], ["u", 0], ["n", 0], ["t", 0], ["r", 0], ["y", 0]], ["🦁", "🐳", "🐝", "🌙", "🦀"]], ["Sport", [["P", 0], ["a", 0], ["d", 0], ["d", 0], ["l", 0], ["e", 0]], ["🎩", "🌙", "🦁", "⛲", "🐳"]], ["Science", [["L", 0], ["i", 0], ["g", 0], ["h", 0], ["t", 0]], ["🦀", "🌙", "🌵", "🐳", "🦋"]], ["Nature & animals", [["T", 0], ["r", 0], ["e", 0], ["e", 0]], ["🧩", "🐞", "🦀", "🦀", "⛲", "🧩"]], ["Art", [["E", 0], ["n", 0], ["g", 0], ["l", 0], ["i", 0], ["s", 0], ["h", 0]], ["🍐", "🎈", "🦋", "🦁", "🐳", "🦋"]]], "key": "UkVOUlVUfFdPTExJV3xSRVNBTHxFT05BQ3xMQVBFTg=="}, {"lvl": "hard", "n": 12, "rows": [["Geography", [["L", 0], ["a", 0], ["o", 0], ["s", 0]], ["🐢", "🌽", "🍒", "🍩", "🍐", "🍄"]], ["Sport", [["B", 0], ["u", 0], ["n", 0], ["c", 0], ["h", 0]], ["🐝", "🌽", "🧊", "🍩", "❤️", "🍩", "🍐"]], ["Science", [["L", 0], ["e", 0], ["a", 0], ["p", 0]], ["🍊", "⚓", "🐍", "🍐", "❤️", "⚓", "🐢"]], ["Nature & animals", [["B", 0], ["u", 0], ["l", 0], ["b", 0]], ["❤️", "⚓", "🧊", "⛲", "🐝"]], ["Art", [["R", 0], ["a", 0], ["v", 0], ["e", 0], ["n", 0], ["n", 0], ["a", 0]], ["🐢", "🍩", "🧣", "🐍", "⛲", "🎯"]]], "key": "Q0lBU09NfFBJTFVUfE1VVE5BVVF8Tk9UT0xFUHxHTk9LRU0="}, {"lvl": "fiendish", "n": 12, "rows": [["Geography", [["I", 0], ["🐵", 1], ["u", 0], ["🦋", 1], ["t", 0]], ["🌵", "❤️", "🌽", "🌽", "⛄", "🎸", "🎩", "⛄", "🎈"]], ["Sport", [["D", 0], ["🦉", 1], ["o", 0], ["🐨", 1], ["l", 0]], ["🎈", "❤️", "🔔", "🍔", "🍔", "🎸", "🌽"]], ["Science", [["C", 0], ["🦔", 1], ["a", 0], ["🐨", 1], ["s", 0]], ["🌽", "⛄", "🚀", "❤️", "🍉", "🍩", "⚓"]], ["Nature & animals", [["A", 0], ["🐙", 1], ["o", 0], ["🦉", 1], ["n", 0]], ["🍉", "🎩", "🌙"]], ["Art", [["P", 0], ["🐸", 1], ["a", 0], ["🦉", 1], ["l", 0]], ["🌋", "🌽", "❤️", "🪁", "🌽", "🌽", "❤️"]]], "key": "UkVFTVJFVnxLQU98WVBPUlRORXxFTEJCSVJEfEROQUxORUVSRw==", "clueLetters": {"🐙": "C", "🐸": "E", "🦔": "H", "🦋": "I", "🐵": "N", "🐨": "O", "🦉": "R"}, "clueKey": ["🐵", "🦋", "🦉", "🐨", "🦔", "🐙", "🐸"]}, {"lvl": "easy", "n": 13, "rows": [["Geography", [["C", 0], ["i", 0], ["t", 0], ["y", 0]], ["🎸", "🍔", "🐝", "🐍", "🍉", "🌸", "🌸"]], ["Sport", [["E", 0], ["v", 0], ["e", 0], ["n", 0], ["t", 0], ["s", 0]], ["🐍", "🌙", "🎸", "🍔", "🔔", "🧊", "🍩", "🐢", "🐙"]], ["Film & TV", [["R", 0], ["o", 0], ["m", 0], ["a", 0], ["n", 0]], ["⛲", "🍩", "🍔", "🐍", "🍉", "🍔", "🔔", "🐢", "🐝"]], ["Space", [["P", 0], ["a", 0], ["t", 0], ["h", 0]], ["🐢", "🐝", "🎈", "🍉", "🔔"]], ["Famous people", [["A", 0], ["r", 0], ["t", 0], ["i", 0], ["s", 0], ["t", 0]], ["🐍", "🍔", "❤️", "🍉", "🐙", "🎸", "🍉"]]], "key": "SUNOSVZBRHxUSUJST3xST1RBSURBTEd8Tk9MSFRBQ0VEfEZGSURSQUM="}, {"lvl": "hard", "n": 13, "rows": [["Geography", [["F", 0], ["e", 0], ["z", 0]], ["🎩", "⚓", "🐙", "⚓", "⛄", "⛄", "⚓"]], ["Sport", [["N", 0], ["a", 0], ["t", 0], ["i", 0], ["o", 0], ["n", 0], ["a", 0], ["l", 0]], ["🚀", "🍐", "🧣", "🐳", "🐙", "🐍", "🐍"]], ["Film & TV", [["T", 0], ["h", 0], ["u", 0], ["m", 0], ["p", 0], ["e", 0], ["r", 0]], ["🦋", "🚀", "🎩", "🦋", "🍐"]], ["Space", [["H", 0], ["u", 0], ["b", 0], ["b", 0], ["l", 0], ["e", 0]], ["🐳", "🐍", "🍩", "🐍", "🍇", "⛄", "⚓", "🍋", "🐍"]], ["Famous people", [["C", 0], ["o", 0], ["i", 0], ["l", 0]], ["🐳", "🐍", "🍇", "🍩", "🚀"]]], "key": "QUxTRVR8RVBPQ1NFTEVUfElCTUFCfEVFUlROSUF8T0NDT1JPTQ=="}, {"lvl": "fiendish", "n": 13, "rows": [["Geography", [["H", 0], ["🦊", 1], ["k", 0], ["🐘", 1], ["s", 0], ["🐮", 1], ["i", 0]], ["🔑", "🌸", "⛄", "🌙"]], ["Sport", [["C", 0], ["🦊", 1], ["c", 0], ["🦁", 1], ["e", 0], ["🦉", 1], ["e", 0], ["🐝", 1]], ["🧩", "☂️", "🌸", "🍄", "🧩"]], ["Film & TV", [["N", 0], ["🦊", 1], ["t", 0], ["🐵", 1], ["i", 0], ["🐞", 1], ["g", 0]], ["🧩", "🌽", "🌙", "🎯", "🔑", "🌽", "🍊", "❤️"]], ["Space", [["T", 0], ["🦊", 1], ["t", 0], ["🐮", 1], ["l", 0], ["🦋", 1], ["t", 0], ["🐨", 1]], ["🌽", "🌵", "🍊", "🌙", "☂️", "🧩", "🌽"]], ["Famous people", [["B", 0], ["🐘", 1], ["l", 0], ["🦔", 1]], ["🌽", "❤️", "🌙", "🧩", "🍒", "🎯"]]], "key": "Tk9TSURFfEVTUElMQ0V8RExFRk5JRVN8U1JVUFN8SUpVRg==", "clueLetters": {"🐮": "A", "🦔": "B", "🐵": "H", "🦋": "I", "🦁": "K", "🐝": "L", "🐞": "N", "🦊": "O", "🦉": "R", "🐘": "U", "🐨": "Y"}, "clueKey": ["🦊", "🐘", "🐮", "🦁", "🦉", "🐝", "🐵", "🐞", "🦋", "🐨", "🦔"]}, {"lvl": "easy", "n": 14, "rows": [["Geography", [["R", 0], ["i", 0], ["v", 0], ["e", 0], ["r", 0]], ["🍐", "🧲", "🌙", "🍄"]], ["Sport", [["F", 0], ["o", 0], ["o", 0], ["t", 0], ["b", 0], ["a", 0], ["l", 0], ["l", 0]], ["🍩", "🐍", "🔔", "🎈", "🍄", "🌙", "❤️", "🍐", "🐍"]], ["History", [["I", 0], ["n", 0], ["v", 0], ["a", 0], ["d", 0], ["e", 0], ["r", 0]], ["🍐", "❤️", "🔔", "⛄", "🐍", "🍐"]], ["Literature", [["E", 0], ["p", 0], ["i", 0], ["c", 0]], ["🧲", "🌙", "🧲", "🐍", "🦊"]], ["Music", [["B", 0], ["a", 0], ["n", 0], ["d", 0]], ["🎯", "🪁", "🍄", "🍄", "🍐"]]], "key": "TkVFVVF8REFJTEl8TkFNUk9OfEFOT0xFQ1JBQnxFTElO"}, {"lvl": "hard", "n": 14, "rows": [["Geography", [["M", 0], ["o", 0], ["t", 0], ["o", 0], ["w", 0], ["n", 0]], ["🎈", "🍒", "🧣", "🍩", "🔔", "🌋", "🧣"]], ["Sport", [["C", 0], ["a", 0], ["p", 0], ["s", 0]], ["🦉", "⛲", "🧣", "🍒", "🍩", "🧊", "🔔", "🌵", "🔔"]], ["History", [["S", 0], ["p", 0], ["i", 0], ["r", 0], ["i", 0], ["t", 0]], ["🚀", "🌵", "🌋", "🧣", "❤️"]], ["Literature", [["B", 0], ["a", 0], ["l", 0], ["c", 0], ["o", 0], ["n", 0], ["y", 0]], ["🍩", "🔔", "🎸", "🍒", "🔔"]], ["Music", [["N", 0], ["a", 0], ["t", 0], ["i", 0], ["o", 0], ["n", 0], ["a", 0], ["l", 0]], ["⛲", "🍔", "🧣", "🐝", "🍒", "🎸"]]], "key": "TUVIVE5BfE9FTU9SfFpUSUxCfE9MT1BSRVRBV3xUSU9SVEVE"}, {"lvl": "fiendish", "n": 14, "rows": [["Geography", [["C", 0], ["🐧", 1], ["t", 0], ["🦋", 1], ["a", 0], ["🐮", 1], ["k", 0]], ["🍔", "🎈", "⛄", "🌽", "⛲"]], ["Sport", [["O", 0], ["🐢", 1], ["e", 0], ["🐨", 1], ["h", 0], ["🐳", 1], ["a", 0], ["🦁", 1]], ["🎯", "🍔", "🌽", "🎯", "🍋"]], ["History", [["A", 0], ["🐸", 1], ["p", 0]], ["🌸", "⛄", "🍩", "🌙", "🍇", "🌽", "🔑", "🧲", "🌽"]], ["Literature", [["B", 0], ["🐳", 1], ["l", 0], ["🐷", 1], ["i", 0], ["🐧", 1], ["n", 0]], ["🍇", "🌙", "🎈", "🧲", "🌙", "🔑"]], ["Music", [["S", 0], ["🐧", 1], ["t", 0], ["🐍", 1], ["r", 0], ["🦁", 1], ["a", 0], ["🐙", 1]], ["🎸", "🎈", "🎯", "🌸", "🌙"]]], "key": "T0NTSUR8VE9SSU9QfEFSVEFQT0VMQ3xIU0FNU3xOQUxJTQ==", "clueLetters": {"🐧": "A", "🦁": "D", "🐳": "E", "🐷": "G", "🐮": "L", "🐨": "R", "🐸": "S", "🐍": "U", "🐢": "V", "🦋": "W", "🐙": "Y"}, "clueKey": ["🐧", "🦋", "🐮", "🐢", "🐨", "🐳", "🦁", "🐸", "🐷", "🐍", "🐙"]}, {"lvl": "easy", "n": 15, "rows": [["Geography", [["C", 0], ["o", 0], ["u", 0], ["n", 0], ["t", 0], ["r", 0], ["y", 0]], ["🐙", "🍇", "❤️", "🧊", "🍊"]], ["Sport", [["R", 0], ["u", 0], ["g", 0], ["b", 0], ["y", 0]], ["🐢", "❤️", "🧣", "❤️"]], ["Food & drink", [["S", 0], ["p", 0], ["i", 0], ["r", 0], ["i", 0], ["t", 0]], ["🌸", "🐙", "🌋"]], ["Science", [["J", 0], ["a", 0], ["b", 0]], ["🎩", "❤️", "🎸", "🎸", "🐙", "🌋", "🦉"]], ["Nature & animals", [["I", 0], ["n", 0], ["s", 0], ["e", 0], ["c", 0], ["t", 0]], ["🐳", "🦉", "🦉", "🍇", "🧊", "🦉"]]], "key": "RUxURUVCfEVOSUNDQVZ8TklHfEFLQUh8WUxBVEk="}, {"lvl": "hard", "n": 15, "rows": [["Geography", [["S", 0], ["p", 0], ["a", 0]], ["🌸", "🐙", "❤️", "🍇"]], ["Sport", [["U", 0], ["r", 0], ["n", 0]], ["🐙", "🍩", "🍇", "🧊", "🍩"]], ["Food & drink", [["T", 0], ["a", 0], ["h", 0], ["i", 0], ["n", 0], ["i", 0]], ["🍇", "🚀", "🪁", "🪁", "🚀", "🍩"]], ["Science", [["C", 0], ["r", 0], ["o", 0], ["w", 0], ["n", 0]], ["🦉", "🍄", "🍐", "🚀", "🍩"]], ["Nature & animals", [["P", 0], ["r", 0], ["i", 0], ["c", 0], ["k", 0], ["l", 0], ["y", 0]], ["🍔", "🐙", "🍔", "❤️", "🚀", "🍩"]]], "key": "U1VUQ0FDfFNVUklWfFNVTU1VSHxTRUhTQXxIVEFC"}, {"lvl": "fiendish", "n": 15, "rows": [["Geography", [["B", 0], ["🐍", 1], ["n", 0], ["🐮", 1]], ["🔑", "🌙", "🪁", "⚓", "🍋", "🌙", "🪁", "🌸"]], ["Sport", [["S", 0], ["🐞", 1], ["e", 0], ["🦊", 1], ["e", 0], ["🐬", 1], ["a", 0], ["🐳", 1], ["e", 0]], ["🌙", "🪁", "🌵", "🌸", "🎩", "☂️", "🍉", "⚓"]], ["Food & drink", [["S", 0], ["🐞", 1], ["i", 0], ["🐝", 1], ["k", 0]], ["🔔", "🪁", "🍋", "🍇", "🎁", "☂️", "☂️", "🎁"]], ["Science", [["S", 0], ["🐞", 1], ["e", 0], ["🐸", 1], ["l", 0], ["🐢", 1], ["n", 0], ["🐳", 1]], ["🔑", "🌸", "🎩", "❤️", "🎁", "🧣"]], ["Nature & animals", [["P", 0], ["🐢", 1], ["n", 0], ["🐧", 1]], ["⛲", "🎩", "🪁", "🌵", "🌸", "⚓", "🍋", "🍉"]]], "key": "T0dOSU1BTEZ8UkVWTElTfEVUVEVVR0FCfE5PVExJTUFIfElBSEdOQUhT", "clueLetters": {"🐝": "C", "🐮": "D", "🐳": "G", "🐢": "I", "🐧": "K", "🐬": "N", "🐸": "R", "🐞": "T", "🐍": "U", "🦊": "V"}, "clueKey": ["🐍", "🐮", "🐞", "🦊", "🐬", "🐳", "🐝", "🐸", "🐢", "🐧"]}, {"lvl": "easy", "n": 16, "rows": [["Geography", [["C", 0], ["i", 0], ["t", 0], ["y", 0]], ["🦋", "🌵", "🦋", "🍋", "🐳", "🍇"]], ["Sport", [["S", 0], ["k", 0], ["i", 0]], ["🎸", "🍩", "🐳", "🍩", "🦁", "🦋"]], ["Art", [["F", 0], ["r", 0], ["e", 0], ["n", 0], ["c", 0], ["h", 0]], ["🐙", "🎈", "🐞", "🦁", "🍇", "🐙"]], ["Film & TV", [["H", 0], ["e", 0], ["r", 0], ["o", 0]], ["🍋", "🐳", "🚀", "🦋", "🐳", "🐞"]], ["Space", [["S", 0], ["p", 0], ["a", 0], ["c", 0], ["e", 0], ["m", 0], ["a", 0], ["n", 0]], ["🐳", "🎸", "🚀", "🐙", "🦁", "🐞", "🐳", "🌵", "🚀"]]], "key": "VFVBTk9SVFNBfE5BTVRBQnxSSU9ORVJ8TU9MQUxTfElBQk1VTQ=="}, {"lvl": "hard", "n": 16, "rows": [["Geography", [["G", 0], ["a", 0], ["n", 0], ["g", 0], ["n", 0], ["a", 0], ["m", 0]], ["🧊", "⛄", "🌵", "🎸", "🍩"]], ["Sport", [["W", 0], ["a", 0], ["i", 0], ["t", 0], ["e", 0], ["r", 0]], ["🧊", "⛄", "❤️", "🐙", "⛄"]], ["Art", [["T", 0], ["a", 0], ["h", 0], ["i", 0], ["t", 0], ["i", 0]], ["🧲", "🪁", "🎸", "🧲", "🎸", "🦁", "🍄"]], ["Film & TV", [["E", 0], ["l", 0], ["s", 0], ["a", 0]], ["🐍", "❤️", "🌵", "🌽", "⛄", "🍄"]], ["Space", [["D", 0], ["i", 0], ["s", 0], ["n", 0], ["e", 0], ["y", 0]], ["🦉", "🍩", "🎸", "⚓", "🌵"]]], "key": "T1RVTFB8TkVaT1JGfE5JVUdVQUd8RVZSRVN8TFVPRVM="}, {"lvl": "fiendish", "n": 16, "rows": [["Geography", [["R", 0], ["🐵", 1], ["l", 0], ["🐻", 1], ["y", 0]], ["🎁", "🌽", "🎯", "🌽", "🌙"]], ["Sport", [["C", 0], ["🐻", 1], ["a", 0], ["🦔", 1]], ["🍉", "🌽", "🎁", "🌽", "⛲"]], ["Art", [["S", 0], ["🦒", 1], ["o", 0], ["🐧", 1], ["s", 0]], ["🌸", "🍋", "🌙", "🍊", "🍩"]], ["Film & TV", [["D", 0], ["🦉", 1], ["n", 0], ["🦋", 1], ["e", 0], ["🦔", 1]], ["🍊", "🌸", "🌙", "🔔", "🎯"]], ["Space", [["C", 0], ["🐵", 1], ["s", 0], ["🐧", 1], ["o", 0], ["🦊", 1]], ["❤️", "🔔", "🎸", "🍋", "🍉", "🍋"]]], "key": "SU5JTUVHfEtFUkhTfFRTUklIfExBREFOfFJBS0FE", "clueLetters": {"🐵": "A", "🦋": "K", "🐻": "L", "🦉": "O", "🦒": "P", "🦊": "R", "🐧": "T", "🦔": "Y"}, "clueKey": ["🐵", "🐻", "🦔", "🦒", "🐧", "🦉", "🦋", "🦊"]}, {"lvl": "easy", "n": 17, "rows": [["Geography", [["S", 0], ["t", 0], ["a", 0], ["t", 0], ["e", 0]], ["🍋", "❤️", "🎈", "🎯", "🪁", "🎯"]], ["Sport", [["C", 0], ["r", 0], ["i", 0], ["c", 0], ["k", 0], ["e", 0], ["t", 0]], ["🧣", "🌸", "⛲", "🪁", "🌋"]], ["Famous people", [["S", 0], ["i", 0], ["n", 0], ["g", 0], ["e", 0], ["r", 0]], ["🌋", "⚓", "🍋", "🎯", "🍩", "⛲", "🎯"]], ["History", [["L", 0], ["e", 0], ["a", 0], ["d", 0], ["e", 0], ["r", 0]], ["🦉", "🐙", "🐢", "⛲", "🦉", "🐙", "⚓", "🧣", "🧣"]], ["Literature", [["D", 0], ["e", 0], ["t", 0], ["e", 0], ["c", 0], ["t", 0], ["i", 0], ["v", 0], ["e", 0]], ["🐙", "🌸", "🧣", "🐍", "❤️", "🌋"]]], "key": "U0VNTE9IfExMSUhDUlVIQ3xBUlRBTklTfFNEUk9MfEFEQVZFTg=="}, {"lvl": "hard", "n": 17, "rows": [["Geography", [["W", 0], ["i", 0], ["n", 0], ["d", 0], ["y", 0]], ["🎯", "🌽", "🍐", "🎯", "🍋", "🍉", "🎸"]], ["Sport", [["N", 0], ["e", 0], ["t", 0]], ["🎩", "🎸", "⛲", "⛲", "🦁", "🧲"]], ["Famous people", [["E", 0], ["n", 0], ["d", 0], ["e", 0], ["a", 0], ["v", 0], ["o", 0], ["u", 0], ["r", 0]], ["🎯", "🎸", "🎸", "🧊"]], ["History", [["G", 0], ["u", 0], ["l", 0], ["a", 0], ["g", 0]], ["🐍", "🔔", "🍋", "⛲", "🍐", "🍒"]], ["Literature", [["S", 0], ["p", 0], ["i", 0], ["n", 0], ["s", 0], ["t", 0], ["e", 0], ["r", 0]], ["🪁", "🍋", "🐢", "🧩", "⛲", "🦁"]]], "key": "RUxQUkFNfE5JTEFUU3xLT09DfFlFTExPVnxPR0FDSUhD"}, {"lvl": "fiendish", "n": 17, "rows": [["Geography", [["S", 0], ["🐳", 1], ["a", 0], ["🦉", 1]], ["🧣", "⛄", "🌙", "🎩", "🧲", "🌙", "🔑", "🍒"]], ["Sport", [["R", 0], ["🐧", 1], ["r", 0], ["🐬", 1]], ["🎁", "☂️", "🎩", "🧲", "🍊", "🎯", "🌋"]], ["Famous people", [["B", 0], ["🐳", 1], ["r", 0], ["🐨", 1], ["s", 0]], ["⛄", "🎩", "🧣", "☂️", "⛄", "☂️", "🎯", "☂️", "⛲"]], ["History", [["L", 0], ["🐧", 1], ["n", 0], ["🦊", 1], ["s", 0], ["🐢", 1], ["i", 0], ["🐵", 1]], ["🌽", "🎩", "⛲", "🎩", "🔑", "⚓"]], ["Literature", [["W", 0], ["🦓", 1], ["r", 0], ["🐢", 1], ["o", 0], ["🐝", 1], ["s", 0], ["🐸", 1]], ["🎁", "🎯", "🍊", "🎸", "🧩", "🍊", "⚓", "🎯"]]], "key": "T0dSVVBST018R05JS0lWfEtDT0NIQ1RJSHxZT1JMSUNNfEROQUxJQUhU", "clueLetters": {"🦓": "A", "🐨": "D", "🐸": "E", "🦊": "G", "🐢": "H", "🐳": "I", "🦉": "M", "🐧": "O", "🐵": "P", "🐝": "R", "🐬": "Y"}, "clueKey": ["🐳", "🦉", "🐧", "🐬", "🐨", "🦊", "🐢", "🐵", "🦓", "🐝", "🐸"]}, {"lvl": "easy", "n": 18, "rows": [["Geography", [["C", 0], ["a", 0], ["p", 0], ["i", 0], ["t", 0], ["a", 0], ["l", 0]], ["🌵", "🍩", "🐍", "🐙", "❤️", "🐍"]], ["Sport", [["C", 0], ["r", 0], ["i", 0], ["c", 0], ["k", 0], ["e", 0], ["t", 0]], ["❤️", "🍒", "🍒", "❤️", "🍒", "🧲", "🍊"]], ["Music", [["C", 0], ["o", 0], ["m", 0], ["p", 0], ["o", 0], ["s", 0], ["e", 0], ["r", 0]], ["🚀", "🧩", "🐙", "🐍", "❤️"]], ["Food & drink", [["R", 0], ["i", 0], ["c", 0], ["e", 0]], ["🐙", "❤️", "🍊", "🦁", "🐞", "🐞", "🦁"]], ["Science", [["M", 0], ["e", 0], ["t", 0], ["a", 0], ["l", 0]], ["🧲", "🦁", "🦀", "🐍"]]], "key": "RExPR3xPVFRPU0lSfElEUkVWfFNHTklOTkl8RElSREFN"}, {"lvl": "hard", "n": 18, "rows": [["Geography", [["U", 0], ["f", 0], ["f", 0], ["i", 0], ["z", 0], ["i", 0]], ["🦉", "🚀", "🌙", "⛲", "🍄", "🧊", "🪁", "🍄"]], ["Sport", [["B", 0], ["e", 0], ["l", 0], ["a", 0], ["y", 0]], ["🪁", "🚀", "🍒", "⛄", "🌽", "🍒", "🧊", "🍉"]], ["Music", [["T", 0], ["o", 0], ["s", 0], ["c", 0], ["a", 0]], ["🔔", "🎩", "🪁", "🪁", "🍒", "🧊", "🍒"]], ["Food & drink", [["H", 0], ["o", 0], ["l", 0], ["e", 0], ["s", 0]], ["🪁", "⛲", "🎩", "⛄", "🔔", "🍄", "🧣"]], ["Science", [["P", 0], ["e", 0], ["n", 0], ["n", 0], ["y", 0]], ["🪁", "🌙", "🔔", "🔔", "🍄", "⛲"]]], "key": "UkVQUE9DfFRFUE1VUkN8SU5JQ0NVUHxHTklCTUlMQ3xFQ05FUk9MRg=="}, {"lvl": "fiendish", "n": 18, "rows": [["Geography", [["A", 0], ["🦀", 1], ["b", 0], ["🐘", 1]], ["🚀", "🍋", "🎩", "🍩", "🎩", "🎁"]], ["Sport", [["K", 0], ["🐌", 1], ["i", 0], ["🐙", 1], ["h", 0], ["🦋", 1]], ["🧲", "🔑", "🍊", "🚀", "🪁", "🍔", "🎁", "🧣"]], ["Music", [["A", 0], ["🦉", 1], ["g", 0], ["🦔", 1], ["n", 0], ["🦋", 1], ["i", 0], ["🐌", 1], ["e", 0]], ["🪁", "🍐", "🎁", "🧣", "🔑"]], ["Food & drink", [["S", 0], ["🦋", 1], ["i", 0], ["🐧", 1], ["t", 0], ["🐻", 1], ["n", 0]], ["🌙", "⚓", "🎩", "🎩", "🚀", "🎩"]], ["Science", [["B", 0], ["🐘", 1], ["t", 0], ["🦋", 1], ["e", 0], ["🦉", 1], ["y", 0]], ["⛲", "🔑", "🌋", "🪁"]]], "key": "VExPVnxFU0VFSEN8T0dOQVR8R05JVFNVT0p8TkVERVdT", "clueLetters": {"🐘": "A", "🦀": "B", "🦔": "E", "🐙": "G", "🐧": "L", "🐌": "N", "🐻": "O", "🦉": "R", "🦋": "T"}, "clueKey": ["🦀", "🐘", "🐌", "🐙", "🦋", "🦉", "🦔", "🐧", "🐻"]}, {"lvl": "easy", "n": 19, "rows": [["Geography", [["R", 0], ["i", 0], ["v", 0], ["e", 0], ["r", 0]], ["⚓", "🦊", "🌋", "🦊", "🐝", "🚀"]], ["Sport", [["G", 0], ["o", 0], ["l", 0], ["f", 0]], ["🧊", "🐙", "🐝", "🎩", "🐙", "🦊"]], ["Nature & animals", [["G", 0], ["r", 0], ["i", 0], ["z", 0], ["z", 0], ["l", 0], ["y", 0]], ["🧊", "🦊", "🌽", "🐝"]], ["Art", [["A", 0], ["m", 0], ["e", 0], ["r", 0], ["i", 0], ["c", 0], ["a", 0], ["n", 0]], ["🎸", "🌵", "⛲", "⛲", "🌵", "🐍", "🔔"]], ["Film & TV", [["P", 0], ["u", 0], ["p", 0], ["p", 0], ["e", 0], ["t", 0]], ["🎸", "🐙", "🚀", "🌵", "🐍", "🐍", "🍐", "🐙", "🌵"]]], "key": "T0lIQ0NPTklQfEtDT0xMT1B8UkFFQnxFSURSSUJ8TlJFVkVT"}, {"lvl": "hard", "n": 19, "rows": [["Geography", [["M", 0], ["i", 0], ["n", 0], ["s", 0], ["t", 0], ["e", 0], ["r", 0]], ["⛄", "⚓", "🚀", "🍋"]], ["Sport", [["S", 0], ["a", 0], ["n", 0], ["d", 0]], ["🐙", "🧲", "🐞", "🍋", "🐢", "🚀"]], ["Nature & animals", [["M", 0], ["o", 0], ["n", 0], ["a", 0], ["r", 0], ["c", 0], ["h", 0]], ["🐙", "🧲", "🦀", "🦀", "🐢", "🚀", "🔔", "🦊", "⛄"]], ["Art", [["H", 0], ["a", 0], ["y", 0], ["w", 0], ["a", 0], ["i", 0], ["n", 0]], ["🪁", "⚓", "🐞", "🧊", "🦀", "🧣", "🐙", "🦊", "🐢"]], ["Film & TV", [["S", 0], ["t", 0], ["e", 0], ["p", 0], ["s", 0]], ["🚀", "⚓", "🪁", "🍋", "⛄"]]], "key": "WUtDT1J8RUxCQVRTTk9DfFlMRlJFVFRVQnxSRUtOVUJ8S1JPWQ=="}, {"lvl": "fiendish", "n": 19, "rows": [["Geography", [["P", 0], ["🐢", 1], ["a", 0], ["🐧", 1], ["n", 0], ["🦋", 1], ["d", 0]], ["🍇", "🔑", "🌸", "🌙", "🍉", "⛄", "⛄", "🔑"]], ["Sport", [["P", 0], ["🐢", 1], ["a", 0], ["🐝", 1], ["e", 0]], ["🎁", "🍊", "🧩", "🍇", "⚓", "🧩"]], ["Nature & animals", [["F", 0], ["🐢", 1], ["i", 0], ["🐞", 1], ["p", 0], ["🦋", 1], ["r", 0]], ["🎁", "🎈", "⛲", "🎯", "🧣", "🍊", "🌸"]], ["Art", [["K", 0], ["🐘", 1], ["s", 0], ["🐳", 1]], ["🎩", "⛲", "🍊", "🍔", "🌵"]], ["Film & TV", [["P", 0], ["🐸", 1], ["n", 0], ["🐮", 1], ["o", 0], ["🦔", 1], ["a", 0]], ["🔑", "🧊", "🔑", "🌵", "🔑", "⛄"]]], "key": "UkFUQVZBfFRNSUxLfE5JSFBMT0R8U1VDU0lEfEFSUkVCTkFD", "clueLetters": {"🐸": "A", "🐮": "D", "🦋": "E", "🐘": "I", "🐢": "L", "🐧": "N", "🐞": "P", "🦔": "R", "🐳": "S", "🐝": "T"}, "clueKey": ["🐢", "🐧", "🦋", "🐝", "🐞", "🐘", "🐳", "🐸", "🐮", "🦔"]}, {"lvl": "easy", "n": 20, "rows": [["Geography", [["C", 0], ["o", 0], ["u", 0], ["n", 0], ["t", 0], ["r", 0], ["y", 0]], ["🧊", "🐞", "🍒", "🧣", "🚀", "🦊"]], ["Sport", [["I", 0], ["c", 0], ["e", 0]], ["🦀", "🧣", "🔔", "🧊", "🍄", "🎈", "🐍"]], ["Space", [["P", 0], ["l", 0], ["a", 0], ["n", 0], ["e", 0], ["t", 0]], ["🪁", "🚀", "🎈", "🐞", "🦀"]], ["Famous people", [["E", 0], ["x", 0], ["p", 0], ["l", 0], ["o", 0], ["r", 0], ["e", 0], ["r", 0]], ["🍒", "🔔", "🐙", "🚀", "🍄", "🐍", "🍐"]], ["History", [["W", 0], ["a", 0], ["r", 0], ["r", 0], ["i", 0], ["o", 0], ["r", 0], ["s", 0]], ["🦀", "⚓", "🔔", "🍒", "🧊", "🔔"]]], "key": "QVRSQVBTfEhHSUVMQVJ8U1VORVZ8R05JVEFLU3xZRUtSVVQ="}, {"lvl": "hard", "n": 20, "rows": [["Geography", [["P", 0], ["a", 0], ["c", 0], ["i", 0], ["f", 0], ["i", 0], ["c", 0]], ["🌸", "🎩", "❤️", "🎩"]], ["Sport", [["T", 0], ["h", 0], ["r", 0], ["e", 0], ["e", 0]], ["🍊", "🦉", "🌽", "🌽", "⛲", "🎩", "🌋", "🐝"]], ["Space", [["O", 0], ["r", 0], ["b", 0], ["i", 0], ["t", 0], ["i", 0], ["n", 0], ["g", 0]], ["🍊", "⛄", "🦊", "🦊", "🎯", "🍒"]], ["Famous people", [["B", 0], ["e", 0], ["a", 0], ["g", 0], ["l", 0], ["e", 0]], ["🍄", "🦉", "⛲", "🐍", "🎩", "🐢"]], ["History", [["L", 0], ["i", 0], ["o", 0], ["n", 0], ["h", 0], ["e", 0], ["a", 0], ["r", 0], ["t", 0]], ["🌋", "⛲", "⛄", "🍩", "🦉", "🍄", "🍒"]]], "key": "RURBU1VSQ3xOSVdSQUR8RUxCQlVIfEtDSVJUVEFIfElKSUY="}, {"lvl": "fiendish", "n": 20, "rows": [["Geography", [["P", 0], ["🐬", 1], ["o", 0]], ["🌵", "🧣", "🍇", "🌋", "❤️"]], ["Sport", [["R", 0], ["🐍", 1], ["r", 0], ["🦓", 1]], ["🧣", "☂️", "🚀", "🧣", "🍐", "⛲", "🌋", "🎸", "🎸"]], ["Space", [["B", 0], ["🐷", 1], ["z", 0], ["🦊", 1]], ["🧣", "☂️", "🍉", "⛲", "❤️", "🍇"]], ["Famous people", [["C", 0], ["🐬", 1], ["a", 0], ["🐌", 1]], ["🌋", "🍄", "⛲", "🧣", "🌵"]], ["History", [["C", 0], ["🐍", 1], ["e", 0], ["🐸", 1], ["a", 0], ["🦁", 1]], ["⛲", "🌋", "🎁", "🧣", "🍇"]]], "key": "TkFNT1J8SEFSUE98TklSRExBfFNTT1JUQUJMQXxJT05BSA==", "clueLetters": {"🐍": "A", "🦓": "E", "🐬": "H", "🦁": "R", "🐸": "S", "🐌": "T", "🐷": "U", "🦊": "Z"}, "clueKey": ["🐬", "🐍", "🦓", "🐷", "🦊", "🐌", "🐸", "🦁"]}, {"lvl": "easy", "n": 21, "rows": [["Geography", [["C", 0], ["o", 0], ["u", 0], ["n", 0], ["t", 0], ["r", 0], ["y", 0]], ["🚀", "⛄", "🐍", "🌙", "🎈", "🦊", "⛲"]], ["Sport", [["P", 0], ["a", 0], ["d", 0], ["d", 0], ["l", 0], ["e", 0]], ["🧣", "🦊", "🪁", "🦊", "🧣"]], ["Literature", [["W", 0], ["o", 0], ["r", 0], ["l", 0], ["d", 0]], ["🎈", "🦊", "🦉", "🎈", "⛄", "🦊"]], ["Music", [["P", 0], ["i", 0], ["e", 0], ["c", 0], ["e", 0]], ["🍐", "🍄", "🎈", "🍐", "🐍", "🦉", "🌙", "🍄"]], ["Food & drink", [["B", 0], ["e", 0], ["e", 0], ["s", 0]], ["🧊", "🍄", "🎈", "🐍", "🪁"]]], "key": "WUVOT0h8T1RSRUNOT0N8QUlOUkFOfEtBWUFLfE1BTlRFSVY="}, {"lvl": "hard", "n": 21, "rows": [["Geography", [["G", 0], ["o", 0], ["l", 0], ["d", 0]], ["🎩", "🧲", "🧲", "🎯", "🎩"]], ["Sport", [["M", 0], ["a", 0], ["d", 0], ["e", 0], ["i", 0], ["r", 0], ["a", 0]], ["🎯", "🍒", "🧩", "🎩", "🍔", "🍐", "🍒"]], ["Literature", [["M", 0], ["o", 0], ["o", 0], ["r", 0]], ["🍒", "🦉", "🧊", "🍋", "🍔", "🍔", "🍒"]], ["Music", [["T", 0], ["w", 0], ["e", 0], ["l", 0], ["v", 0], ["e", 0], ["b", 0], ["a", 0], ["r", 0]], ["🚀", "🍔", "⛄", "🍋", "🐳"]], ["Food & drink", [["R", 0], ["u", 0], ["s", 0], ["s", 0], ["i", 0], ["a", 0], ["n", 0]], ["🎈", "🍒", "🍐", "🔔", "🎩"]]], "key": "QUtET1Z8U0VVTEJ8T0xMRUhUT3xPRExBTk9SfEFSQ0NB"}, {"lvl": "fiendish", "n": 21, "rows": [["Geography", [["B", 0], ["🦀", 1], ["r", 0], ["🐸", 1], ["e", 0], ["🐢", 1]], ["🎩", "🍇", "🪁", "🌸", "🍋", "🍋", "🍇"]], ["Sport", [["E", 0], ["🐷", 1], ["r", 0], ["🐘", 1], ["p", 0], ["🐮", 1]], ["⛄", "☂️", "🧊", "🍇", "⛄", "🌽", "🍐", "🍒"]], ["Literature", [["P", 0], ["🐬", 1], ["c", 0], ["🦋", 1], ["w", 0], ["🐬", 1], ["c", 0], ["🦋", 1]], ["🧊", "🌸", "🌽", "🌙", "🍇", "🍉", "🎩"]], ["Music", [["S", 0], ["🐧", 1], ["e", 0], ["🐬", 1], ["n", 0], ["🦊", 1], ["a", 0], ["🐌", 1]], ["🍒", "🌸", "🎯", "🍉", "🧩"]], ["Food & drink", [["P", 0], ["🐬", 1], ["t", 0], ["🐧", 1], ["a", 0]], ["🌵", "🎯", "🍋", "🎯", "🌵", "🍇", "🍋"]]], "key": "TEVGQUxBRnxPTkFJUHxTTkVLQ0lEfFBVQ1JFRFlSfEVMTElWRVM=", "clueLetters": {"🦀": "A", "🐸": "B", "🐮": "E", "🐬": "I", "🦋": "K", "🐘": "O", "🐢": "R", "🐧": "T", "🐷": "U", "🦊": "W", "🐌": "Y"}, "clueKey": ["🦀", "🐸", "🐢", "🐷", "🐘", "🐮", "🐬", "🦋", "🐧", "🦊", "🐌"]}, {"lvl": "easy", "n": 22, "rows": [["Geography", [["C", 0], ["a", 0], ["p", 0], ["i", 0], ["t", 0], ["a", 0], ["l", 0]], ["🧊", "🌽", "🪁", "🎩", "🍐", "🦋"]], ["Sport", [["R", 0], ["o", 0], ["p", 0], ["e", 0]], ["🐙", "🎩", "🪁", "🦀", "🌽", "🧊"]], ["Science", [["U", 0], ["n", 0], ["i", 0], ["t", 0]], ["🔔", "🐙", "🦉", "🦉"]], ["Nature & animals", [["P", 0], ["a", 0], ["c", 0], ["k", 0]], ["🔔", "🍐", "🧊", "🌵"]], ["Art", [["P", 0], ["a", 0], ["i", 0], ["n", 0], ["t", 0], ["i", 0], ["n", 0], ["g", 0]], ["🍒", "🍐", "🦁", "🦉", "🦁", "🐙", "🌽", "🦉"]]], "key": "VElBUlRST1B8RkxPV3xUVEFXfExJRVNCQXxOT0JTSUw="}, {"lvl": "hard", "n": 22, "rows": [["Geography", [["C", 0], ["a", 0], ["s", 0], ["t", 0], ["r", 0], ["o", 0]], ["🐝", "🍊", "🐙", "🌵"]], ["Sport", [["M", 0], ["e", 0], ["d", 0], ["a", 0], ["l", 0], ["s", 0]], ["🐞", "🚀", "🍐", "🧊", "🐞", "🍉"]], ["Science", [["A", 0], ["m", 0], ["b", 0], ["e", 0], ["r", 0]], ["🐢", "🌸", "🍉", "🍉", "🧣", "🧊"]], ["Nature & animals", [["E", 0], ["u", 0], ["c", 0], ["a", 0], ["l", 0], ["y", 0], ["p", 0], ["t", 0], ["u", 0], ["s", 0]], ["🦀", "🌸", "🌵", "🧊", "🌵"]], ["Art", [["C", 0], ["o", 0], ["m", 0], ["e", 0], ["d", 0], ["y", 0]], ["🍉", "🦀", "🍐", "⛄", "🐝", "🚀"]]], "key": "SENURUtTfEFMQU9LfExJU1NPRnxTUExFSFB8QUJVQw=="}, {"lvl": "fiendish", "n": 22, "rows": [["Geography", [["U", 0], ["🐵", 1], ["u", 0], ["🦉", 1]], ["🍒", "🔔", "🌵", "☂️"]], ["Sport", [["S", 0], ["🐢", 1], ["i", 0], ["🐷", 1], ["s", 0]], ["🔑", "🧊", "❤️", "🧊", "⛲", "🧊", "⛲"]], ["Science", [["N", 0], ["🦁", 1], ["g", 0], ["🐘", 1], ["t", 0], ["🦒", 1], ["v", 0], ["🦁", 1]], ["🧊", "🌵", "🧊", "🌸", "🌽", "⛲", "🚀", "🍊"]], ["Nature & animals", [["C", 0], ["🐌", 1], ["o", 0], ["🐷", 1], ["s", 0], ["🦒", 1], ["n", 0], ["🦓", 1]], ["⚓", "🧊", "🍒", "⛲", "🔔"]], ["Art", [["O", 0], ["🦊", 1], ["y", 0], ["🐙", 1], ["p", 0], ["🦒", 1], ["a", 0]], ["🍩", "🔔", "🍊", "🧊", "🌽"]]], "key": "VEVOQU18QVJCRVp8Tk9SVENFTEV8UkVSRURFRnxJTEFC", "clueLetters": {"🐘": "A", "🐵": "B", "🦉": "D", "🦁": "E", "🦓": "G", "🦒": "I", "🦊": "L", "🐙": "M", "🐌": "R", "🐷": "S", "🐢": "W"}, "clueKey": ["🐵", "🦉", "🐢", "🐷", "🦁", "🐘", "🦒", "🐌", "🦓", "🦊", "🐙"]}, {"lvl": "easy", "n": 23, "rows": [["Geography", [["C", 0], ["i", 0], ["t", 0], ["y", 0]], ["🚀", "🍉", "🍇", "⛄", "🍐", "🧩", "🍒", "🎩", "🦋"]], ["Sport", [["F", 0], ["o", 0], ["o", 0], ["t", 0], ["b", 0], ["a", 0], ["l", 0], ["l", 0]], ["🎸", "🍒", "⚓", "🐙", "🦋", "🚀"]], ["Film & TV", [["D", 0], ["i", 0], ["n", 0], ["o", 0], ["s", 0], ["a", 0], ["u", 0], ["r", 0]], ["🍩", "🌽", "🎩", "🍐", "🚀", "🚀", "🍉", "🍋"]], ["Space", [["S", 0], ["p", 0], ["a", 0], ["c", 0], ["e", 0], ["c", 0], ["r", 0], ["a", 0], ["f", 0], ["t", 0]], ["🚀", "🔔", "🌽", "🎈", "🎈", "⚓", "🦋"]], ["Famous people", [["D", 0], ["i", 0], ["r", 0], ["e", 0], ["c", 0], ["t", 0], ["o", 0], ["r", 0]], ["🚀", "🧩", "🍉", "🦋", "⚓", "🌵", "🦋", "🎩", "⛄"]]], "key": "R1JFQkxFSVBTfEVMVFRVSFN8Q0lTU0FSVUp8U0VWTE9XfEVST1BBR05JUw=="}, {"lvl": "hard", "n": 23, "rows": [["Geography", [["P", 0], ["e", 0], ["a", 0], ["r", 0], ["l", 0], ["s", 0]], ["🌸", "🍇", "🚀", "🦉"]], ["Sport", [["T", 0], ["u", 0], ["r", 0], ["i", 0], ["n", 0]], ["⚓", "🐝", "🍄", "🍐", "🧣", "🍔", "🐝", "🌙"]], ["Film & TV", [["B", 0], ["a", 0], ["r", 0]], ["⛄", "🚀", "🍐", "🍐", "🌵", "🌙"]], ["Space", [["S", 0], ["h", 0], ["o", 0], ["w", 0], ["e", 0], ["r", 0]], ["🐙", "🍐", "🍔", "🍐", "🍇", "🌵"]], ["Famous people", [["V", 0], ["o", 0], ["t", 0], ["e", 0], ["s", 0]], ["🌽", "🦉", "🧣", "🦁", "🚀", "🐝", "🌵", "🌙", "🍔"]]], "key": "VFNSVUhLTkFQfFJPRVRFTXxTUkVFSEN8U1VUTkVWVUp8QUhPRA=="}, {"lvl": "fiendish", "n": 23, "rows": [["Geography", [["S", 0], ["🐵", 1], ["b", 0], ["🐍", 1], ["r", 0], ["🐵", 1], ["a", 0]], ["🚀", "🍋", "🎈", "🎯", "🌸"]], ["Sport", [["I", 0], ["🐮", 1], ["o", 0], ["🐬", 1]], ["🎸", "🧊", "🌸", "🧣", "❤️"]], ["Film & TV", [["S", 0], ["🐞", 1], ["o", 0], ["🦁", 1], ["e", 0], ["🐮", 1]], ["⚓", "🌸", "🧊", "☂️", "🍔", "🧣"]], ["Space", [["I", 0], ["🐌", 1], ["p", 0], ["🦀", 1], ["c", 0], ["🐷", 1]], ["☂️", "🍋", "🎈", "🎸", "🌋", "🍋"]], ["Famous people", [["S", 0], ["🐷", 1], ["r", 0], ["🦀", 1], ["i", 0], ["🐷", 1]], ["🪁", "🎈", "🎁", "🌋", "🎯", "🎯", "🎈", "❤️"]]], "key": "TkFMTEVHQU18UkVUQVJDfE9IQ1lTUHxOT1NZVHxTTEFSVQ==", "clueLetters": {"🦀": "A", "🐍": "E", "🐞": "H", "🐵": "I", "🐌": "M", "🐬": "N", "🐮": "R", "🐷": "T", "🦁": "W"}, "clueKey": ["🐵", "🐍", "🐮", "🐬", "🐞", "🦁", "🐌", "🦀", "🐷"]}, {"lvl": "easy", "n": 24, "rows": [["Geography", [["C", 0], ["o", 0], ["u", 0], ["n", 0], ["t", 0], ["r", 0], ["y", 0]], ["🎈", "🍒", "🍄", "🔔", "⛄", "🎩", "🚀"]], ["Sport", [["F", 0], ["o", 0], ["o", 0], ["t", 0], ["b", 0], ["a", 0], ["l", 0], ["l", 0], ["e", 0], ["r", 0]], ["🔔", "🍒", "🐞", "🐞", "🧊"]], ["History", [["R", 0], ["u", 0], ["l", 0], ["e", 0], ["r", 0]], ["🎯", "🪁", "⛄", "🎩", "⛄", "🧩", "🪁"]], ["Literature", [["A", 0], ["u", 0], ["t", 0], ["h", 0], ["o", 0], ["r", 0]], ["🎩", "🧩", "🧣", "⚓", "🧊", "🍄", "🦉"]], ["Music", [["S", 0], ["i", 0], ["n", 0], ["g", 0], ["e", 0], ["r", 0]], ["❤️", "🧩", "🧣", "🧊", "🍒"]]], "key": "RUlXT0J8R05JTFdPUnxIT0FSQUhQfElTU0VNfEtSQU1ORUQ="}, {"lvl": "hard", "n": 24, "rows": [["Geography", [["S", 0], ["p", 0], ["r", 0], ["o", 0], ["u", 0], ["t", 0], ["s", 0]], ["🎸", "🚀", "🌋", "🐞", "🐞", "🌵", "🦊", "🐞"]], ["Sport", [["B", 0], ["u", 0], ["b", 0], ["k", 0], ["a", 0]], ["🍄", "🔔", "🦊", "🌵", "🍊", "🎈", "🌋", "🦊", "🍐"]], ["History", [["S", 0], ["o", 0], ["m", 0], ["m", 0], ["e", 0]], ["🍐", "🚀", "🌵", "⛲", "🦀", "🧊"]], ["Literature", [["R", 0], ["a", 0], ["b", 0], ["b", 0], ["i", 0], ["t", 0]], ["🎈", "🦊", "🪁", "🦀", "🌵"]], ["Music", [["F", 0], ["o", 0], ["r", 0], ["m", 0], ["b", 0], ["y", 0]], ["🌋", "🌸", "🌋", "🦊", "🌵", "🦊", "🌵"]]], "key": "RUxFTFVLVXxFQ0lMQXxIQ05FUlR8VExVQVZFTE9QfFNMRVNTVVJC"}, {"lvl": "fiendish", "n": 24, "rows": [["Geography", [["E", 0], ["🦉", 1], ["v", 0], ["🐸", 1], ["l", 0], ["🐙", 1], ["p", 0], ["🐸", 1]], ["⛄", "🌙", "🌽", "🎩", "🔑", "🌙"]], ["Sport", [["W", 0], ["🦋", 1], ["n", 0], ["🦊", 1], ["a", 0], ["🐞", 1], ["t", 0], ["🦀", 1], ["c", 0], ["🐻", 1]], ["🌽", "⛲", "🎯", "🍋", "🌙", "🔑", "🔑"]], ["History", [["S", 0], ["🦁", 1], ["r", 0], ["🐢", 1], ["e", 0], ["🐬", 1]], ["🧣", "🧲", "⛄", "⛲", "🍉", "🧣", "🌙", "🍒"]], ["Literature", [["H", 0], ["🐙", 1], ["m", 0], ["🐸", 1], ["r", 0]], ["🧲", "🧣", "🍒", "🍉", "🍉", "⛲", "🍒"]], ["Music", [["O", 0], ["🐙", 1], ["m", 0], ["🐳", 1], ["a", 0], ["🐮", 1]], ["🎯", "⚓", "🍋", "🌙"]]], "key": "QUJVVHxZRVNTWURPfFlBRFNFTU9EfExMQUJURU58QUxJTkFN", "clueLetters": {"🦀": "A", "🐸": "E", "🦊": "G", "🐮": "H", "🦋": "I", "🐻": "K", "🦉": "N", "🐙": "O", "🐳": "P", "🐞": "T", "🦁": "U", "🐢": "V", "🐬": "Y"}, "clueKey": ["🦉", "🐸", "🐙", "🦋", "🦊", "🐞", "🦀", "🐻", "🦁", "🐢", "🐬", "🐳", "🐮"]}, {"lvl": "easy", "n": 25, "rows": [["Geography", [["C", 0], ["a", 0], ["p", 0], ["i", 0], ["t", 0], ["a", 0], ["l", 0]], ["🧩", "🧲", "🦊", "🧲", "🐙", "🧲"]], ["Sport", [["B", 0], ["o", 0], ["w", 0], ["s", 0]], ["🧲", "❤️", "⚓", "🧩", "🐞", "❤️", "🪁"]], ["Food & drink", [["B", 0], ["e", 0], ["e", 0], ["r", 0]], ["🎸", "🧲", "🌵", "🐞", "❤️"]], ["Science", [["S", 0], ["p", 0], ["e", 0], ["e", 0], ["d", 0], ["s", 0], [" ", 0], ["u", 0], ["p", 0]], ["⚓", "🧲", "🍐", "🧲", "🎸", "🪁", "🍋", "🍐"]], ["Nature & animals", [["F", 0], ["i", 0], ["s", 0], ["h", 0]], ["🍋", "🧩", "🧲", "❤️", "🎯"]]], "key": "S1JBSFN8VFNZTEFUQUN8UkVHQUx8WVJFSENSQXxBTkFWQUg="}, {"lvl": "hard", "n": 25, "rows": [["Geography", [["S", 0], ["w", 0], ["a", 0], ["n", 0]], ["🧣", "🐳", "🌙", "🌵", "🦋"]], ["Sport", [["S", 0], ["l", 0], ["i", 0], ["o", 0], ["t", 0], ["a", 0], ["r", 0]], ["🦋", "🐍", "🌙", "🍉", "🧲", "🦊", "🐢"]], ["Food & drink", [["C", 0], ["r", 0], ["e", 0], ["a", 0], ["m", 0]], ["🎯", "🦁", "🍇", "🦊", "🐳"]], ["Science", [["S", 0], ["i", 0], ["g", 0], ["n", 0], ["s", 0]], ["🦊", "🐳", "🍇", "🦊"]], ["Nature & animals", [["S", 0], ["e", 0], ["e", 0], ["d", 0], ["s", 0]], ["🎯", "🐍", "🦊", "🐙", "🍉", "🍇", "🧩", "🐳", "🌙"]]], "key": "UkVXT0xGTlVTfE5PRU58RU5PQ1N8R05JTFJVSHxIVFJFUA=="}, {"lvl": "fiendish", "n": 25, "rows": [["Geography", [["R", 0], ["🦉", 1], ["i", 0], ["🦀", 1], ["f", 0], ["🐝", 1], ["r", 0], ["🦒", 1], ["s", 0], ["🐬", 1]], ["🍊", "🧣", "🍊", "☂️", "⛲", "🪁"]], ["Sport", [["C", 0], ["🐧", 1], ["o", 0], ["🐌", 1]], ["🎯", "🍊", "🔔", "🍊", "🍐", "🎁"]], ["Food & drink", [["B", 0], ["🐍", 1], ["i", 0], ["🐻", 1], ["d", 0], ["🦒", 1], ["r", 0], ["🐮", 1]], ["🍐", "🎁", "🍊"]], ["Science", [["S", 0], ["🐝", 1], ["a", 0], ["🐌", 1]], ["🍊", "⚓", "🎯", "🍊", "⚓", "🍉"]], ["Nature & animals", [["W", 0], ["🐨", 1], ["s", 0], ["🦒", 1]], ["⛲", "🌽", "⚓"]]], "key": "TFdPfElMQUtMQXxBRVR8RVRBUkFLfE5PWkFNQQ==", "clueLetters": {"🦉": "A", "🦒": "E", "🐧": "H", "🐨": "I", "🐻": "L", "🦀": "N", "🐝": "O", "🐌": "P", "🐮": "S", "🐬": "T", "🐍": "U"}, "clueKey": ["🦉", "🦀", "🐝", "🦒", "🐬", "🐧", "🐌", "🐍", "🐻", "🐮", "🐨"]}, {"lvl": "easy", "n": 26, "rows": [["Geography", [["C", 0], ["i", 0], ["t", 0], ["y", 0]], ["🦉", "🐍", "🎯", "🍒", "🐳", "🍋"]], ["Sport", [["F", 0], ["o", 0], ["o", 0], ["t", 0], ["b", 0], ["a", 0], ["l", 0], ["l", 0]], ["🍄", "🐳", "🍒", "🌋", "🌵", "🍄"]], ["Art", [["I", 0], ["t", 0], ["a", 0], ["l", 0], ["i", 0], ["a", 0], ["n", 0]], ["🎸", "🐍", "🎯", "🐞", "🐍", "🐳", "🍒"]], ["Film & TV", [["V", 0], ["a", 0], ["m", 0], ["p", 0], ["i", 0], ["r", 0], ["e", 0]], ["🦀", "🎸", "🐍", "🍄", "🦁", "🍒", "🐍"]], ["Space", [["T", 0], ["a", 0], ["i", 0], ["l", 0]], ["🍄", "⛄", "🧣", "🐳", "🌋"]]], "key": "VEVNT0N8QUxVQ0FSRHxMRUFIUEFSfENJVExFQ3xTRUxQQU4="}, {"lvl": "hard", "n": 26, "rows": [["Geography", [["C", 0], ["a", 0], ["n", 0], ["a", 0], ["l", 0], ["s", 0]], ["🐞", "🎯", "🐙", "🌙", "🎩", "🍔", "🌋", "🐞", "🎯"]], ["Sport", [["R", 0], ["i", 0], ["n", 0], ["g", 0], ["s", 0]], ["🦉", "🍩", "🔔", "🎯", "🐝", "🦀", "🦁", "🐙"]], ["Art", [["C", 0], ["a", 0], ["t", 0], ["a", 0], ["l", 0], ["a", 0], ["n", 0]], ["🎯", "🦀", "🍔", "🦉"]], ["Film & TV", [["K", 0], ["r", 0], ["y", 0], ["p", 0], ["t", 0], ["o", 0], ["n", 0]], ["🐙", "❤️", "🐝", "🎩", "🍔", "🎯", "🐞", "⛄"]], ["Space", [["B", 0], ["e", 0], ["l", 0], ["t", 0]], ["🐞", "🐙", "🌙", "🎩", "🍔", "🦉", "🦀", "🌋"]]], "key": "RElPUkVUU0F8TkFNUkVQVVN8T1JJTXxTQ0lQTVlMT3xNQURSRVRTTUE="}, {"lvl": "fiendish", "n": 26, "rows": [["Geography", [["A", 0], ["🐝", 1], ["o", 0], ["🐷", 1], ["a", 0]], ["☂️", "🧊", "🍒", "🧊", "🍊", "🍊"]], ["Sport", [["S", 0], ["🐵", 1], ["e", 0], ["🦓", 1], ["t", 0], ["🦔", 1]], ["🧣", "🍩", "🍊", "🎩", "🎩", "🌙", "🎯", "🧣"]], ["Art", [["M", 0], ["🐬", 1], ["t", 0], ["🐧", 1], ["h", 0], ["🦔", 1], ["t", 0], ["🐌", 1], ["c", 0], ["🐻", 1]], ["🌙", "🍄", "🍒", "🧲", "🎸"]], ["Film & TV", [["D", 0], ["🐬", 1], ["n", 0], ["🦉", 1], ["y", 0]], ["⛲", "🧲", "🎯", "🧊", "🧣", "🎯"]], ["Space", [["H", 0], ["🦁", 1], ["r", 0], ["🦁", 1], ["s", 0], ["🐧", 1], ["o", 0], ["🐮", 1], ["e", 0]], ["🌸", "🍄", "🎁", "🍊", "🧊", "🍇"]]], "key": "Q0FJRE9afEVTQUVSR3xZUldPTHxTRUxUVElLU3xJSUFXQUg=", "clueLetters": {"🐬": "A", "🐧": "C", "🦓": "E", "🐷": "H", "🐌": "I", "🐻": "K", "🐝": "L", "🦉": "N", "🦁": "O", "🐮": "P", "🦔": "S", "🐵": "W"}, "clueKey": ["🐝", "🐷", "🐵", "🦓", "🦔", "🐬", "🐧", "🐌", "🐻", "🦉", "🦁", "🐮"]}, {"lvl": "easy", "n": 27, "rows": [["Geography", [["C", 0], ["i", 0], ["t", 0], ["y", 0]], ["🔔", "🐳", "🍩", "⚓", "🧊"]], ["Sport", [["T", 0], ["h", 0], ["r", 0], ["o", 0], ["w", 0]], ["🐞", "⚓", "🐍", "🐍", "🍒", "🎩"]], ["Famous people", [["P", 0], ["h", 0], ["y", 0], ["s", 0], ["i", 0], ["c", 0], ["i", 0], ["s", 0], ["t", 0]], ["🐞", "⚓", "🐝", "🍐", "🧊", "🧣", "🌙"]], ["History", [["P", 0], ["r", 0], ["e", 0], ["s", 0], ["i", 0], ["d", 0], ["e", 0], ["n", 0], ["t", 0]], ["🍐", "🍒", "🧣", "🧣", "🍒", "🔔", "⛲"]], ["Literature", [["N", 0], ["o", 0], ["v", 0], ["e", 0], ["l", 0]], ["🎩", "🍒", "🍩", "🍒", "🌽", "🌽", "⚓"]]], "key": "QUNDRUJFUnxZREVOTkVLfEdOSUtXQUh8UkVNTUFIfElBQlVE"}, {"lvl": "hard", "n": 27, "rows": [["Geography", [["C", 0], ["a", 0], ["r", 0], ["t", 0], ["h", 0], ["a", 0], ["g", 0], ["e", 0]], ["❤️", "🍋", "🔔", "🧲", "🧩"]], ["Sport", [["P", 0], ["i", 0], ["v", 0], ["o", 0], ["t", 0]], ["🍐", "🌽", "🔔", "⚓", "🐳", "🌽", "🌸", "🌸"]], ["Famous people", [["M", 0], ["a", 0], ["r", 0], ["i", 0], ["l", 0], ["y", 0], ["n", 0]], ["🦉", "🎩", "🔔", "🍇", "🎩", "🍔"]], ["History", [["S", 0], ["p", 0], ["a", 0], ["n", 0], ["i", 0], ["s", 0], ["h", 0]], ["🌽", "🍇", "🦉", "🌽", "⚓", "🌽"]], ["Literature", [["W", 0], ["i", 0], ["t", 0], ["c", 0], ["h", 0], ["e", 0], ["s", 0]], ["🦉", "🌽", "🎈", "🐳", "🍔", "❤️", "🍐"]]], "key": "SFRFQkNBTXxBREFNUkF8RU9STk9NfExMQUJETkFIfFNJTlVU"}, {"lvl": "fiendish", "n": 27, "rows": [["Geography", [["T", 0], ["🐨", 1], ["a", 0], ["🐌", 1], ["e", 0], ["🐘", 1]], ["🌽", "🌋", "🌙", "🍄", "🌋", "🌙"]], ["Sport", [["G", 0], ["🐙", 1], ["m", 0], ["🦋", 1], ["i", 0], ["🐷", 1]], ["🍐", "🧊", "☂️", "🍇", "🍇"]], ["Famous people", [["T", 0], ["🐢", 1], ["a", 0], ["🐌", 1], ["p", 0]], ["🍐", "🧊", "🍩", "❤️", "🌽", "🍒", "🌙"]], ["History", [["S", 0], ["🐷", 1], ["e", 0], ["🐙", 1], ["m", 0]], ["🍋", "🍒", "🍐", "🍔", "🌋", "🎸", "🍒", "🍩", "🌙"]], ["Literature", [["G", 0], ["🦀", 1], ["a", 0], ["🐷", 1], ["s", 0]], ["🧊", "☂️", "🍒", "🍄", "🍒"]]], "key": "SURJRUh8TkFJUk9UQ0lWfE5JTFBBSEN8U1NFSEN8Tk9ETk9M", "clueLetters": {"🐙": "A", "🦋": "B", "🐨": "H", "🐌": "M", "🦀": "O", "🐢": "R", "🐘": "S", "🐷": "T"}, "clueKey": ["🐨", "🐌", "🐘", "🐙", "🦋", "🐷", "🐢", "🦀"]}, {"lvl": "easy", "n": 28, "rows": [["Geography", [["C", 0], ["o", 0], ["u", 0], ["n", 0], ["t", 0], ["r", 0], ["y", 0]], ["⛲", "🌵", "🦉", "🔔", "🌙", "🌵", "🐞"]], ["Sport", [["P", 0], ["i", 0], ["n", 0], ["s", 0]], ["🌽", "🍐", "❤️", "🔔", "🌸", "🌵", "🦉"]], ["Music", [["C", 0], ["o", 0], ["m", 0], ["p", 0], ["o", 0], ["s", 0], ["e", 0], ["r", 0]], ["🍒", "🍐", "🦊", "🌙", "🐳", "🐢"]], ["Food & drink", [["O", 0], ["a", 0], ["t", 0], ["s", 0]], ["🐙", "🍐", "🐳", "🐳", "🌸", "🐞", "🦉", "⛲"]], ["Science", [["P", 0], ["a", 0], ["r", 0], ["t", 0], ["i", 0], ["c", 0], ["l", 0], ["e", 0]], ["🌙", "🐢", "🍐", "🍒"]]], "key": "TU9UQXxFR0RJUlJPUHxUUkFaT018R05JTFdPQnxETkFMR05F"}, {"lvl": "hard", "n": 28, "rows": [["Geography", [["B", 0], ["a", 0], ["g", 0], ["h", 0], ["d", 0], ["a", 0], ["d", 0]], ["🐙", "🧣", "🍔", "🚀", "🧣", "🐳"]], ["Sport", [["B", 0], ["a", 0], ["t", 0], ["o", 0], ["n", 0]], ["🚀", "🧲", "🦉", "⚓", "🍩"]], ["Music", [["C", 0], ["r", 0], ["a", 0], ["d", 0], ["l", 0], ["e", 0]], ["🦉", "🧊", "🦉", "🦉", "⚓", "🍐", "🍩"]], ["Food & drink", [["T", 0], ["u", 0], ["e", 0], ["s", 0], ["d", 0], ["a", 0], ["y", 0]], ["🐙", "⚓", "🧩", "🌙"]], ["Science", [["D", 0], ["i", 0], ["a", 0], ["m", 0], ["o", 0], ["n", 0], ["d", 0]], ["🧩", "⚓", "🚀", "🍐", "🌙", "🪁"]]], "key": "Tk9CUkFDfE9DQVR8WUJBTExVTHxZQUxFUnxTSVJHSVQ="}, {"lvl": "fiendish", "n": 28, "rows": [["Geography", [["V", 0], ["🦋", 1], ["s", 0], ["🐮", 1], ["u", 0], ["🐬", 1], ["a", 0]], ["🍄", "🌙", "🧊", "🎈", "🌙", "🍄"]], ["Sport", [["R", 0], ["🦀", 1], ["m", 0], ["🐷", 1], ["n", 0], ["🐌", 1], ["e", 0]], ["🪁", "🌋", "🎸", "🍇"]], ["Music", [["K", 0], ["🦋", 1], ["t", 0]], ["🍩", "🧊", "🌸", "⚓", "🎈"]], ["Food & drink", [["C", 0], ["🐻", 1], ["e", 0], ["🐘", 1], ["c", 0], ["🦓", 1], ["n", 0], ["🐮", 1]], ["⛄", "🧊", "🌋", "🧣", "🎈", "🎈", "🌙", "🧩", "🚀"]], ["Science", [["R", 0], ["🐍", 1], ["b", 0], ["🐝", 1], ["i", 0], ["🦒", 1], ["g", 0]], ["🍐", "🧊", "🧣", "⛄", "🚀", "🧣", "🌋", "🧩"]]], "key": "Tk9JVENJUkZ8VE5BU1NJT1JDfFNNVVJEfEVWT0x8V0FTUkFX", "clueLetters": {"🐷": "A", "🐝": "B", "🐌": "C", "🦓": "E", "🦋": "I", "🐬": "L", "🦒": "N", "🦀": "O", "🐻": "R", "🐘": "S", "🐮": "T", "🐍": "U"}, "clueKey": ["🦋", "🐮", "🐬", "🦀", "🐷", "🐌", "🐻", "🐘", "🦓", "🐍", "🐝", "🦒"]}, {"lvl": "easy", "n": 29, "rows": [["Geography", [["C", 0], ["o", 0], ["u", 0], ["n", 0], ["t", 0], ["r", 0], ["y", 0]], ["🌽", "🐍", "🐢", "🐝", "❤️", "🍋", "🧩"]], ["Sport", [["F", 0], ["o", 0], ["o", 0], ["t", 0], ["b", 0], ["a", 0], ["l", 0], ["l", 0]], ["🌵", "🦋", "🦋", "🦁", "❤️", "🍔", "🐍"]], ["Nature & animals", [["E", 0], ["i", 0], ["g", 0], ["h", 0], ["t", 0], [" ", 0], ["l", 0], ["e", 0], ["g", 0], ["s", 0]], ["🦁", "🧣", "❤️", "🍔", "🐍", "🍐"]], ["Art", [["D", 0], ["u", 0], ["t", 0], ["c", 0], ["h", 0]], ["🍐", "🐍", "🧩", "🌽", "🍐", "🌋", "🍊", "🍔", "🍄"]], ["Film & TV", [["D", 0], ["a", 0], ["h", 0], ["l", 0]], ["🧩", "🌋", "🍄", "❤️", "🐢", "🍔", "🌋"]]], "key": "QURMSVRBTXxURE5BUkJNRVJ8UkVESVBTfEVESVNGRk98TVVJR0xFQg=="}, {"lvl": "hard", "n": 29, "rows": [["Geography", [["T", 0], ["u", 0], ["k", 0], ["t", 0], ["u", 0], ["k", 0]], ["🐍", "🎯", "🚀", "🎸", "⛄", "🎈", "⛄"]], ["Sport", [["T", 0], ["o", 0], ["e", 0], ["s", 0]], ["🍩", "🎈", "🦉", "⛄", "🍔", "🦉"]], ["Nature & animals", [["N", 0], ["e", 0], ["c", 0], ["k", 0]], ["🎸", "🌸", "🦉", "🎯", "🌋", "🌋", "🍔"]], ["Art", [["S", 0], ["p", 0], ["l", 0], ["a", 0], ["s", 0], ["h", 0]], ["🌙", "🎈", "⚓", "⛄", "🚀", "🍔", "🍩"]], ["Film & TV", [["D", 0], ["e", 0], ["t", 0], ["r", 0], ["o", 0], ["i", 0], ["t", 0]], ["🦉", "🎈", "🐍", "🎈", "⚓", "🎈", "🍐"]]], "key": "UE9DT0JPUnxZRU5LQ09IfEVGRkFSSUd8UkVLUk9ZfEtPS0dOQUI="}, {"lvl": "fiendish", "n": 29, "rows": [["Geography", [["A", 0], ["🦔", 1], ["d", 0], ["🐳", 1], ["s", 0]], ["🧣", "🧩", "☂️", "🍇", "🧊", "🧩", "🌙", "🧲"]], ["Sport", [["D", 0], ["🐮", 1], ["o", 0], ["🐘", 1], ["g", 0], ["🦊", 1], ["a", 0], ["🐞", 1]], ["🎁", "🧊", "🍐", "⛄", "🧊", "☂️", "🧣", "🧲", "☂️"]], ["Nature & animals", [["N", 0], ["🦉", 1], ["t", 0], ["🦒", 1]], ["🧣", "🍊", "🍄", "🧊", "🍉", "🍉", "🔑", "🍐"]], ["Art", [["P", 0], ["🐮", 1], ["o", 0], ["🦋", 1], ["e", 0], ["🦔", 1], ["c", 0], ["🐳", 1]], ["🌵", "🔑", "🎈", "🧩", "☂️", "☂️", "🔑"]], ["Film & TV", [["M", 0], ["🦓", 1], ["v", 0], ["🐳", 1], ["r", 0], ["🦁", 1], ["c", 0], ["🐙", 1]], ["🍇", "🧲", "🎸", "🌙", "🍄", "☂️"]]], "key": "TlVHUE9UfEVOTkFaRUN8TEVSUklVUVN8Tk9TTklLTElXfE9HQUlUTkFT", "clueLetters": {"🦓": "A", "🐳": "E", "🦁": "I", "🐙": "K", "🐞": "L", "🦔": "N", "🦊": "O", "🐘": "P", "🐮": "R", "🦒": "S", "🦉": "U", "🦋": "V"}, "clueKey": ["🦔", "🐳", "🐮", "🐘", "🦊", "🐞", "🦉", "🦒", "🦋", "🦓", "🦁", "🐙"]}, {"lvl": "easy", "n": 30, "rows": [["Geography", [["I", 0], ["s", 0], ["l", 0], ["a", 0], ["n", 0], ["d", 0]], ["🐢", "🎸", "🚀", "⚓", "🌽", "⛲", "🦁"]], ["Sport", [["R", 0], ["a", 0], ["c", 0], ["e", 0]], ["🎯", "🌽", "🎸", "🌽", "🐞", "🍒", "🪁", "⛲"]], ["Space", [["U", 0], ["n", 0], ["i", 0], ["v", 0], ["e", 0], ["r", 0], ["s", 0], ["e", 0]], ["🎩", "🪁", "🌸", "🎯", "🪁", "🌸"]], ["Famous people", [["P", 0], ["r", 0], ["e", 0], ["s", 0], ["i", 0], ["d", 0], ["e", 0], ["n", 0], ["t", 0]], ["🪁", "🎈", "🌽", "🎯", "🌽"]], ["History", [["B", 0], ["u", 0], ["r", 0], ["i", 0], ["e", 0], ["d", 0]], ["🐳", "🪁", "🎯", "🐳", "🚀", "🐢", "🐢"]]], "key": "SUlFUE1PUHxBTUFCT3xTT01TT0N8Tk9IVEFSQU18RE5BTEVSSQ=="}, {"lvl": "hard", "n": 30, "rows": [["Geography", [["T", 0], ["a", 0], ["j", 0]], ["🎯", "🍇", "🦊", "🎯", "🍔"]], ["Sport", [["I", 0], ["r", 0], ["o", 0], ["n", 0], ["m", 0], ["a", 0], ["n", 0]], ["🌽", "🐝", "🎯", "🍔", "🌽", "🌙", "🐍", "🚀", "🍇"]], ["Space", [["B", 0], ["e", 0], ["l", 0], ["t", 0]], ["🚀", "🐝", "🎯", "🚀", "🍇"]], ["Famous people", [["I", 0], ["c", 0], ["e", 0], ["n", 0], ["i", 0]], ["🎩", "🚀", "🍐", "🦊", "🎯", "🧊", "🧊", "🍔"]], ["History", [["B", 0], ["o", 0], ["l", 0], ["s", 0], ["h", 0], ["e", 0], ["v", 0], ["i", 0], ["k", 0]], ["🐍", "🧣", "🍇", "🎯", "🍇"]]], "key": "TklORUx8QUNDSURVT0J8Tk9JUk98Tk9MSFRBSVJUfEFJRE5J"}, {"lvl": "fiendish", "n": 30, "rows": [["Geography", [["N", 0], ["🐵", 1], ["l", 0], ["🐞", 1], ["y", 0], ["🦀", 1], ["o", 0], ["🐵", 1], ["d", 0]], ["🎸", "❤️", "🍩", "🎁", "🍐", "❤️", "🍒"]], ["Sport", [["F", 0], ["🐵", 1], ["u", 0], ["🐸", 1]], ["🍩", "🍐", "🍒", "🎸", "⚓", "🌸", "🌽", "🍒", "🧩"]], ["Space", [["C", 0], ["🐸", 1], ["a", 0], ["🐻", 1]], ["🎸", "🎁", "🍔", "🧣", "🌽", "🍒"]], ["Famous people", [["S", 0], ["🐌", 1], ["n", 0], ["🐨", 1], ["a", 0], ["🐝", 1], ["a", 0], ["🐸", 1], ["i", 0], ["🐌", 1]], ["🔔", "🚀", "🌽", "🧣", "🧩", "🍔", "🧣", "🌸"]], ["History", [["P", 0], ["🐵", 1], ["p", 0], ["🦊", 1], ["y", 0]], ["🍒", "🍐", "🧩", "❤️", "🌸", "⛲", "❤️", "🔔", "🎁"]]], "key": "RUNJVFNJTVJBfFNVQk1VTE9DfEFMVUJFTnxNQUxTRE5BUkd8QUlSRUdJTg==", "clueLetters": {"🐌": "A", "🐻": "B", "🐞": "L", "🐝": "M", "🐵": "O", "🦊": "P", "🐸": "R", "🐨": "T", "🦀": "W"}, "clueKey": ["🐵", "🐞", "🦀", "🐸", "🐻", "🐌", "🐨", "🐝", "🦊"]}, {"lvl": "easy", "n": 31, "rows": [["Geography", [["C", 0], ["o", 0], ["u", 0], ["n", 0], ["t", 0], ["r", 0], ["y", 0]], ["🎯", "🍔", "🎩", "🐍", "⚓", "🎸", "🧣"]], ["Sport", [["F", 0], ["o", 0], ["o", 0], ["t", 0], ["b", 0], ["a", 0], ["l", 0], ["l", 0], ["e", 0], ["r", 0]], ["🍐", "🍉", "🍒", "🌽", "🎯", "⚓", "🚀"]], ["Literature", [["P", 0], ["o", 0], ["e", 0], ["t", 0]], ["🌽", "🍉", "⚓", "🦀", "🎈"]], ["Music", [["S", 0], ["t", 0], ["r", 0], ["i", 0], ["n", 0], ["g", 0], ["s", 0]], ["🍐", "⚓", "🎩", "⛄", "🦁"]], ["Food & drink", [["D", 0], ["i", 0], ["p", 0]], ["🐍", "🍔", "⚓", "🍒", "⚓", "🚀", "🦁", "🌸", "🍉"]]], "key": "RUxPTUFDQVVHfE9KTkFCfFNUQUVLfE1BSEtDRUJ8WVJBR05VSA=="}, {"lvl": "hard", "n": 31, "rows": [["Geography", [["E", 0], ["v", 0], ["e", 0], ["r", 0], ["g", 0], ["l", 0], ["a", 0], ["d", 0], ["e", 0], ["s", 0]], ["❤️", "🦀", "🎸", "🧩", "🌙", "🐞", "🍊"]], ["Sport", [["S", 0], ["t", 0], ["r", 0], ["a", 0], ["w", 0], ["b", 0], ["e", 0], ["r", 0], ["r", 0], ["i", 0], ["e", 0], ["s", 0]], ["🧲", "🌙", "🦋", "🦉", "🦀", "⛄", "🐞", "🎸", "🍉"]], ["Literature", [["S", 0], ["a", 0], ["w", 0], ["y", 0], ["e", 0], ["r", 0]], ["🌋", "🧲", "🍊", "🌙", "🍉"]], ["Music", [["H", 0], ["e", 0], ["l", 0], ["l", 0], ["o", 0]], ["🍊", "🐞", "⛄", "🦀", "⛄"]], ["Food & drink", [["M", 0], ["a", 0], ["r", 0], ["g", 0], ["h", 0], ["e", 0], ["r", 0], ["i", 0], ["t", 0], ["a", 0]], ["🚀", "🌙", "⚓", "⚓", "🍊"]]], "key": "QVpaSVB8RUxFREF8TklBV1R8Tk9ERUxCTUlXfEFESVJPTEY="}, {"lvl": "fiendish", "n": 31, "rows": [["Geography", [["D", 0], ["🦋", 1], ["n", 0], ["🐮", 1], ["s", 0], ["🦉", 1], ["y", 0]], ["🧊", "🎸", "🌵", "⛄", "🎁"]], ["Sport", [["R", 0], ["🐷", 1], ["f", 0], ["🐌", 1], ["e", 0]], ["🍔", "🌵", "🎁", "🎯", "🎸", "🧣", "🔔", "⛄"]], ["Literature", [["H", 0], ["🐮", 1], ["w", 0], ["🐧", 1], ["r", 0], ["🦉", 1], ["h", 0]], ["🍔", "🍒", "🔔", "⛄", "🎯", "⛲"]], ["Music", [["F", 0], ["🐸", 1], ["n", 0], ["🦔", 1], ["e", 0], ["🐘", 1]], ["🍐", "🍉", "🌵", "🎯", "🎁", "🍒"]], ["Food & drink", [["S", 0], ["🐧", 1], ["m", 0], ["🐸", 1], ["r", 0], ["🦁", 1], ["e", 0], ["🦉", 1]], ["🧊", "🌵", "☂️", "⛲", "🍒"]]], "key": "UkVESUN8UkFUSVVHfEVUTk9SQnxOT0xIVEFJQnxBTklIQw==", "clueLetters": {"🐮": "A", "🦔": "D", "🐸": "E", "🐷": "I", "🐌": "L", "🐧": "O", "🐘": "R", "🦁": "S", "🦉": "T", "🦋": "Y"}, "clueKey": ["🦋", "🐮", "🦉", "🐷", "🐌", "🐧", "🐸", "🦔", "🐘", "🦁"]}, {"lvl": "easy", "n": 32, "rows": [["Geography", [["C", 0], ["o", 0], ["u", 0], ["n", 0], ["t", 0], ["r", 0], ["y", 0]], ["🐢", "🧊", "🎈", "🍊", "🍩", "🧣"]], ["Sport", [["M", 0], ["a", 0], ["r", 0], ["t", 0], ["i", 0], ["a", 0], ["l", 0], [" ", 0], ["a", 0], ["r", 0], ["t", 0]], ["🐢", "🌵", "🍊", "🧊"]], ["Science", [["S", 0], ["t", 0], ["a", 0], ["t", 0], ["e", 0]], ["🐙", "🌽", "🍩", "🌸", "🧲", "🍩"]], ["Nature & animals", [["B", 0], ["i", 0], ["r", 0], ["d", 0]], ["🐙", "🍩", "🎈", "🎈", "🧊", "🪁"]], ["Art", [["S", 0], ["t", 0], ["a", 0], ["t", 0], ["u", 0], ["e", 0]], ["🌸", "🌙", "🌵", "🌽", "🐙", "🪁", "🌵", "🎈", "🍉"]]], "key": "RVJVVFBMVUNTfFRPUlJBUHxBTVNBTFB8T0RVSnxOQURST0o="}, {"lvl": "hard", "n": 32, "rows": [["Geography", [["M", 0], ["o", 0], ["r", 0], ["m", 0], ["o", 0], ["n", 0], ["s", 0]], ["🎸", "🍊", "🧣", "❤️"]], ["Sport", [["T", 0], ["o", 0], ["b", 0], ["o", 0], ["g", 0], ["g", 0], ["a", 0], ["n", 0]], ["🍩", "🎸", "🌸", "🍇"]], ["Science", [["O", 0], ["p", 0], ["t", 0], ["i", 0], ["c", 0], ["s", 0]], ["🍩", "🍇", "🍄", "🐝"]], ["Nature & animals", [["T", 0], ["u", 0], ["x", 0], ["e", 0], ["d", 0], ["o", 0]], ["🧩", "🍇", "🍄", "🌸", "🎸", "🌙", "🍄"]], ["Art", [["M", 0], ["i", 0], ["x", 0], ["i", 0], ["n", 0], ["g", 0]], ["🧩", "🧣", "🍩", "🍇", "🍊", "🍊", "🍇"]]], "key": "RVRURUxBUHxOSVVHTkVQfFNORUx8RUdVTHxIQVRV"}, {"lvl": "fiendish", "n": 32, "rows": [["Geography", [["V", 0], ["🦒", 1], ["r", 0], ["🦒", 1], ["n", 0], ["🦒", 1], ["s", 0], ["🐢", 1]], ["❤️", "🌸", "🍋", "❤️", "🔑", "🍐"]], ["Sport", [["H", 0], ["🦒", 1], ["t", 0], ["🐨", 1]], ["🌸", "🍐", "🚀", "⛲", "🧣"]], ["Science", [["F", 0], ["🐻", 1], ["i", 0], ["🐧", 1], ["g", 0], ["🐍", 1]], ["🎁", "🌸", "❤️", "🍋", "🔑", "🧣"]], ["Nature & animals", [["P", 0], ["🐻", 1], ["i", 0], ["🐧", 1], ["e", 0]], ["🧲", "🍩", "⛲", "🍋"]], ["Art", [["E", 0], ["🦀", 1], ["e", 0], ["🐳", 1], ["r", 0], ["🐵", 1], ["w", 0], ["🐨", 1]], ["🎸", "🌸", "🌵", "🧲", "⛲"]]], "key": "T0xIQUt8Tk9JTHxURU5HQU18VE9DU0F8U0VHTkFH", "clueLetters": {"🦒": "A", "🐳": "B", "🐧": "D", "🐍": "E", "🐢": "I", "🐵": "O", "🐻": "R", "🐨": "S", "🦀": "Y"}, "clueKey": ["🦒", "🐢", "🐨", "🐻", "🐧", "🐍", "🦀", "🐳", "🐵"]}, {"lvl": "easy", "n": 33, "rows": [["Geography", [["C", 0], ["i", 0], ["t", 0], ["y", 0]], ["🦉", "🌙", "⚓", "❤️", "🐞", "🐙", "🦁"]], ["Sport", [["D", 0], ["i", 0], ["v", 0], ["e", 0], ["r", 0]], ["🪁", "🎩", "🦁", "🍒", "🎸"]], ["Film & TV", [["M", 0], ["a", 0], ["s", 0], ["k", 0]], ["🧊", "🐙", "🌙", "🌙", "🐙"]], ["Space", [["P", 0], ["r", 0], ["o", 0], ["b", 0], ["e", 0]], ["🍩", "🎩", "❤️", "❤️", "⚓", "🍄", "⚓"]], ["Famous people", [["Q", 0], ["u", 0], ["e", 0], ["e", 0], ["n", 0]], ["🍒", "🦁", "⚓", "🧊", "🎩", "🦉", "🍒", "🐞", "🐝"]]], "key": "SFRFQkFaSUxFfElOSVNTQUN8T1JST1p8WUVMQUR8TE9UU0lSQg=="}, {"lvl": "hard", "n": 33, "rows": [["Geography", [["F", 0], ["a", 0], ["d", 0], ["o", 0]], ["🍊", "🦋", "🌵", "🐍", "⛄", "❤️", "🍋", "🍩"]], ["Sport", [["M", 0], ["o", 0], ["b", 0], ["o", 0], ["t", 0]], ["🍔", "🍋", "🌵", "🍋", "🎸"]], ["Film & TV", [["W", 0], ["o", 0], ["o", 0], ["d", 0], ["y", 0]], ["🐍", "🦋", "🌽", "🌸", "🐍", "🦋", "🌵", "🌽"]], ["Space", [["L", 0], ["i", 0], ["g", 0], ["h", 0], ["t", 0], ["h", 0], ["o", 0], ["u", 0], ["s", 0], ["e", 0]], ["🍊", "⛄", "🍩", "🌸", "🍋", "🌵"]], ["Famous people", [["A", 0], ["p", 0], ["p", 0], ["l", 0], ["e", 0]], ["🌙", "🦋", "🍉", "🌸"]]], "key": "U0JPSnxSQVNMVVB8WVJPVFNZT1R8SEFSQUZ8TEFHVVRST1A="}, {"lvl": "fiendish", "n": 33, "rows": [["Geography", [["R", 0], ["🐨", 1], ["p", 0], ["🐢", 1], ["o", 0], ["🐧", 1], ["s", 0]], ["⚓", "🌙", "🍋", "🌙", "🍒", "⚓", "🌙"]], ["Sport", [["J", 0], ["🐨", 1], ["c", 0], ["🐷", 1]], ["🚀", "🌙", "🎸", "🍔", "🍄"]], ["Film & TV", [["C", 0], ["🐝", 1], ["n", 0], ["🐢", 1], ["r", 0], ["🐨", 1], ["l", 0]], ["🔔", "🍋", "🎁", "🍩", "🍒", "⛄", "🍄"]], ["Space", [["V", 0], ["🦓", 1], ["s", 0], ["🐢", 1], ["o", 0], ["🐷", 1]], ["🌋", "🧊", "🌋", "🧊", "🍋", "🎁", "🍒"]], ["Famous people", [["H", 0], ["🐨", 1], ["l", 0], ["🦓", 1]], ["🚀", "🍩", "🧲", "🌙", "🍒", "☂️", "🍩"]]], "key": "RUNOT1lFQnxOSVJBR0FHfFNETkVJUkZ8U0xXT0J8T1ROT1JPVA==", "clueLetters": {"🐨": "A", "🐝": "E", "🐷": "K", "🦓": "O", "🐧": "R", "🐢": "T"}, "clueKey": ["🐨", "🐢", "🐧", "🐷", "🐝", "🦓"]}, {"lvl": "easy", "n": 34, "rows": [["Geography", [["C", 0], ["i", 0], ["t", 0], ["y", 0]], ["🐝", "🍊", "🎸", "❤️", "🔔", "🦋", "🍩", "🍇", "🎈"]], ["Sport", [["C", 0], ["a", 0], ["r", 0], ["s", 0]], ["🍩", "🌋", "🧣", "🧣", "🍐"]], ["History", [["D", 0], ["y", 0], ["n", 0], ["a", 0], ["s", 0], ["t", 0], ["y", 0]], ["🍒", "🦋", "🍊", "🍉", "🍩"]], ["Literature", [["A", 0], ["u", 0], ["t", 0], ["h", 0], ["o", 0], ["r", 0]], ["🍒", "🍉", "🧣", "🚀", "🎸", "🐝", "❤️"]], ["Music", [["S", 0], ["i", 0], ["n", 0], ["g", 0], ["e", 0], ["r", 0], ["s", 0]], ["🧲", "🎈", "🍉", "🎸", "🍩"]]], "key": "UklPSEN8TkVJS0xPVHxST0RVVHxZTExBUnxIR1JVQk5JREU="}, {"lvl": "hard", "n": 34, "rows": [["Geography", [["A", 0], ["f", 0], ["r", 0], ["o", 0], ["b", 0], ["e", 0], ["a", 0], ["t", 0]], ["🍋", "🐙", "🎩", "🎈", "🔔"]], ["Sport", [["B", 0], ["a", 0], ["g", 0]], ["🍉", "🐙", "🐝", "🐝", "🦉", "🌙"]], ["History", [["G", 0], ["e", 0], ["t", 0], ["t", 0], ["y", 0], ["s", 0], ["b", 0], ["u", 0], ["r", 0], ["g", 0]], ["🍋", "🦉", "🌵", "🍉", "🎈", "🍋", "🌵"]], ["Literature", [["F", 0], ["i", 0], ["r", 0], ["e", 0]], ["🪁", "🌙", "🪁", "🧣", "🔔"]], ["Music", [["S", 0], ["w", 0], ["i", 0], ["n", 0], ["g", 0]], ["🍄", "🐙", "🎯", "🎯"]]], "key": "WlpBSnxTWVBFUHxOTE9DTklMfEVJRERBQ3xTT0dBTA=="}, {"lvl": "fiendish", "n": 34, "rows": [["Geography", [["S", 0], ["🐵", 1], ["h", 0], ["🐨", 1], ["n", 0], ["🦋", 1]], ["🎁", "⛄", "🍄", "🍋", "🍔"]], ["Sport", [["E", 0], ["🦔", 1], ["d", 0], ["🐢", 1], ["r", 0], ["🐳", 1], ["n", 0], ["🐌", 1], ["e", 0]], ["🔑", "⛲", "🪁", "⛄", "🧩", "🧊"]], ["History", [["P", 0], ["🐳", 1], ["n", 0], ["🦁", 1], ["h", 0], ["🐢", 1], ["r", 0], ["🐞", 1], ["t", 0]], ["🧊", "🍉", "🌋", "🌋", "🍋", "⛄", "🌸", "⛲"]], ["Literature", [["O", 0], ["🐘", 1], ["y", 0], ["🐧", 1], ["a", 0], ["🦔", 1], ["d", 0], ["🐨", 1], ["a", 0], ["🐞", 1]], ["🧊", "🍩", "⛲", "🔑", "🔑", "⛲", "🎈"]], ["Music", [["S", 0], ["🐬", 1], ["a", 0], ["🐞", 1], ["o", 0], ["🦔", 1], ["s", 0]], ["⚓", "🍄", "⚓", "⛄", "🔑", "🎯", "🍄"]]], "key": "SURMQVZJVnxZRUxMRUhTfEVHQVJGRlVTfFNOQU1FTHxPUklBQw==", "clueLetters": {"🐳": "A", "🐌": "C", "🐬": "E", "🐨": "I", "🦁": "K", "🐧": "M", "🦔": "N", "🐵": "P", "🐞": "S", "🐢": "U", "🦋": "X", "🐘": "Z"}, "clueKey": ["🐵", "🐨", "🦋", "🦔", "🐢", "🐳", "🐌", "🦁", "🐞", "🐘", "🐧", "🐬"]}, {"lvl": "easy", "n": 35, "rows": [["Geography", [["R", 0], ["i", 0], ["v", 0], ["e", 0], ["r", 0]], ["🦋", "🍄", "🍉", "🎯", "🪁"]], ["Sport", [["F", 0], ["o", 0], ["o", 0], ["t", 0], ["b", 0], ["a", 0], ["l", 0], ["l", 0]], ["🦀", "🪁", "🎯", "🐳", "🍐", "🚀", "🍩"]], ["Food & drink", [["R", 0], ["e", 0], ["l", 0], ["i", 0], ["s", 0], ["h", 0]], ["🌽", "🍄", "🐍", "🚀", "🎯", "🪁", "🍩"]], ["Science", [["U", 0], ["n", 0], ["i", 0], ["t", 0]], ["🌽", "🪁", "🍐", "🍐"]], ["Nature & animals", [["F", 0], ["l", 0], ["o", 0], ["w", 0], ["e", 0], ["r", 0]], ["❤️", "🦋", "🌽", "🍄", "🍉", "🌙"]]], "key": "RElIQ1JPfExMRUN8WUVOVFVIQ3xZVExBTkVQfEVOSUhS"}, {"lvl": "hard", "n": 35, "rows": [["Geography", [["B", 0], ["a", 0], ["g", 0], ["u", 0], ["e", 0], ["t", 0], ["t", 0], ["e", 0]], ["⚓", "❤️", "🍩", "🐙", "🧩", "🍒"]], ["Sport", [["F", 0], ["i", 0], ["s", 0], ["h", 0], ["i", 0], ["n", 0], ["g", 0]], ["🌸", "🍩", "🧩", "🧊", "🍋", "🍒"]], ["Food & drink", [["C", 0], ["o", 0], ["c", 0], ["o", 0], ["a", 0]], ["🧩", "🦀", "🦋", "🧩", "🦋", "🍋", "🍩", "🌸", "🍒"]], ["Science", [["Q", 0], ["u", 0], ["i", 0], ["c", 0], ["k", 0], ["s", 0], ["i", 0], ["l", 0], ["v", 0], ["e", 0], ["r", 0]], ["🧲", "🍒", "❤️", "🧩", "🍔", "❤️", "🎈"]], ["Nature & animals", [["M", 0], ["o", 0], ["b", 0], ["y", 0]], ["🍐", "🦀", "🍩", "🍋", "🍒"]]], "key": "RUxBSFd8WVJVQ1JFTXxFVEFMT0NPSEN8RUxLQ0FUfEVDTkFSRg=="}, {"lvl": "fiendish", "n": 35, "rows": [["Geography", [["C", 0], ["🐬", 1], ["n", 0], ["🐨", 1], ["o", 0], ["🦔", 1], ["i", 0]], ["🍇", "🔑", "🧩", "🔑", "🍉", "🌋"]], ["Sport", [["H", 0], ["🐷", 1], ["l", 0], ["🐵", 1]], ["🍩", "🎁", "🎈", "🍇", "🎩", "🍉", "🔑", "🍒", "🍊"]], ["Food & drink", [["E", 0], ["🐢", 1], ["p", 0], ["🦒", 1], ["e", 0], ["🐢", 1], ["s", 0], ["🐌", 1]], ["🧩", "🔔", "🍋", "🍋", "🎈", "🎈"]], ["Science", [["F", 0], ["🐬", 1], ["l", 0], ["🦔", 1], ["i", 0], ["🐨", 1], ["g", 0]], ["🍊", "🎁", "🍔", "☂️", "🔑", "🎩", "🌋"]], ["Nature & animals", [["H", 0], ["🐌", 1], ["l", 0], ["🦓", 1]], ["🔔", "🎩", "🎩", "🎈", "🎁"]]], "key": "UkVUVE98WVRJVkFSR3xFRUZGT0N8R05JTFRTRVJXfFlMSUNJUw==", "clueLetters": {"🐬": "A", "🐵": "K", "🦔": "L", "🐨": "N", "🐌": "O", "🦒": "R", "🐢": "S", "🦓": "T", "🐷": "U"}, "clueKey": ["🐬", "🐨", "🦔", "🐷", "🐵", "🐢", "🦒", "🐌", "🦓"]}];                   // answers are encoded so they don't show at a glance
+const LEVELS = { easy: 'Easy', hard: 'Hard', fiendish: 'Fiendish' };
+// The code key is sorted by the letter each emoji stands for: a hidden clue for sharp players.
+// KEY_ORDER.start is the letter on the first line; dir 1 runs A→Z, -1 runs Z→A (wrapping round, e.g. start 'M' dir 1: M…Z then A…L).
+const KEY_ORDER = { start: 'A', dir: 1 };
+const LINES = 5;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+const ukToday = () => { try { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()); const g = t => p.find(x => x.type === t).value; return `${g('year')}-${g('month')}-${g('day')}`; } catch (e) { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; } };
+const utc = iso => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+const dayNum = iso => Math.round((utc(iso) - utc(START)) / 864e5) + 1;
+const isoOf = n => new Date(utc(START) + (n - 1) * 864e5).toISOString().slice(0, 10);
+const nice = iso => new Date(utc(iso)).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const short = iso => new Date(utc(iso)).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+const find = (l, k) => PUZZLES.find(p => p.lvl === l && p.n === k);
+const solvedKey = (l, k) => `ec-solved-${l}-${k}`;
+
+const TODAYN = dayNum(ukToday());
+
+// ---- reporting (8 Dec 2026): +1 counts under "ec." in the site's Natural Wonders stats records (all time, month, day; UK dates).
+// Visits and finished games are counted by the shared counter. Never in Claude's test browser, off the live site, or on the shadow site.
+const FB = 'https://firestore.googleapis.com/v1/projects/aperture-c0961/databases/(default)/documents', FBK = 'AIzaSyCLMslnXssvPk7S7l_0MuajudNtHRK-VAI';
+const LIVE = location.protocol === 'https:' && /twominute\.games$/.test(location.hostname) && !/^\/shadow\//.test(location.pathname) && !/\bClaude\//.test(navigator.userAgent);
+function fbInc(doc, fields) { if (!LIVE) return; try { fetch(FB + ':commit?key=' + FBK, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ writes: [{ transform: { document: 'projects/aperture-c0961/databases/(default)/documents/stats/' + doc, fieldTransforms: Object.keys(fields).map(f => ({ fieldPath: f, increment: { integerValue: '1' } })) } }] }) }).catch(() => {}); } catch (e) {} }
+function ec(...keys) { const f = {}; keys.forEach(k => f['ec.' + k] = 1); const d = ukToday(); fbInc('wonders', f); fbInc('wonders-' + d.slice(0, 7), f); fbInc('wonders-' + d, f); }
+function ecOnce(flag, ...keys) { if (ls('ec-r-' + flag)) return; ls('ec-r-' + flag, '1'); ec(...keys); }   // once per puzzle per browser
+const band = ms => { const m = ms / 60000; return m < 2 ? 'a' : m < 5 ? 'b' : m < 10 ? 'c' : m < 20 ? 'd' : 'e'; };   // <2 · 2–5 · 5–10 · 10–20 · 20+ min
+const qs = new URLSearchParams(location.search);
+let n = Math.min(+qs.get('n') || TODAYN, TODAYN);          // no peeking at future puzzles
+let lvl = LEVELS[qs.get('l')] ? qs.get('l') : (LEVELS[ls('ec-lvl')] ? ls('ec-lvl') : 'easy');
+
+// per-puzzle state: boxes (letters in the grid), gk (grid key notes), ck (clue key notes)
+let P, answers, inputs, emojis, S, key;
+const autofill = () => lvl === 'easy' && ls('ec-af') !== '0';
+
+function load() {
+  key = `ec2-${lvl}-${n}`;
+  S = { boxes: [], gk: {}, ck: {}, t: 0, done: 0 };
+  try { Object.assign(S, JSON.parse(ls(key) || '{}')); } catch (e) {}
+}
+const save = () => ls(key, JSON.stringify(S));
+
+function render() {
+  ls('ec-lvl', lvl);
+  $('dateline').textContent = `${nice(isoOf(n))} · No. ${n} · ${VERSION}`;
+  drawTabs();
+  history.replaceState(null, '', n === TODAYN && !qs.get('n') ? location.pathname + (lvl !== 'easy' ? '?l=' + lvl : '') : `${location.pathname}?n=${n}&l=${lvl}`);
+  P = find(lvl, n);
+  $('btns').innerHTML = ''; $('afwrap').innerHTML = '';
+  if (!P) {
+    $('board').innerHTML = `<div class="none"><b>New puzzles are on their way.</b><br>Today's ${LEVELS[lvl]} eCodji isn't ready yet. Try one from the archive below.</div>`;
+    $('status').textContent = ''; drawArchive(); return;
+  }
+  load();
+  answers = atob(P.key).split('|').map(s => [...s].reverse().join('')).reverse();
+  const stacked = lvl === 'fiendish';
+  const clueHTML = toks => toks.map(([t, e]) => e ? `<span class="ce">${t}</span>` : esc(t)).join('');
+  const plainLen = r => r[1].length;
+  const narrow = innerWidth <= 480;
+  const ml = Math.max(...P.rows.map(r => Math.max(plainLen(r), r[0].length * .62)));
+  const cw = narrow ? Math.max(56, 10 + 7 * ml) : Math.max(70, 14 + 8.5 * Math.max(...P.rows.map(plainLen)));
+  if (lvl === 'easy') {
+    $('afwrap').innerHTML = `<div class="af"><button type="button" role="switch" id="afbtn" aria-checked="${autofill()}" aria-label="Auto-fill"></button><span>Auto-fill ${autofill() ? 'on' : 'off'}</span></div>`;
+    $('afbtn').onclick = () => { const on = !autofill(); ls('ec-af', on ? '1' : '0'); if (!on) ec('af_off'); if (on) syncFromBoxes(); render(); };
+  }
+  let k = 0;
+  const span = Math.max(...P.rows.map(r => Math.max(r[1].length, r[2].length)));
+  const ansMax = Math.max(...P.rows.map(r => r[2].length));
+  const cvar = stacked ? `;--c:clamp(22px,calc((100vw - 64px) / ${span} - 3px),34px)`
+             : narrow ? `;--c:clamp(22px,calc((100vw - ${cw + 46}px) / ${ansMax} - 3px),34px)` : '';
+  $('board').innerHTML = `<div class="outer${stacked ? ' stacked' : ''}" id="card" style="--cw:${cw}px${cvar}">
+    <p class="ptitle">eCodji ${LEVELS[lvl]} · No. ${n}</p>
+    ${(() => { const rowsHTML = P.rows.map(([cat, toks, cells], r) => stacked ? `
+    <div class="pair" style="order:${r}">
+      <div class="row cluerow">${toks.map(([t, e]) => `<div class="cbw">${e ? `<input class="cbn" data-r="${r}" data-e="${t}" maxlength="1" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Letter for ${t}">` : '<span class="cbs"></span>'}<div class="cb${e ? ' an' : ''}">${esc(t)}</div></div>`).join('')}<span class="cat2">${esc(cat)}</span></div>
+      <div class="row">${cells.map((e, i) => `<div class="cell" data-r="${r}" data-i="${i}">${e}</div>`).join('')}</div>
+      <div class="row">${cells.map((e, i) => box(e, r, i, k++)).join('')}</div>
+    </div>` : `
+    <div class="pair" style="order:${r}">
+      <div class="row"><div class="clue">${clueHTML(toks)}<small>${esc(cat)}</small></div>${cells.map((e, i) => `<div class="cell" data-r="${r}" data-i="${i}">${e}</div>`).join('')}<span class="cat">${esc(cat)}</span></div>
+      <div class="row"><div class="sp"></div>${cells.map((e, i) => box(e, r, i, k++)).join('')}</div>
+    </div>`);
+      const left = rowsHTML.filter((_, r) => r % 2 === 0).join(''), right = rowsHTML.filter((_, r) => r % 2 === 1).join('');
+      return `<div class="g"><div class="gcol">${left}</div><div class="gcol">${right}<div class="keycell" id="keys" style="order:99"></div></div></div>`; })()}
+    <p class="legal">eCodji&trade; &copy; 2026 twominute.games</p></div>`;
+  inputs = [...document.querySelectorAll('.ans')].sort((a, b) => a.dataset.k - b.dataset.k);   // puzzle order (rows 1-5), not on-screen column order
+  emojis = [...new Set(P.rows.flatMap(r => r[2]))];
+  inputs.forEach((x, j) => x.value = S.boxes[j] || '');
+  drawKeys(); bind(); bindClueBoxes(); refresh(false); drawArchive();
+}
+function box(e, r, i, k) {
+  return `<input class="ans" data-e="${e}" data-r="${r}" data-i="${i}" data-k="${k}" maxlength="1" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Row ${r + 1}, letter ${i + 1}">`;
+}
+
+function drawTabs() {
+  document.querySelectorAll('#tabs button').forEach(b => {
+    b.setAttribute('aria-pressed', b.dataset.l === lvl);
+    b.innerHTML = LEVELS[b.dataset.l] + (ls(solvedKey(b.dataset.l, n)) ? '<span class="tick">✓</span>' : '');
+  });
+}
+
+// ---- code key: five lines beside the five puzzle rows ----
+function letterOf(e, kind) {                   // the letter an emoji stands for (grid: from the answers; clue: from the hint)
+  if (kind === 'g') { for (let r = 0; r < P.rows.length; r++) { const i = P.rows[r][2].indexOf(e); if (i >= 0) return answers[r][i]; } }
+  return (P.clueLetters || {})[e] || 'A';
+}
+function keyRank(L) { const a = L.charCodeAt(0) - 65, s = KEY_ORDER.start.charCodeAt(0) - 65; return ((a - s) * KEY_ORDER.dir + 26) % 26; }
+function ramp(n, lines) {                      // as even as possible; any extras go on the lowest lines, e.g. 14 → 2,3,3,3,3
+  const base = Math.floor(n / lines), extra = n % lines;
+  return [...Array(lines)].map((_, k) => base + (k >= lines - extra ? 1 : 0));
+}
+function splitLines(list, kind) {
+  const sorted = [...list].sort((a, b) => keyRank(letterOf(a, kind)) - keyRank(letterOf(b, kind)));
+  const counts = ramp(sorted.length, LINES), out = []; let i = 0;
+  counts.forEach(c => { out.push(sorted.slice(i, i + c)); i += c; });
+  return out;
+}
+function alignKeys() {                          // wide screens: key box level with the puzzle box, same height, each key line level with its row
+  const lines = [...document.querySelectorAll('.kline')], pairs = [...document.querySelectorAll('.pair')];
+  const box = document.querySelector('.klines'), kz = $('keys'), card = $('card'), pt = card && card.querySelector('.ptitle');
+  lines.forEach(l => { l.style.height = ''; l.style.marginTop = ''; });
+  if (box) box.style.paddingTop = ''; if (pt) pt.style.marginBottom = '';
+  if (kz) { kz.style.marginTop = ''; kz.style.height = ''; } if (card) card.style.minHeight = '';
+  if (!box || !card || !matchMedia('(min-width:900px)').matches || lines.length !== pairs.length) return;
+  const top = el => el.getBoundingClientRect().top;
+  kz.style.marginTop = (top(card) - top(kz)) + 'px';                              // 1. tops level
+  const d = top(pairs[0]) - top(box);                                            // 2. first rows level
+  if (d >= 0) box.style.paddingTop = d + 'px'; else pt.style.marginBottom = (12 - d) + 'px';
+  lines.forEach((l, r) => {                                                      // 3. every row level
+    l.style.marginTop = r ? (top(pairs[r]) - pairs[r - 1].getBoundingClientRect().bottom) + 'px' : '0px';
+    l.style.height = pairs[r].getBoundingClientRect().height + 'px';
+  });
+  kz.style.height = 'auto';                                                      // 4. same height
+  const h = Math.max(card.getBoundingClientRect().height, kz.getBoundingClientRect().height);
+  card.style.minHeight = h + 'px'; kz.style.height = h + 'px';
+}
+
+function drawKeys() {
+  const kz = $('keys'); kz.hidden = false;
+  const tile = (e, kind) => `<div class="kc"><div class="ke">${e}</div><input class="kin${kind === 'g' && autofill() ? ' linked' : ''}" data-kind="${kind}" data-e="${e}" maxlength="1" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Letter for ${e}"></div>`;
+  const sorted = [...emojis].sort((a, b) => keyRank(letterOf(a, 'g')) - keyRank(letterOf(b, 'g')));   // hidden clue: A→Z
+  const top = Math.floor(sorted.length / 2), rows2 = [sorted.slice(0, top), sorted.slice(top)];       // extra on the lower row
+  kz.innerHTML = `<h2>Your code key</h2>
+    <p class="sub">${autofill() ? 'Auto-fill is on: a letter here fills the grid too.' : 'Jot down which letter you think each emoji is.'}</p>
+    ${rows2.map(r => `<div class="krow">${r.map(e => tile(e, 'g')).join('')}</div>`).join('')}
+    <button type="button" class="clr" id="clrkey">Clear key</button>`;
+  kz.querySelectorAll('.kin').forEach(x => {
+    const store = x.dataset.kind === 'c' ? S.ck : S.gk;
+    x.value = store[x.dataset.e] || '';
+    const set = L => {
+      if (L) ecOnce(`k-${lvl}-${n}`, 'key_' + lvl);
+      if (L) store[x.dataset.e] = L; else delete store[x.dataset.e];
+      x.value = L;
+      if (x.dataset.kind === 'g' && autofill()) fillEmoji(x.dataset.e, L, null);
+      save();
+    };
+    x.addEventListener('focus', () => { x.select(); if (x.dataset.kind === 'g') highlight(x.dataset.e); });
+    x.addEventListener('input', () => { const L = (x.value.match(/[a-z]/i) || [''])[0].toUpperCase(); set(L); if (L) nextKey(x); });
+    x.addEventListener('keydown', ev => {
+      if (/^[a-z]$/i.test(ev.key)) { ev.preventDefault(); set(ev.key.toUpperCase()); nextKey(x); }
+      else if (ev.key === 'Backspace' || ev.key === 'Delete') { ev.preventDefault(); set(''); }
+      else if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); jumpEmpty([...document.querySelectorAll('.kin')], x, ev.key === 'ArrowRight' ? 1 : -1); }
+    });
+  });
+  $('clrkey').onclick = () => { S.gk = {}; S.ck = {}; save(); drawKeys(); };
+
+}
+function clueHi(e) {
+  document.querySelectorAll('.cbn.same,.kin.csame').forEach(x => x.classList.remove('same', 'csame'));
+  if (!e) return;
+  document.querySelectorAll('.cbn').forEach(x => { if (x.dataset.e === e) x.classList.add('same'); });
+}
+function bindClueBoxes() {
+  const boxes = [...document.querySelectorAll('.cbn')];
+  const nav = [...boxes].sort((p, q) => p.dataset.r - q.dataset.r || boxes.indexOf(p) - boxes.indexOf(q));   // row order for moving between boxes
+  if (!S.cb) S.cb = {};
+  boxes.forEach((x, k) => {
+    x.value = S.cb[k] || '';
+    const set = L => { if (L) ecOnce(`d-${n}`, 'dec'); if (L) S.cb[k] = L; else delete S.cb[k]; x.value = L; save(); };
+    const go = L => { set(L); if (L) { const nx = nav.slice(nav.indexOf(x) + 1).find(y => !y.value); if (nx) nx.focus(); } };
+    x.addEventListener('focus', () => { x.select(); highlight(null); clueHi(x.dataset.e); });
+    x.addEventListener('blur', () => clueHi(null));
+    x.addEventListener('input', () => go((x.value.match(/[a-z]/i) || [''])[0].toUpperCase()));
+    x.addEventListener('keydown', ev => {
+      if (/^[a-z]$/i.test(ev.key)) { ev.preventDefault(); go(ev.key.toUpperCase()); }
+      else if (ev.key === 'Backspace' || ev.key === 'Delete') { ev.preventDefault(); set(''); }
+      else if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); jumpEmpty(nav, x, ev.key === 'ArrowRight' ? 1 : -1); }
+    });
+  });
+}
+function nextKey(x) { const all = [...document.querySelectorAll('.kin')]; const nx = all.slice(all.indexOf(x) + 1).find(y => !y.value); if (nx) nx.focus(); }
+function syncKeyStrip() { document.querySelectorAll('.kin[data-kind=g]').forEach(x => x.value = S.gk[x.dataset.e] || ''); }
+
+// ---- the grid ----
+const byE = e => inputs.filter(x => x.dataset.e === e);
+function highlight(e) {
+  document.querySelectorAll('.same').forEach(x => x.classList.remove('same'));
+  if (!e) return;
+  byE(e).forEach(x => x.classList.add('same'));
+  document.querySelectorAll('.cell').forEach(c => { if (c.textContent === e) c.classList.add('same'); });
+}
+function jumpEmpty(list, from, dir) {        // arrow keys: next (dir 1) or previous (dir -1) empty box, wrapping round
+  const i = list.indexOf(from), n = list.length;
+  for (let s = 1; s < n; s++) { const y = list[(i + dir * s + n * s) % n]; if (!y.value && !y.disabled) { y.focus(); return; } }
+}
+function startClock() { if (!S.t) { S.t = Date.now(); ecOnce(`s-${lvl}-${n}`, 's_' + lvl, ...(n < TODAYN ? ['arch_s'] : [])); } }
+function fillEmoji(e, L, from) {               // auto-fill: one letter goes in every box with that emoji
+  startClock();
+  byE(e).forEach(x => { x.value = L || ''; S.boxes[+x.dataset.k] = L || ''; if (L && x !== from) { x.classList.remove('pop'); void x.offsetWidth; x.classList.add('pop'); } });
+  if (L) S.gk[e] = L; else delete S.gk[e];
+  syncKeyStrip(); save(); refresh(true);
+}
+function setBox(x, L) {
+  if (autofill()) return fillEmoji(x.dataset.e, L, x);
+  startClock(); x.value = L || ''; S.boxes[+x.dataset.k] = L || ''; save(); refresh(true);
+}
+function syncFromBoxes() {                      // switching auto-fill on: first letter typed under each emoji wins
+  load();
+  const tmp = {}; const all = P.rows.flatMap(r => r[2]);
+  all.forEach((e, j) => { if (!tmp[e] && S.boxes[j]) tmp[e] = S.boxes[j]; });
+  Object.assign(S.gk, tmp);
+  all.forEach((e, j) => S.boxes[j] = S.gk[e] || '');
+  save();
+}
+const fmt = ms => { const s = Math.max(1, Math.round(ms / 1000)); return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, '0')}s`; };
+function refresh(live) {
+  if (autofill()) { const count = {}; Object.values(S.gk).forEach(L => count[L] = (count[L] || 0) + 1); inputs.forEach(x => x.classList.toggle('clash', !!x.value && count[x.value] > 1)); }
+  else inputs.forEach(x => x.classList.remove('clash'));
+  let j = 0; const solved = P.rows.every((row, r) => row[2].map(() => S.boxes[j++] || '').join('') === answers[r]);
+  $('card').classList.toggle('solved', solved);
+  const st = $('status');
+  if (solved) {
+    let fresh = false;
+    if (!S.done) { S.done = Date.now(); save(); ls(solvedKey(lvl, n), '1'); drawTabs(); if (live) { celebrate(); try { CELEB(n); } catch (e) {} } fresh = live;
+      if (live) { const today = n === TODAYN, cnt = today ? Object.keys(LEVELS).filter(l => ls(solvedKey(l, n))).length : 0;
+        ecOnce(`g-${lvl}-${n}`, 'g_' + lvl, 't_' + lvl + '_' + band(S.done - (S.t || S.done)), ...(today ? ['n_' + cnt] : ['arch_g'])); } }
+    const took = S.t ? fmt(S.done - S.t) : '';
+    st.className = 'status win'; st.textContent = `Solved!${took ? ' Time: ' + took : ''}`;
+    const nextL = lvl === 'easy' ? 'hard' : lvl === 'hard' ? 'fiendish' : null;
+    $('btns').innerHTML = `<button class="main" type="button" id="share">Share result</button>${nextL && find(nextL, n) && !ls(solvedKey(nextL, n)) ? `<button type="button" id="up">Try ${LEVELS[nextL]}</button>` : ''}`;
+    $('share').onclick = () => { ec('share_' + lvl); share(); }; const up = $('up'); if (up) up.onclick = () => { ec('up_' + lvl); lvl = nextL; render(); scrollTo(0, 0); };
+    if (fresh && !document.querySelector('.big')) { const b = document.createElement('i'); b.className = 'big'; b.hidden = true; document.body.appendChild(b); } // finished-game counter: only a fresh solve
+  } else {
+    const filled = S.boxes.filter(Boolean).length, notes = Object.keys(S.cb || {}).length;
+    st.className = 'status';
+    st.textContent = `Boxes filled: ${filled} of ${inputs.length}`;
+    $('btns').innerHTML = filled || notes ? '<button type="button" id="clr">Clear grid</button>' : '';
+    const c = $('clr'); if (c) c.onclick = () => { S.boxes = []; S.cb = {}; document.querySelectorAll('.cbn').forEach(y => y.value = ''); if (autofill()) { S.gk = {}; syncKeyStrip(); } save(); inputs.forEach(x => x.value = ''); highlight(null); refresh(false); };
+    document.querySelector('.big')?.remove();
+  }
+}
+function celebrate() { inputs.forEach((x, k) => setTimeout(() => { x.classList.remove('pop'); void x.offsetWidth; x.classList.add('pop'); }, k * 25)); }
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200); }
+async function share() {
+  const took = S.t && S.done ? fmt(S.done - S.t) : '';
+  const txt = `eCodji ${LEVELS[lvl]} No. ${n} 🧩 solved${took ? ' in ' + took : ''}\nhttps://twominute.games/ecodji/${VERSION}/`;
+  try { if (navigator.share) { await navigator.share({ text: txt }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(txt); toast('Copied. Paste it into WhatsApp.'); } catch (e) { toast('Copy failed'); }
+}
+function next(from) {
+  const k = inputs.indexOf(from), r = from.dataset.r;
+  const after = inputs.slice(k + 1).find(x => x.dataset.r === r && !x.value) || inputs.slice(k + 1).find(x => x.dataset.r === r) || inputs.slice(k + 1).find(x => !x.value);
+  if (after) after.focus();
+}
+function bind() {
+  inputs.forEach(x => {
+    x.addEventListener('focus', () => { highlight(x.dataset.e); x.select(); });
+    x.addEventListener('input', () => { const L = (x.value.match(/[a-z]/i) || [''])[0].toUpperCase(); setBox(x, L); if (L) next(x); });
+    x.addEventListener('keydown', ev => {
+      const k = ev.key;
+      if (/^[a-z]$/i.test(k)) { ev.preventDefault(); setBox(x, k.toUpperCase()); next(x); }
+      else if (k === 'Backspace' || k === 'Delete') { ev.preventDefault(); if (x.value) setBox(x, ''); else { const p = inputs[inputs.indexOf(x) - 1]; if (p) { p.focus(); setBox(p, ''); } } }
+      else if (k === 'ArrowRight') { ev.preventDefault(); jumpEmpty(inputs, x, 1); }
+      else if (k === 'ArrowLeft') { ev.preventDefault(); jumpEmpty(inputs, x, -1); }
+    });
+  });
+  $('board').onclick = ev => { const c = ev.target.closest('.cell'); if (c) inputs.find(x => x.dataset.r === c.dataset.r && x.dataset.i === c.dataset.i).focus(); };
+}
+function drawArchive() {
+  const items = [];
+  for (let k = TODAYN; k >= 1; k--) {
+    const links = Object.keys(LEVELS).filter(l => find(l, k)).map(l => {
+      const done = ls(solvedKey(l, k)); return `<a href="?n=${k}&l=${l}"${done ? ' class="done"' : ''}>${LEVELS[l]}${done ? ' ✓' : ''}</a>`; });
+    if (links.length) items.push(`<li><span>${short(isoOf(k))} · No. ${k}${k === TODAYN ? ' (today)' : ''}</span><span>${links.join('')}</span></li>`);
+  }
+  $('arch').innerHTML = items.join('') || '<li>The archive starts tomorrow.</li>';
+}
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { lvl = b.dataset.l; render(); });
+const wide = matchMedia('(min-width:900px)');
+if (wide.matches || !ls('ec-seen2')) { $('how').open = true; ls('ec-seen2', '1'); }
+window.tmgMidGame = () => false;            // progress is saved, so leaving is safe
+render();
+}
+</script>
+<script>window.TMG_GAME='ecodji';</script>
+<script src="/shared/homebtn.js?v=2"></script>
+<script>document.querySelector('.tmghome').innerHTML = window.TMG_HOUSE || '⌂';</script>
+<script src="/shared/feedback.js?v=2" defer></script>
+<script src="/shared/nwcount.js?v=2" defer></script>
+</body>
+</html>
