@@ -219,6 +219,9 @@ document.getElementById('gateF').onsubmit=async e=>{e.preventDefault();const i=d
   <h2 class="fam">Fictional a→z <small>the daily literary letter hunt · follows “Show detail for” above</small></h2>
   <section class="card" id="fxDetail"></section>
 
+  <h2 class="fam">eCodji <small>the daily emoji code puzzle (unlisted test) · follows “Show detail for” above</small></h2>
+  <section class="card" id="ecDetail"></section>
+
   <h2 class="fam" data-tab="reach">Reach <small>where visitors came from, how far your links spread, and who's on the map</small></h2>
   <section class="card" data-tab="reach" id="rcWitw"><div class="h2row"><h2>Where in the World</h2><small>your LinkedIn and Facebook links, plus walk-ins by country</small></div><div id="rcWtiles" class="tiles"></div><div class="rcconts" id="rcConts"></div><svg id="rcMap" style="width:100%;height:auto;background:#f6f8ff;border-radius:14px"></svg><p class="msgnote" id="rcKey">● people who sent the form · shaded: countries with walk-ins</p><div class="rbody"><p class="msgnote">Sign in on the Messages tab to see the names.</p></div></section>
   <section class="card" data-tab="reach" id="rcWhere"><p class="msgnote">Loading…</p></section>
@@ -244,7 +247,7 @@ const BASE=`https://firestore.googleapis.com/v1/projects/${P}/databases/(default
 const GAMES=[{id:'objects',name:'Aperture',url:'../'},{id:'landmarks',name:'Aperture Landmarks',url:'../landmarks/'}];
 const AD={aperture:'Aperture',landmarks:'Aperture Landmarks',wonders:'Natural Wonders',bigger:'Where is Bigger?'};
 const KEYS=['visits','uniques','vip','games','tests'];
-const FAM=['objects','landmarks','wonders'],MAPS={c:'countries',promo:'promo',bg:'byGame',pl:'played',hr:'hours',dv:'device',fx:'fx'};
+const FAM=['objects','landmarks','wonders'],MAPS={c:'countries',promo:'promo',bg:'byGame',pl:'played',hr:'hours',dv:'device',fx:'fx',ec:'ec'};
 const NWN={rivers:'Rivers',lakes:'Lakes',bodies_of_water:'Bodies of Water',mountains:'Mountains',deserts:'Deserts',how_many_borders:'How Many Borders?',river_cities:'River Cities',where_is_bigger:'Where is Bigger?',which_of_five:'Which of Three?',forests:'Forests',masterbrain:'Masterbrain',classic:'Name That Classic',noise:'What’s That Noise?',when:'When was that?',masterpiece:'Masterpiece',region:'Point to the Region',charades:'Film Charades'};
 const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 let names=null;try{names=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}
@@ -291,7 +294,7 @@ async function render(){
   const {all,list}=state,t=ukNow(),nowId=mid(t.y,t.m),dim=new Date(t.y,t.m,0).getDate();
   if(!list.find(x=>x.id===nowId))list.push({id:nowId,g:Object.fromEntries(FAM.map(f=>[f,blank()]))});
   const now=list.find(x=>x.id===nowId),prevId=t.m===1?mid(t.y-1,12):mid(t.y,t.m-1),prev=list.find(x=>x.id===prevId&&!x.launch);
-  up.textContent='Updated '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+' · stats v36';
+  up.textContent='Updated '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+' · stats v37';
   document.getElementById('nowTitle').textContent='This month so far · '+MN[t.m-1];
   document.getElementById('nowDays').textContent=t.d===dim?'last day':t.d+(t.d===1?' day':' days')+' in';
   const frac=t.d/dim,mon=MN[(t.m+10)%12].slice(0,3);
@@ -343,7 +346,7 @@ async function render(){
   dayCard('nwDay',['wonders'],'all Natural Wonders games');
 
   // Natural Wonders: same layout, its own numbers
-  const nw=(m,k)=>{const w=m.g.wonders;return k==='tried'?Object.keys(w.pl).filter(x=>x!=='fictional'&&w.pl[x]>0).length:k==='visits'?w.visits-(w.bg.fictional||0):k==='games'?w.games-(w.pl.fictional||0):w[k]};
+  const nw=(m,k)=>{const w=m.g.wonders;return k==='tried'?Object.keys(w.pl).filter(x=>x!=='fictional'&&x!=='ecodji'&&w.pl[x]>0).length:k==='visits'?w.visits-(w.bg.fictional||0)-(w.bg.ecodji||0):k==='games'?w.games-(w.pl.fictional||0)-(w.pl.ecodji||0):w[k]};
   document.getElementById('nwNowTitle').textContent='This month so far · '+MN[t.m-1];
   document.getElementById('nwNowDays').textContent=document.getElementById('nowDays').textContent;
   document.getElementById('nwTiles').innerHTML=[['Visits','visits'],['New players','uniques'],['Games played','games'],['Games tried','tried']].map(([lab,k])=>{
@@ -373,7 +376,7 @@ async function render(){
   detail(P.find(p=>p.id===current));
 }
 function detail(p){
-  nwDetail(p);fxDetail(p);
+  nwDetail(p);fxDetail(p);ecDetail(p);
   document.getElementById('apWhen').innerHTML=`<div class="h2row"><h2>Aperture · when and on what</h2><small>${esc(p.label)} · both games</small></div>${whenHTML(add(add(blank(),p.get('objects')),p.get('landmarks')))}`;
   document.getElementById('games').innerHTML=GAMES.map(g=>{const f=p.get(g.id);
     const c=Object.entries(f.c).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||nameOf(a[0]).localeCompare(nameOf(b[0]))),total=c.reduce((s,x)=>s+x[1],0)||1;
@@ -430,7 +433,32 @@ function fxDetail(p){const f=p.get('wonders'),x=f.fx||{},g=k=>x[k]||0,el=documen
       <div class="num"><b>${fmt(g('admire'))}</b><span>Admire my score</span></div>
     </div>
     <p class="msgnote">Visits and quizzes finished are counted from launch (17 Nov 2026). * Everything else from 17 Nov, 20:30, journeys from 20:45: the earlier detail was only kept on players' own phones. Natural Wonders figures above leave Fictional out (except new players, countries, hours and devices, which are shared).</p>`}
-function nwDetail(p){const f0=p.get('wonders'),f={...f0,visits:f0.visits-(f0.bg.fictional||0),games:f0.games-(f0.pl.fictional||0)};
+/* eCodji (8 Dec 2026): visits and solved puzzles from the shared counter (since 7 Dec); the detail below ("ec." counts) from 8 Dec, v0.15 */
+const ECL=[['easy','Easy'],['hard','Hard'],['fiendish','Fiendish']];
+function ecDetail(p){const f=p.get('wonders'),x=f.ec||{},g=k=>x[k]||0,el=document.getElementById('ecDetail');if(!el)return;
+  const pc=(a,b)=>b?Math.round(100*a/b)+'%':'–',started=ECL.reduce((a,[l])=>a+g('s_'+l),0),solved=ECL.reduce((a,[l])=>a+g('g_'+l),0);
+  const rows=ECL.map(([l,n])=>{const st=g('s_'+l),so=g('g_'+l),tb=['a','b','c','d','e'].map(b=>g('t_'+l+'_'+b));
+    return `<tr><td>${n}</td><td class="r n">${fmt(st)}</td><td class="r n">${fmt(so)}</td><td class="r n">${pc(so,st)}</td><td class="r n" style="white-space:nowrap">${tb.map(fmt).join(' · ')}</td><td class="r n">${pc(g('key_'+l),st)}</td><td class="r n">${fmt(g('share_'+l))}</td><td class="r n">${l==='fiendish'?'–':fmt(g('up_'+l))}</td></tr>`}).join('');
+  const N=[1,2,3].map(k=>g('n_'+k));
+  el.innerHTML=`<div class="h2row"><h2><a href="/ecodji/">eCodji</a></h2><small>${esc(p.label)} · change it under “Show detail for” above</small></div>
+    <div class="nums">
+      <div class="num"><b>${fmt(f.bg.ecodji||0)}</b><span>Visits</span></div>
+      <div class="num"><b>${fmt(f.pl.ecodji||0)}</b><span>Puzzles solved</span></div>
+      <div class="num"><b>${fmt(started)}</b><span>Puzzles started*</span></div>
+      <div class="num"><b>${pc(solved,started)}</b><span>Solve rate*</span></div>
+      <div class="num"><b>${fmt(g('arch_s'))} / ${fmt(g('arch_g'))}</b><span>Archive started / solved*</span></div>
+    </div>
+    <table class="nwg"><thead><tr><th>Level</th><th class="r">Started</th><th class="r">Solved</th><th class="r">Solve rate</th><th class="r" style="white-space:nowrap">Minutes to solve<br>&lt;2 · 2–5 · 5–10 · 10–20 · 20+</th><th class="r">Used code key</th><th class="r">Shared</th><th class="r">Went up a level</th></tr></thead><tbody>${rows}</tbody></table>
+    <h3 class="sub3">How people play it</h3>
+    <div class="nums">
+      <div class="num"><b>${fmt(N[0])}</b><span>Solved 1+ level in a day</span></div>
+      <div class="num"><b>${fmt(N[1])}</b><span>Solved 2+ levels in a day</span></div>
+      <div class="num"><b>${fmt(N[2])}</b><span>Solved all 3 in a day</span></div>
+      <div class="num"><b>${fmt(g('af_off'))}</b><span>Switched auto-fill off (Easy)</span></div>
+      <div class="num"><b>${fmt(g('dec'))}</b><span>Used Fiendish decode boxes</span></div>
+    </div>
+    <p class="msgnote">Visits and puzzles solved are counted since 7 Dec 2026 (v0.1). * Everything else from 8 Dec 2026 (v0.15): starts, solves and times per level, the code key, sharing, levels per player per day, auto-fill and the decode boxes. Each start and solve is counted once per puzzle per player; an archive puzzle counts as an archive play, not a day's level. Natural Wonders figures above leave eCodji out.</p>`}
+function nwDetail(p){const f0=p.get('wonders'),f={...f0,visits:f0.visits-(f0.bg.fictional||0)-(f0.bg.ecodji||0),games:f0.games-(f0.pl.fictional||0)-(f0.pl.ecodji||0)};
   const c=Object.entries(f.c).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||nameOf(a[0]).localeCompare(nameOf(b[0]))),total=c.reduce((s,x)=>s+x[1],0)||1;
   const gs=Object.keys(NWN).map(k=>[k,f.bg[k]||0,f.pl[k]||0]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]),gmax=Math.max(1,...gs.map(x=>x[1]));
   document.getElementById('nwDetail').innerHTML=`<div class="h2row"><h2><a href="/wonders/">Natural Wonders</a></h2><small>${esc(p.label)} · change it under “Show detail for” above</small></div>
