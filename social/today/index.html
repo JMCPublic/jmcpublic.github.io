@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Today · Two Minute Games</title>
+<!-- Private daily run sheet (9 Dec 2026): what to do, check and plan today across all the games. Ticks are remembered per day on this device. Edit the lists in the script below. -->
+<style>
+body{margin:0;background:#1b1916;color:#f3e7d8;font:15px/1.45 Inter,system-ui,sans-serif}main{max-width:620px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:24px;margin:4px 0 2px}.date{color:#f5a524;font-weight:700;margin-bottom:14px}
+h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#cfc4b4;margin:22px 0 8px}
+.it{display:flex;gap:12px;align-items:flex-start;background:#2a2622;border-radius:14px;padding:11px 13px;margin:0 0 8px}
+.it input{transform:scale(1.35);margin-top:4px;accent-color:#f07a1f}.it .t{flex:1}.it .w{color:#f5a524;font-size:12px;font-weight:700;margin-right:6px}
+.it a,.dl a{color:#ffb35c}.it small{display:block;color:#a99f92;font-size:13px;margin-top:2px}.done{opacity:.4}.done .t{text-decoration:line-through}
+.dl{display:flex;justify-content:space-between;gap:10px;background:#2a2622;border-radius:12px;padding:9px 13px;margin:0 0 6px}.dl b{color:#fff}.dl span{white-space:nowrap;color:#f5a524;font-weight:700}.dl.soon span{color:#ff6b5b}
+.nav{display:flex;gap:8px;margin:6px 0 4px}.nav button{flex:1;border:2px solid #f07a1f;border-radius:999px;background:none;color:#fff;font:600 14px Inter,system-ui;padding:7px}
+.prog{height:6px;background:#3a342e;border-radius:3px;overflow:hidden;margin:6px 0 2px}.prog i{display:block;height:100%;background:#f07a1f;width:0}
+.foot{color:#7d746a;font-size:12px;margin-top:26px}
+</style></head><body><main>
+<h1>Today</h1><div class="date" id="date"></div>
+<div class="nav"><button id="prev">◀ Yesterday</button><button id="today">Today</button><button id="next">Tomorrow ▶</button></div>
+<div class="prog"><i id="bar"></i></div><div id="count" style="font-size:12px;color:#a99f92"></div>
+<div id="out"></div>
+<h2>Coming up: content and deadlines</h2><div id="dls"></div>
+<p class="foot">Private page, not linked anywhere and hidden from search engines. Ticks are saved on this device for each day.</p>
+</main><script>
+const L={
+  wa:'https://twominute.games/ecodji/wa', eco:'https://twominute.games/ecodji/', stats:'https://twominute.games/aperture/stats/',
+  mbs:'https://business.facebook.com/latest/content_calendar', fb:'https://twominute.games/social/fb/', fbe:'https://twominute.games/social/fb-ecodji/',
+  gmail:'https://mail.google.com/', outlook:'https://outlook.live.com/mail/', brevo:'https://app.brevo.com/', home:'https://twominute.games/',
+  adsense:'https://www.google.com/adsense/', fire:'https://console.firebase.google.com/project/aperture-c0961'
+};
+const a=(k,t)=>`<a href="${L[k]}" target="_blank" rel="noopener">${t}</a>`;
+// ---- every day ----
+const DAILY=[
+  {id:'email',w:'07:00',t:`Check the eCodji email arrived (${a('gmail','Gmail')} and ${a('outlook','Outlook')})`,s:'Yesterday’s puzzle, Try again buttons, answer links. Inbox, not junk.',from:'2026-12-10'},
+  {id:'wa',w:'morning',t:`Post today’s eCodji to WhatsApp: ${a('wa','share page')}`,s:'Tap Share to WhatsApp, pick the eCodji channel or group.'},
+  {id:'fb10',w:'10:00',t:`Two Minute Games teaser went out on Facebook (${a('mbs','Business Suite')})`,s:`Answers for replies: ${a('fb','checklist')}`,to:'2026-12-31'},
+  {id:'fb12',w:'12:00',t:`eCodji teaser went out on Facebook (${a('mbs','Business Suite')})`,s:`Answers for replies: ${a('fbe','eCodji checklist')}`,from:'2026-12-11',to:'2026-12-31'},
+  {id:'reply',w:'evening',t:'Reply to Facebook comments',s:'Never give away today’s answer in a public reply; a hint is fine.',from:'2026-12-10'},
+  {id:'play',w:'any time',t:`Play today’s ${a('eco','eCodji')} (quick check it loads and the puzzle is new)`},
+  {id:'stats',w:'any time',t:`Glance at the ${a('stats','stats page')}: visits, plays, Facebook arrivals, new feedback messages`}
+];
+// ---- once a week ----
+const WEEKLY=[
+  {id:'wk-mon',dow:1,t:`Weekly look at the ${a('stats','stats')}: which games grew, where players came from (Facebook, WhatsApp, email)`},
+  {id:'wk-sun',dow:0,t:'Content runway check: how many days of fresh puzzles each game has left (tell Claude what looks low)',s:'eCodji, Point to the Region, When was that?, Film Charades, Masterpiece, listening games, Aperture “On this day”.'},
+  {id:'wk-fri',dow:5,t:'Ask testers for feedback (Ville, Dan, Paul, Adam): anything confusing, too easy, too hard?'}
+];
+// ---- on a particular day ----
+const ON={
+  '2026-12-10':[
+    {id:'e1',t:`First eCodji email: does it look right in both inboxes? (It holds Nos. 1–3, then one a day)`,s:'If it shows “Articles of the week”, send Claude a screenshot.'},
+    {id:'e2',t:'Ask Paul if the floating code key helped (No. 4, his 11am)'},
+    {id:'e3',t:'Home page rotation check (reminder set): do top-card days get more plays?'},
+    {id:'e4',t:`Brevo tidy-up, only if the email looked right: pause the integration, find the template in use, rename it, delete the spares, switch back on (${a('brevo','Brevo')})`}],
+  '2026-12-11':[
+    {id:'l1',t:'eCodji launch day: tell Claude “launch eCodji” so it goes on the home page (pinned first, NEW badge) and becomes findable',s:'Facebook eCodji posts start today at 12:00.'},
+    {id:'l2',t:`Add Ville, Dan, Paul and Adam to the Brevo “eCodji daily” list once they’ve said yes (${a('brevo','Brevo')})`},
+    {id:'l3',t:'Create the “eCodji daily” WhatsApp channel and send Claude the invite link (for a Follow link in the game)'}],
+  '2026-12-25':[{id:'x1',t:'Christmas Day: the eCodji card has the festive banner. Nothing else to do; enjoy the day 🎄'}],
+  '2026-12-31':[{id:'n1',t:'Last posts of 2026. Check January’s Facebook posts are scheduled or automatic posting is ready'}]
+};
+// ---- deadlines (shown with a countdown) ----
+const DEADLINES=[
+  {d:'2026-12-14',t:'Point to the Region: new rounds needed (fresh ones run out about now)'},
+  {d:'2026-12-14',t:'Before the push to strangers: hello@twominute.games email set-up (Cloudflare forwarding, Brevo domain, Gmail “Send mail as”)'},
+  {d:'2026-12-20',t:`Request the AdSense review (${a('adsense','AdSense')}), late December as planned`},
+  {d:'2026-12-28',t:'January Facebook posts: scheduled for all games incl. eCodji, or automatic posting switched on'},
+  {d:'2026-12-31',t:'January “On this day” facts for Aperture and Landmarks'},
+  {d:'2027-01-03',t:'eCodji: next month of puzzles agreed (current ones run out after No. 35, Sun 10 Jan)'}
+];
+const ukToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date());
+const add=(iso,n)=>{const d=new Date(iso+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+let day=ukToday();
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+function item(o){const k=`today-${day}-${o.id}`,c=ls(k)==='1';
+  return `<label class="it${c?' done':''}"><input type="checkbox" data-k="${k}"${c?' checked':''}><span class="t">${o.w?`<span class="w">${o.w}</span>`:''}${o.t}${o.s?`<small>${o.s}</small>`:''}</span></label>`}
+function draw(){
+  const dt=new Date(day+'T12:00:00Z'),dow=dt.getUTCDay();
+  document.getElementById('date').textContent=dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+(day===ukToday()?' · today':'');
+  const daily=DAILY.filter(o=>(!o.from||day>=o.from)&&(!o.to||day<=o.to)),weekly=WEEKLY.filter(o=>o.dow===dow),on=ON[day]||[];
+  const due=DEADLINES.filter(x=>x.d===day).map((x,i)=>({id:'dl'+i,t:'<b>Deadline today:</b> '+x.t}));
+  let h='';
+  if(on.length||due.length)h+='<h2>Just today</h2>'+[...due,...on].map(item).join('');
+  h+='<h2>Every day</h2>'+daily.map(item).join('');
+  if(weekly.length)h+='<h2>This week</h2>'+weekly.map(item).join('');
+  document.getElementById('out').innerHTML=h;
+  const dl=DEADLINES.filter(x=>x.d>=day).sort((p,q)=>p.d.localeCompare(q.d)).map(x=>{const n=Math.round((Date.parse(x.d)-Date.parse(day))/864e5);
+    return `<div class="dl${n<=3?' soon':''}"><div>${x.t}<br><small style="color:#a99f92">${new Date(x.d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})}</small></div><span>${n===0?'today':n===1?'tomorrow':n+' days'}</span></div>`}).join('');
+  document.getElementById('dls').innerHTML=dl||'<p style="color:#a99f92">Nothing scheduled.</p>';
+  const boxes=[...document.querySelectorAll('#out input')];
+  const upd=()=>{const n=boxes.filter(b=>b.checked).length;document.getElementById('bar').style.width=(boxes.length?100*n/boxes.length:0)+'%';document.getElementById('count').textContent=`${n} of ${boxes.length} done`};
+  boxes.forEach(b=>b.onchange=()=>{ls(b.dataset.k,b.checked?'1':'0');b.closest('.it').classList.toggle('done',b.checked);upd()});upd();
+}
+document.getElementById('prev').onclick=()=>{day=add(day,-1);draw()};
+document.getElementById('next').onclick=()=>{day=add(day,1);draw()};
+document.getElementById('today').onclick=()=>{day=ukToday();draw()};
+draw();
+</script></body></html>
