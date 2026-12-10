@@ -12,7 +12,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-/* eCodji v0.27, unlisted test (10 Dec 2026). Ready / Start: an example puzzle shows behind a Ready card; Start runs a 3-2-1 countdown (三 san, 二 ni, 一 ichi, then eCodji), with the level choice on the card; on wide screens three columns (help; puzzle with daily and archive below; leaderboard and countries); Challenge a friend and Add to home screen buttons under the puzzle, today's grid appears as blank tiles, then the emojis, and the clock starts at Go (no more studying the puzzle before the clock runs). Earlier v0.26: Shared results link to /ecodji/ (always the latest version), not a fixed version; shared time rounds down like the on-screen clock. Earlier v0.25: Counts where visitors come from (?from=facebook etc.) like the other games; Thu 17 Dec (No. 11) Hard sport clue Extra -> Tenpin. Earlier v0.24: Phones: a compact code key stays on screen at the bottom while you scroll (Paul). Earlier v0.23: "Not quite" message when the grid is full but wrong (Dan); no look-alike emojis in the same puzzle from No. 4 on; bigger emojis on phones. Earlier v0.22: Fixes: country chart counts a solver as a player too; 007 anywhere in a name is refused (CAMBO007 reserved for Jonathan). Earlier v0.21: Give up (shows the answers, no leaderboard), Try again, answers in the archive, yesterday's nudge, next-puzzle countdown, ?reveal=1 links for the daily email. A celebration when you solve: one of ten, a different one each day. Left/right arrows jump to the previous/next empty box. How to play explains the two codes on Fiendish. Adds play reporting to the site's stats (no visible change). Each column is a straight block: rows left-aligned, block centred under its box above. One wide puzzle box: hints in two centred columns, code key in the sixth place. Fiendish decode boxes fill one at a time (matching animals highlight); code key holds the grid emojis only. Fiendish: a half-size box above each animal in the hints for its decoded letter (linked to the clue code key). Fiendish hints in red-lined boxes; animal key tiles in red. Code key: the same gap between every column. Code key lines left-aligned, a gap between each emoji column. Fiendish key: clue and grid codes on one row, no divider. Code key split evenly over five lines; extras on the lowest lines. 2x2 grid: how-to + daily/archive on top, puzzle + key (same size) below. Code key in five lines beside the puzzle rows, sorted by hidden letter. Layout: how-to-play on top, puzzle and code key side by side below (a triangle); stacked on phones. Newspaper style: white page, black rules, emojis are the only colour.
+/* eCodji v0.27, unlisted test (10 Dec 2026). Ready / Start: an example puzzle shows behind a Ready card; Start runs a 3-2-1 countdown (三 san, 二 ni, 一 ichi, then eCodji), with the level choice on the card; on wide screens three columns (help; puzzle with daily and archive below; leaderboard and countries); Challenge a friend, Add to home screen and Archive buttons under the puzzle; boards show the top 3 with Show all; new Best combined time board (Easy + Hard + Fiendish, same name); today's grid appears as blank tiles, then the emojis, and the clock starts at Go (no more studying the puzzle before the clock runs). Earlier v0.26: Shared results link to /ecodji/ (always the latest version), not a fixed version; shared time rounds down like the on-screen clock. Earlier v0.25: Counts where visitors come from (?from=facebook etc.) like the other games; Thu 17 Dec (No. 11) Hard sport clue Extra -> Tenpin. Earlier v0.24: Phones: a compact code key stays on screen at the bottom while you scroll (Paul). Earlier v0.23: "Not quite" message when the grid is full but wrong (Dan); no look-alike emojis in the same puzzle from No. 4 on; bigger emojis on phones. Earlier v0.22: Fixes: country chart counts a solver as a player too; 007 anywhere in a name is refused (CAMBO007 reserved for Jonathan). Earlier v0.21: Give up (shows the answers, no leaderboard), Try again, answers in the archive, yesterday's nudge, next-puzzle countdown, ?reveal=1 links for the daily email. A celebration when you solve: one of ten, a different one each day. Left/right arrows jump to the previous/next empty box. How to play explains the two codes on Fiendish. Adds play reporting to the site's stats (no visible change). Each column is a straight block: rows left-aligned, block centred under its box above. One wide puzzle box: hints in two centred columns, code key in the sixth place. Fiendish decode boxes fill one at a time (matching animals highlight); code key holds the grid emojis only. Fiendish: a half-size box above each animal in the hints for its decoded letter (linked to the clue code key). Fiendish hints in red-lined boxes; animal key tiles in red. Code key: the same gap between every column. Code key lines left-aligned, a gap between each emoji column. Fiendish key: clue and grid codes on one row, no divider. Code key split evenly over five lines; extras on the lowest lines. 2x2 grid: how-to + daily/archive on top, puzzle + key (same size) below. Code key in five lines beside the puzzle rows, sorted by hidden letter. Layout: how-to-play on top, puzzle and code key side by side below (a triangle); stacked on phones. Newspaper style: white page, black rules, emojis are the only colour.
    Easy: auto-fill (switchable). Hard: no auto-fill. Fiendish: every 2nd clue letter is an animal, no auto-fill.
    Code key strips under the puzzle let players note what they think each emoji stands for. */
 :root{--ink:#111;--soft:#777;--box:#999;--tab:#f4f4f4;--hi:#fff3c4;--ok:#2e8b4a;--bad:#c93c3c;--c:clamp(24px,calc((100vw - 150px)/9),34px)}
@@ -112,10 +112,6 @@ details.how p{margin:6px 0 2px}
     <h2>A new puzzle every day</h2>
     <p>There's a fresh Easy, Hard and Fiendish eCodji every day (UK time). To get it daily, add this page to your phone's home screen (<a href="/add/">how</a>), or bookmark it.</p>
   </div>
-  <div class="arch">
-    <h2>Archive</h2>
-    <ul id="arch"></ul>
-  </div>
   </div>
 
   <style>
@@ -145,6 +141,13 @@ details.how p{margin:6px 0 2px}
   .extra{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
   .extra button,.extra a{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#fff;border:1px solid #ccc;border-radius:18px;padding:7px 14px;text-decoration:none;cursor:pointer}
   @media (display-mode:standalone){.extra .pin{display:none}}
+  .archp{width:100%;max-width:560px;margin:12px auto 0}
+  .archp .arch{border:1px solid var(--ink);border-radius:6px;padding:12px 18px;margin:0;max-width:none}
+  .archp h2{font-size:16px;margin:0}
+  .archp .asub{margin:2px 0 8px;font-size:13px;color:var(--soft)}
+  .archp ul{max-height:300px;overflow-y:auto}
+  .sb .more{display:block;margin:8px auto 0;font:inherit;font-size:13px;font-weight:600;background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer}
+  .sb tr.gap td{color:var(--soft);text-align:center;padding:0;line-height:1}
   #startov .n{font-weight:900;font-size:72px;line-height:1;margin:4px 0 2px}
   #startov .cd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;margin-top:2px}
   #startov .cd .n{min-width:1ch}
@@ -240,7 +243,7 @@ details.how p{margin:6px 0 2px}
   <div class="duo"><div class="lcol"><div id="afwrap"></div>
   <div id="board"></div>
   <div class="status" id="status" aria-live="polite"></div>
-  <div class="btns" id="btns"></div><div class="extra"><button type="button" id="dare">🧩 Challenge a friend</button><a class="pin" href="/add/" id="pin">📌 Add to home screen</a></div><p class="nextp" id="nextp" hidden></p><p class="nudge" id="nudge" hidden></p><div id="boards"><div id="lb"></div><div id="cc"></div></div></div>
+  <div class="btns" id="btns"></div><div class="extra"><button type="button" id="dare">🧩 Challenge a friend</button><a class="pin" href="/add/" id="pin">📌 Add to home screen</a><button type="button" id="archbtn" aria-expanded="false">🗂️ Archive</button></div><div class="archp" id="archp" hidden><div class="arch"><h2>Archive</h2><p class="asub">Every past puzzle, and the answers once a day is over.</p><ul id="arch"></ul></div></div><p class="nextp" id="nextp" hidden></p><p class="nudge" id="nudge" hidden></p><div id="boards"><div id="lb"></div><div id="cc"></div><div id="combo"></div></div></div>
 
   <style>
   /* code key strips */
@@ -311,8 +314,8 @@ details.how p{margin:6px 0 2px}
     .lcol{grid-column:2;grid-row:1 / span 3;display:grid;grid-template-columns:minmax(0,1fr) 370px;column-gap:22px;align-items:start}
     .lcol > *{grid-column:1}
     .lcol > #boards{grid-column:2;grid-row:1 / span 9;margin-top:0;grid-template-columns:1fr;gap:14px;max-width:none}
-    .lcol > .info{grid-column:1;grid-row:auto;margin:18px 0 0;max-width:none;width:100%;display:grid;grid-template-columns:1fr 1.25fr;gap:0 28px;align-items:start}
-    .lcol > .info .arch{margin-top:0}
+    #boards > .info{margin:0;max-width:none;order:-1;grid-row:auto;grid-column:auto}
+    #boards > #lb{order:0} #boards > #cc{order:1} #boards > #combo{order:2}
     .info .arch ul{max-height:260px}
   }
   section.arch{width:100%;max-width:420px;margin-top:26px}
@@ -692,11 +695,15 @@ async function lbSubmit(name, cc, ms) {
   if (!r.ok) throw new Error(r.status);
   return (await r.json()).name.split('/').pop();
 }
-function lbRows(list, mine) {
-  if (!list.length) return '<p class="empty">No scores yet today. Be the first on the board!</p>';
-  return `<table><thead><tr><th></th><th>Name</th><th>Country</th><th class="r">Time</th></tr></thead><tbody>${list.map((e, i) =>
-    `<tr${e.id === mine ? ' class="me"' : ''}><td class="rk"><b>${i + 1}</b></td><td class="nm mono">${esc(e.name)}</td><td class="co">${e.cc ? flag(e.cc) : ''}${esc(cname(e.cc))}</td><td class="r mono">${clock(e.ms)}</td></tr>`).join('')}</tbody></table>`;
+let LBALL = false, CCALL = false, COALL = false;   // v0.27: boards show the top 3 until opened
+function lbRows(list, mine, all, empty) {
+  if (!list.length) return `<p class="empty">${empty || 'No scores yet today. Be the first on the board!'}</p>`;
+  const ranked = list.map((e, i) => ({ ...e, rk: i + 1 })), myI = ranked.findIndex(e => e.id && e.id === mine);
+  let show = all ? ranked : ranked.slice(0, 3); const gap = !all && myI >= 3;
+  const row = e => `<tr${e.id && e.id === mine ? ' class="me"' : ''}><td class="rk"><b>${e.rk}</b></td><td class="nm mono">${esc(e.name)}</td><td class="co">${e.cc ? flag(e.cc) : ''}${esc(cname(e.cc))}</td><td class="r mono">${clock(e.ms)}</td></tr>`;
+  return `<table><thead><tr><th></th><th>Name</th><th>Country</th><th class="r">Time</th></tr></thead><tbody>${show.map(row).join('')}${gap ? `<tr class="gap"><td colspan="4">&middot; &middot; &middot;</td></tr>${row(ranked[myI])}` : ''}</tbody></table>`;
 }
+const moreBtn = (n, all, id) => n > 3 ? `<button type="button" class="more" id="${id}">${all ? 'Show top 3' : `Show all ${n}`}</button>` : '';
 async function drawBoard() {
   const el = $('lb'); if (!el || !P) return;
   const today = n === TODAYN, b = board(), mine = ls('ec-lb-' + b), solvedNow = !!S.done;
@@ -732,14 +739,37 @@ async function drawBoard() {
       if (name.includes('007') && name !== 'CAMBO007') { msg.className = 'msg bond'; msg.textContent = 'Mr Bond, I\'ve been expecting you. Keep your cover. Try another name.'; return; }
       if (rude(name)) { msg.textContent = 'Let\'s keep it friendly. Try another name.'; return; }
       $('lbgo').disabled = true; msg.textContent = '';
-      try { const id = await lbSubmit(name, $('lbcc').value, S.done - S.t); ls('ec-name', name); ls('ec-cc', $('lbcc').value); ls('ec-lb-' + b, id); ec('lb_' + lvl); drawBoard(); drawCountries(); }
+      try { const id = await lbSubmit(name, $('lbcc').value, S.done - S.t); ls('ec-name', name); ls('ec-cc', $('lbcc').value); ls('ec-lb-' + b, id); ec('lb_' + lvl); drawBoard(); drawCountries(); drawCombo(); }
       catch (e) { $('lbgo').disabled = false; msg.textContent = 'Couldn\'t save just now. Try again in a moment.'; }
     };
   }
-  try { const list = await lbFetch(); if (board() === b) $('lbt').innerHTML = lbRows(list, mine) + (today && solvedNow && mine && !list.find(e => e.id === mine) ? '<p class="foot">You\'re on the board, just outside the top 10.</p>' : ''); }
+  try { const list = await lbFetch();
+    const paint = () => { if (board() !== b) return; $('lbt').innerHTML = lbRows(list, mine, LBALL) + moreBtn(list.length, LBALL, 'lbmore') + (today && solvedNow && mine && !list.find(e => e.id === mine) ? '<p class="foot">You\'re on the board, just outside the top 10.</p>' : '');
+      const m = $('lbmore'); if (m) m.onclick = () => { LBALL = !LBALL; paint(); }; };
+    paint(); }
   catch (e) { if (board() === b) $('lbt').innerHTML = '<p class="empty">The board is having a rest. Try again later.</p>'; }
 }
 // ---- players by country: this month's share of eCodji players, as a little flag histogram
+async function lbFetchB(b, lim) {
+  const r = await fetch(`${FSB}/ecodji_scores/${b}:runQuery?key=${FBK}`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'entries' }], orderBy: [{ field: { fieldPath: 'ms' }, direction: 'ASCENDING' }], limit: lim } }) });
+  if (!r.ok) throw new Error(r.status);
+  return (await r.json()).filter(x => x.document).map(x => { const f = x.document.fields || {}; return { name: (f.name || {}).stringValue || '???', cc: (f.cc || {}).stringValue || '', ms: +((f.ms || {}).integerValue || 0) }; });
+}
+async function drawCombo() {                    // v0.27: Easy + Hard + Fiendish added up, for names on all three boards that day
+  const el = $('combo'); if (!el) return; const day = n, today = n === TODAYN;
+  const lvls = ['easy', 'hard', 'fiendish'].filter(l => find(l, day));
+  el.innerHTML = `<div class="sb"><h3>Best combined time</h3><p class="sub">Easy + Hard + Fiendish${today ? ' today' : ` · No. ${day}`}, same name</p><div id="cot"><p class="empty">Loading…</p></div></div>`;
+  try {
+    const boards = await Promise.all(lvls.map(l => lbFetchB(`${day}-${l}`, 300)));
+    const tot = {};
+    boards.forEach((list, j) => { const seen = new Set(); list.forEach(e => { const k = e.name + '|' + e.cc; if (seen.has(k)) return; seen.add(k); (tot[k] = tot[k] || { name: e.name, cc: e.cc, ms: 0, c: 0 }); tot[k].ms += e.ms; tot[k].c++; }); });
+    const full = Object.values(tot).filter(t => t.c === lvls.length).sort((a, b) => a.ms - b.ms).slice(0, 10);
+    if (n !== day) return;
+    const paint = () => { $('cot').innerHTML = lbRows(full, null, COALL, 'Finish all three levels today with the same name to appear here.') + moreBtn(full.length, COALL, 'comore'); const m = $('comore'); if (m) m.onclick = () => { COALL = !COALL; paint(); }; };
+    paint();
+  } catch (e) { $('cot').innerHTML = '<p class="empty">The board is having a rest. Try again later.</p>'; }
+}
 async function drawCountries() {
   const el = $('cc'); if (!el) return;
   const month = ukToday().slice(0, 7), mname = new Date(month + '-15').toLocaleDateString('en-GB', { month: 'long' });
@@ -751,11 +781,12 @@ async function drawCountries() {
     Object.keys(f).forEach(k => { const m = /^c([sp])_([A-Z]{2})$/.exec(k); if (m) { rows[m[2]] = rows[m[2]] || { s: 0, p: 0 }; rows[m[2]][m[1]] = g(k); } });
     Object.values(rows).forEach(v => { v.p = Math.max(v.p, v.s); });   // anyone who solved also played
     const all = Object.entries(rows).filter(([, v]) => v.p > 0), total = all.reduce((t, [, v]) => t + v.p, 0);
-    const list = all.sort((a, b) => b[1].p - a[1].p || a[0].localeCompare(b[0])).slice(0, 8), top = list.length ? list[0][1].p : 1, me = myCountry();
+    const full = all.sort((a, b) => b[1].p - a[1].p || a[0].localeCompare(b[0])).slice(0, 10), list = CCALL ? full : full.slice(0, 3), top = full.length ? full[0][1].p : 1, me = myCountry();
     $('cct').innerHTML = list.length ? `<div class="bars">${list.map(([c, v]) => { const pc = Math.round(100 * v.p / total);
       return `<div class="bar${c === me ? ' me' : ''}" title="${esc(cname(c))}: ${v.p} players, ${v.s} solved"><span class="who">${flag(c)}${esc(sname(c))}</span><span class="track"><span class="fill" style="width:${Math.max(2, 100 * v.p / top)}%"></span></span><span class="pc mono">${pc}%</span></div>`; }).join('')}</div>
-      <p class="foot">${total} player${total === 1 ? '' : 's'} from ${all.length} countr${all.length === 1 ? 'y' : 'ies'} this month</p>`
+      ${moreBtn(full.length, CCALL, 'ccmore')}<p class="foot">${total} player${total === 1 ? '' : 's'} from ${all.length} countr${all.length === 1 ? 'y' : 'ies'} this month</p>`
       : '<p class="empty">No countries on the board yet this month.</p>';
+    const m = $('ccmore'); if (m) m.onclick = () => { CCALL = !CCALL; drawCountries(); };
   } catch (e) { $('cct').innerHTML = '<p class="empty">The chart is having a rest. Try again later.</p>'; }
 }
 setInterval(() => { if (P && S && S.t && !S.done && !S.gave) { const st = $('status'); if (st && !st.classList.contains('win') && !st.classList.contains('nq')) st.textContent = st.textContent.replace(/ · ⏱ .*$/, '') + ` · ⏱ ${clock(Date.now() - S.t)}`; } }, 1000);   // live clock
@@ -849,7 +880,7 @@ function render() {
   inputs = [...document.querySelectorAll('.ans')].sort((a, b) => a.dataset.k - b.dataset.k);   // puzzle order (rows 1-5), not on-screen column order
   emojis = [...new Set(P.rows.flatMap(r => r[2]))];
   inputs.forEach((x, j) => x.value = S.boxes[j] || '');
-  drawKeys(); bind(); bindClueBoxes(); refresh(false); drawArchive(); if (!$('cc').dataset.done) { $('cc').dataset.done = '1'; drawCountries(); }
+  drawKeys(); bind(); bindClueBoxes(); refresh(false); drawArchive(); if (!$('cc').dataset.done) { $('cc').dataset.done = '1'; drawCountries(); } if ($('combo').dataset.n !== String(n)) { $('combo').dataset.n = n; drawCombo(); }
   if (pre) {
     P = REAL;
     document.querySelectorAll('#card input').forEach(x => { x.readOnly = true; x.tabIndex = -1; });
@@ -1154,9 +1185,10 @@ function drawArchive() {
 }
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { lvl = b.dataset.l; render(); });
 $('dare').onclick = dare; $('pin').onclick = () => ec('pin');
-{ // v0.27: on wide screens the daily / archive box sits under the puzzle, leaving the right-hand column to the leaderboard and countries
+$('archbtn').onclick = () => { const p = $('archp'), open = p.hidden; p.hidden = !open; $('archbtn').setAttribute('aria-expanded', open); if (open) { ec('arch_open'); p.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } };
+{ // v0.27: on wide screens the daily box sits at the top of the right-hand column, above the boards
   const mq = matchMedia('(min-width:1360px)'), info = $('info'), home = info.parentNode, after = info.nextSibling;
-  const place = () => { if (mq.matches) $('boards').before(info); else if (info.parentNode !== home) home.insertBefore(info, after); };
+  const place = () => { if (mq.matches) $('boards').prepend(info); else if (info.parentNode !== home) home.insertBefore(info, after); };
   place(); try { mq.addEventListener('change', place); } catch (e) { mq.addListener(place); }
 }
 const wide = matchMedia('(min-width:900px)');
