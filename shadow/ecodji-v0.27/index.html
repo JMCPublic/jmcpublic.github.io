@@ -314,7 +314,6 @@ details.how p{margin:6px 0 2px}
     .lcol{grid-column:2;grid-row:1 / span 3;display:grid;grid-template-columns:minmax(0,1fr) 370px;column-gap:22px;align-items:start}
     .lcol > *{grid-column:1}
     .lcol > #boards{grid-column:2;grid-row:1 / span 9;margin-top:0;grid-template-columns:1fr;gap:14px;max-width:none}
-    #boards > .info{margin:0;max-width:none;order:-1;grid-row:auto;grid-column:auto}
     #boards > #lb{order:0} #boards > #cc{order:1} #boards > #combo{order:2}
     .info .arch ul{max-height:260px}
   }
@@ -1186,11 +1185,6 @@ function drawArchive() {
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { lvl = b.dataset.l; render(); });
 $('dare').onclick = dare; $('pin').onclick = () => ec('pin');
 $('archbtn').onclick = () => { const p = $('archp'), open = p.hidden; p.hidden = !open; $('archbtn').setAttribute('aria-expanded', open); if (open) { ec('arch_open'); p.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } };
-{ // v0.27: on wide screens the daily box sits at the top of the right-hand column, above the boards
-  const mq = matchMedia('(min-width:1360px)'), info = $('info'), home = info.parentNode, after = info.nextSibling;
-  const place = () => { if (mq.matches) $('boards').prepend(info); else if (info.parentNode !== home) home.insertBefore(info, after); };
-  place(); try { mq.addEventListener('change', place); } catch (e) { mq.addListener(place); }
-}
 const wide = matchMedia('(min-width:900px)');
 if (wide.matches || !ls('ec-seen2')) { $('how').open = true; ls('ec-seen2', '1'); }
 window.tmgMidGame = () => false;            // progress is saved, so leaving is safe
