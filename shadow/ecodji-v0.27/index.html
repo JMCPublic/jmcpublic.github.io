@@ -12,7 +12,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-/* eCodji v0.27, unlisted test (10 Dec 2026). Ready / Start: an example puzzle shows behind a Ready card; Start runs a 3-2-1 countdown (三 san, 二 ni, 一 ichi, then eCodji), with the level choice on the card; on wide screens three columns (help, puzzle, leaderboard) so it all fits on one screen; Challenge a friend and Add to home screen buttons under the puzzle, today's grid appears as blank tiles, then the emojis, and the clock starts at Go (no more studying the puzzle before the clock runs). Earlier v0.26: Shared results link to /ecodji/ (always the latest version), not a fixed version; shared time rounds down like the on-screen clock. Earlier v0.25: Counts where visitors come from (?from=facebook etc.) like the other games; Thu 17 Dec (No. 11) Hard sport clue Extra -> Tenpin. Earlier v0.24: Phones: a compact code key stays on screen at the bottom while you scroll (Paul). Earlier v0.23: "Not quite" message when the grid is full but wrong (Dan); no look-alike emojis in the same puzzle from No. 4 on; bigger emojis on phones. Earlier v0.22: Fixes: country chart counts a solver as a player too; 007 anywhere in a name is refused (CAMBO007 reserved for Jonathan). Earlier v0.21: Give up (shows the answers, no leaderboard), Try again, answers in the archive, yesterday's nudge, next-puzzle countdown, ?reveal=1 links for the daily email. A celebration when you solve: one of ten, a different one each day. Left/right arrows jump to the previous/next empty box. How to play explains the two codes on Fiendish. Adds play reporting to the site's stats (no visible change). Each column is a straight block: rows left-aligned, block centred under its box above. One wide puzzle box: hints in two centred columns, code key in the sixth place. Fiendish decode boxes fill one at a time (matching animals highlight); code key holds the grid emojis only. Fiendish: a half-size box above each animal in the hints for its decoded letter (linked to the clue code key). Fiendish hints in red-lined boxes; animal key tiles in red. Code key: the same gap between every column. Code key lines left-aligned, a gap between each emoji column. Fiendish key: clue and grid codes on one row, no divider. Code key split evenly over five lines; extras on the lowest lines. 2x2 grid: how-to + daily/archive on top, puzzle + key (same size) below. Code key in five lines beside the puzzle rows, sorted by hidden letter. Layout: how-to-play on top, puzzle and code key side by side below (a triangle); stacked on phones. Newspaper style: white page, black rules, emojis are the only colour.
+/* eCodji v0.27, unlisted test (10 Dec 2026). Ready / Start: an example puzzle shows behind a Ready card; Start runs a 3-2-1 countdown (三 san, 二 ni, 一 ichi, then eCodji), with the level choice on the card; on wide screens three columns (help; puzzle with daily and archive below; leaderboard and countries); Challenge a friend and Add to home screen buttons under the puzzle, today's grid appears as blank tiles, then the emojis, and the clock starts at Go (no more studying the puzzle before the clock runs). Earlier v0.26: Shared results link to /ecodji/ (always the latest version), not a fixed version; shared time rounds down like the on-screen clock. Earlier v0.25: Counts where visitors come from (?from=facebook etc.) like the other games; Thu 17 Dec (No. 11) Hard sport clue Extra -> Tenpin. Earlier v0.24: Phones: a compact code key stays on screen at the bottom while you scroll (Paul). Earlier v0.23: "Not quite" message when the grid is full but wrong (Dan); no look-alike emojis in the same puzzle from No. 4 on; bigger emojis on phones. Earlier v0.22: Fixes: country chart counts a solver as a player too; 007 anywhere in a name is refused (CAMBO007 reserved for Jonathan). Earlier v0.21: Give up (shows the answers, no leaderboard), Try again, answers in the archive, yesterday's nudge, next-puzzle countdown, ?reveal=1 links for the daily email. A celebration when you solve: one of ten, a different one each day. Left/right arrows jump to the previous/next empty box. How to play explains the two codes on Fiendish. Adds play reporting to the site's stats (no visible change). Each column is a straight block: rows left-aligned, block centred under its box above. One wide puzzle box: hints in two centred columns, code key in the sixth place. Fiendish decode boxes fill one at a time (matching animals highlight); code key holds the grid emojis only. Fiendish: a half-size box above each animal in the hints for its decoded letter (linked to the clue code key). Fiendish hints in red-lined boxes; animal key tiles in red. Code key: the same gap between every column. Code key lines left-aligned, a gap between each emoji column. Fiendish key: clue and grid codes on one row, no divider. Code key split evenly over five lines; extras on the lowest lines. 2x2 grid: how-to + daily/archive on top, puzzle + key (same size) below. Code key in five lines beside the puzzle rows, sorted by hidden letter. Layout: how-to-play on top, puzzle and code key side by side below (a triangle); stacked on phones. Newspaper style: white page, black rules, emojis are the only colour.
    Easy: auto-fill (switchable). Hard: no auto-fill. Fiendish: every 2nd clue letter is an animal, no auto-fill.
    Code key strips under the puzzle let players note what they think each emoji stands for. */
 :root{--ink:#111;--soft:#777;--box:#999;--tab:#f4f4f4;--hi:#fff3c4;--ok:#2e8b4a;--bad:#c93c3c;--c:clamp(24px,calc((100vw - 150px)/9),34px)}
@@ -125,7 +125,8 @@ details.how p{margin:6px 0 2px}
   #card{transition:opacity .55s ease}
   body.pre #card,body.counting #card{pointer-events:none}
   body.pre #card input,body.counting #card input{caret-color:transparent}
-  body.pre #btns,body.pre #status,body.counting #btns{visibility:hidden}
+  body.pre #btns,body.pre #status{display:none}
+  body.counting #btns{visibility:hidden}
   #card.fade{opacity:0}
   #card.blank .cell,#card.blank .cb,#card.blank .kc .ke{font-size:0!important;color:transparent!important}
   #card.blank .clue,#card.blank .cat,#card.blank .cat2,#card.blank .ptitle{visibility:hidden}
@@ -304,12 +305,14 @@ details.how p{margin:6px 0 2px}
      how to play + daily/archive on the left, the puzzle in the middle, the leaderboard and countries on the right */
   @media (min-width:1360px){
     main{max-width:1640px}
-    .grid2{grid-template-columns:290px minmax(0,1fr);align-items:start;gap:18px 22px}
+    .grid2{grid-template-columns:280px minmax(0,1fr);align-items:start;gap:18px 22px}
     details.how{grid-column:1;grid-row:1}
     .info{grid-column:1;grid-row:2}
-    .lcol{grid-column:2;grid-row:1 / span 3;display:grid;grid-template-columns:minmax(0,1fr) 330px;column-gap:22px;align-items:start}
+    .lcol{grid-column:2;grid-row:1 / span 3;display:grid;grid-template-columns:minmax(0,1fr) 370px;column-gap:22px;align-items:start}
     .lcol > *{grid-column:1}
     .lcol > #boards{grid-column:2;grid-row:1 / span 9;margin-top:0;grid-template-columns:1fr;gap:14px;max-width:none}
+    .lcol > .info{grid-column:1;grid-row:auto;margin:18px 0 0;max-width:none;width:100%;display:grid;grid-template-columns:1fr 1.25fr;gap:0 28px;align-items:start}
+    .lcol > .info .arch{margin-top:0}
     .info .arch ul{max-height:260px}
   }
   section.arch{width:100%;max-width:420px;margin-top:26px}
@@ -325,7 +328,7 @@ details.how p{margin:6px 0 2px}
   .ver{margin-top:24px;font-size:11px;color:var(--soft)}
   </style>
 
-  <div class="ver">eCodji&trade; &copy; 2026 twominute.games · v0.25 (test)</div>
+  <div class="ver">eCodji&trade; &copy; 2026 twominute.games · v0.27 (test)</div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <canvas id="fx" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
@@ -1151,6 +1154,11 @@ function drawArchive() {
 }
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { lvl = b.dataset.l; render(); });
 $('dare').onclick = dare; $('pin').onclick = () => ec('pin');
+{ // v0.27: on wide screens the daily / archive box sits under the puzzle, leaving the right-hand column to the leaderboard and countries
+  const mq = matchMedia('(min-width:1360px)'), info = $('info'), home = info.parentNode, after = info.nextSibling;
+  const place = () => { if (mq.matches) $('boards').before(info); else if (info.parentNode !== home) home.insertBefore(info, after); };
+  place(); try { mq.addEventListener('change', place); } catch (e) { mq.addListener(place); }
+}
 const wide = matchMedia('(min-width:900px)');
 if (wide.matches || !ls('ec-seen2')) { $('how').open = true; ls('ec-seen2', '1'); }
 window.tmgMidGame = () => false;            // progress is saved, so leaving is safe
