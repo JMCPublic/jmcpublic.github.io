@@ -1,6 +1,6 @@
 """Build ecodji/feed.xml: one item per day for YESTERDAY's puzzle, with Try again links,
 "show me the answers" links and a nudge to play today's. Brevo's RSS campaign turns the newest
-item into the daily email. Run daily just after midnight UK time (see .github/workflows/ecodji-feed.yml)."""
+item into the daily email. Runs several times each evening and night (see .github/workflows/ecodji-feed.yml)."""
 import json, re, pathlib, datetime as dt
 from zoneinfo import ZoneInfo
 from email.utils import format_datetime
@@ -18,7 +18,9 @@ page = (ROOT / f'ecodji/{version}/index.html').read_text()
 puzzles = json.loads(re.search(r'const PUZZLES = (\[.*?\]);\s', page, re.S).group(1))
 have = {(p['lvl'], p['n']) for p in puzzles}
 
-today = dt.datetime.now(UK).date()
+# Build ahead: from 18:00 UK the feed already holds the item for tomorrow's 07:00 email (dated 00:05 tomorrow),
+# because GitHub's scheduled runs can start hours late. Brevo only sends at 07:00, so nothing goes out early.
+today = (dt.datetime.now(UK) + dt.timedelta(hours=6)).date()
 today_n = (today - START).days + 1
 
 def btn(href, text, dark):

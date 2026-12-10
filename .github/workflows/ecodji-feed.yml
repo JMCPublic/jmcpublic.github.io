@@ -1,8 +1,13 @@
 name: eCodji daily feed
 on:
   schedule:
-    - cron: '7 0 * * *'     # 00:07 UTC = just after midnight UK in winter
-    - cron: '7 23 * * *'    # 23:07 UTC = just after midnight UK in summer (BST); harmless in winter
+    # Several tries each evening and night: GitHub often starts scheduled runs late (10 Dec: due 00:07, ran 11:14).
+    # From 18:00 UK the script builds the item for the next 07:00 email, so any one of these is enough.
+    - cron: '17 18 * * *'
+    - cron: '17 20 * * *'
+    - cron: '17 22 * * *'
+    - cron: '17 1 * * *'
+    - cron: '17 4 * * *'
   workflow_dispatch: {}
 permissions:
   contents: write
