@@ -304,18 +304,21 @@ details.how p{margin:6px 0 2px}
     .gcol .krow{justify-content:flex-start}
     .af{justify-content:center}
   }
-  /* v0.27: wide screens, three columns so the whole game, leaderboard included, fits on one screen:
-     how to play + daily/archive on the left, the puzzle in the middle, the leaderboard and countries on the right */
+  /* v0.27: wide screens, three equal-height columns. Left: how to play + daily. Middle: level tabs, puzzle, buttons, with the
+     "missed yesterday's" line at the bottom. Right: the three boards, spread to the same height. Built by place() below. */
   @media (min-width:1360px){
     main{max-width:1640px}
-    .grid2{grid-template-columns:280px minmax(0,1fr);align-items:start;gap:18px 22px}
-    details.how{grid-column:1;grid-row:1}
-    .info{grid-column:1;grid-row:2}
-    .lcol{grid-column:2;grid-row:1 / span 3;display:grid;grid-template-columns:minmax(0,1fr) 370px;column-gap:22px;align-items:start}
-    .lcol > *{grid-column:1}
-    .lcol > #boards{grid-column:2;grid-row:1 / span 9;margin-top:0;grid-template-columns:1fr;gap:14px;max-width:none}
-    #boards > #lb{order:0} #boards > #cc{order:1} #boards > #combo{order:2}
-    .info .arch ul{max-height:260px}
+    .grid2{display:grid;grid-template-columns:280px minmax(0,1fr) 370px;align-items:stretch;gap:0 22px;width:100%}
+    .grid2 > .colL{grid-column:1} .grid2 > .duo{display:contents} .grid2 .lcol{grid-column:2;grid-row:1} .grid2 > .colR{grid-column:3}
+    .colL,.colR{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-width:0}
+    .colL > details.how,.colL > .info{margin:0}
+    .colR > #boards{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:18px;margin:0;max-width:none;width:100%}
+    .colR #boards > *{width:100%;max-width:none}
+    .colR .sb{width:100%;max-width:none;box-sizing:border-box;margin:0}
+    .lcol{display:flex;flex-direction:column;align-items:center;min-width:0}
+    .lcol > .tabs{margin:0 0 10px}
+    .lcol > #nextp:not([hidden]),.lcol > #nextp[hidden] + #nudge{margin-top:auto}
+    .lcol > #nudge{margin-bottom:0;padding-bottom:0}
   }
   section.arch{width:100%;max-width:420px;margin-top:26px}
   section.arch h2,section.daily h2,.info h2{font-size:15px;margin:0 0 6px;border-bottom:1px solid var(--ink);padding-bottom:3px}
@@ -1184,6 +1187,16 @@ function drawArchive() {
 }
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { lvl = b.dataset.l; render(); });
 $('dare').onclick = dare; $('pin').onclick = () => ec('pin');
+{ // v0.27: wide screens, three columns of equal height (see the CSS); narrower screens keep the original order
+  const mq = matchMedia('(min-width:1360px)'), g = document.querySelector('.grid2'), lcol = document.querySelector('.lcol');
+  const how = $('how'), info = $('info'), tabs = $('tabs'), boards = $('boards');
+  const colL = document.createElement('div'), colR = document.createElement('div'); colL.className = 'colL'; colR.className = 'colR';
+  const place = () => {
+    if (mq.matches) { colL.append(how, info); g.prepend(colL); lcol.prepend(tabs); colR.append(boards); g.append(colR); }
+    else if (colL.parentNode) { g.before(tabs); g.prepend(how, info); lcol.append(boards); colL.remove(); colR.remove(); }
+  };
+  place(); try { mq.addEventListener('change', place); } catch (e) { mq.addListener(place); }
+}
 $('archbtn').onclick = () => { const p = $('archp'), open = p.hidden; p.hidden = !open; $('archbtn').setAttribute('aria-expanded', open); if (open) { ec('arch_open'); p.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } };
 const wide = matchMedia('(min-width:900px)');
 if (wide.matches || !ls('ec-seen2')) { $('how').open = true; ls('ec-seen2', '1'); }
