@@ -23,10 +23,16 @@ have = {(p['lvl'], p['n']) for p in puzzles}
 today = (dt.datetime.now(UK) + dt.timedelta(hours=6)).date()
 today_n = (today - START).days + 1
 
-def btn(href, text, dark):
+def cell(href, text, dark):
+    # Table-cell buttons: Outlook on Windows ignores inline-block, margins and padding on links
     bg, fg = ('#111111', '#ffffff') if dark else ('#ffffff', '#111111')
-    return (f'<a href="{href}" style="display:inline-block;margin:4px;padding:10px 18px;border:1px solid #111111;'
-            f'border-radius:22px;background:{bg};color:{fg};font-weight:600;text-decoration:none">{text}</a>')
+    return (f'<td align="center" bgcolor="{bg}" style="border:1px solid #111111;border-radius:22px;background:{bg};padding:10px 18px">'
+            f'<a href="{href}" style="color:{fg};font-weight:600;text-decoration:none;display:block;white-space:nowrap">{text}</a></td>')
+
+def buttons(cells):
+    gap = '<td width="8" style="width:8px;font-size:0;line-height:0">&nbsp;</td>'
+    return ('<table role="presentation" align="center" cellspacing="0" cellpadding="0" border="0" style="margin:0 auto"><tr>'
+            + gap.join(cells) + '</tr></table>')
 
 items = []
 for back in range(1, 8):                           # yesterday and the six days before
@@ -36,17 +42,17 @@ for back in range(1, 8):                           # yesterday and the six days 
     lv = [(k, name) for k, name in LEVELS if (k, n) in have]
     if not lv: continue
     nice = f"{day:%A} {day.day} {day:%B}"
-    tries = ''.join(btn(f'{SITE}/ecodji/?n={n}&l={k}', f'Try again: {name}', False) for k, name in lv)
+    tries = buttons([cell(f'{SITE}/ecodji/?n={n}&l={k}', name, False) for k, name in lv])
     answers = ' · '.join(f'<a href="{SITE}/ecodji/?n={n}&l={k}&reveal=1" style="color:#2557b8">{name}</a>' for k, name in lv)
     nxt = n + 1
     body = f'''<div style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#111111;text-align:center;line-height:1.5">
 <p style="font-size:18px;margin:0 0 6px"><b>Yesterday's eCodji, No. {n}</b><br><span style="color:#777777;font-size:14px">{nice}</span></p>
-<p style="margin:0 0 10px">Didn't crack it? Have one more go before you peek.</p>
-<p style="margin:0 0 16px">{tries}</p>
+<p style="margin:0 0 10px">Didn't crack it? Try again before you peek:</p>
+<div style="margin:0 0 16px">{tries}</div>
 <p style="margin:0 0 22px;font-size:14px;color:#777777">Still stuck? Show me the answers: {answers}</p>
 <hr style="border:0;border-top:1px solid #111111;margin:0 0 18px">
 <p style="margin:0 0 10px"><b>Feed your eCodji brain.</b><br>Today's puzzle, No. {nxt}, is ready: Easy, Hard and Fiendish.</p>
-<p style="margin:0">{btn(f"{SITE}/ecodji/", "Play today's eCodji", True)}</p>
+<div style="margin:0">{buttons([cell(f"{SITE}/ecodji/", "Play today's eCodji", True)])}</div>
 </div>'''
     pub = dt.datetime.combine(day + dt.timedelta(days=1), dt.time(0, 5), UK)
     items.append(f'''  <item>
