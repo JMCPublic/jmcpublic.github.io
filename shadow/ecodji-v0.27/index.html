@@ -1208,7 +1208,8 @@ $('dare').onclick = dare; $('pin').onclick = () => ec('pin');
     document.body.append(sp); const w = sp.getBoundingClientRect().width; sp.remove(); return { w, ch: w / txt.length }; };
   function placeLine() {
     let ln = $('dline');
-    if (!mq.matches) { if (ln) ln.remove(); dl.style.borderBottom = ''; return; }
+    const h1 = document.querySelector('.masthead h1');
+    if (!mq.matches) { if (ln) ln.remove(); dl.style.borderBottom = ''; h1.style.left = ''; dl.style.paddingLeft = dl.style.paddingRight = ''; return; }
     const sum = how.querySelector('summary'), h3 = document.querySelector('#lb .sb h3'); if (!sum || !h3) return;
     const mr = main.getBoundingClientRect(), a = textBox(sum, 'How to play'), b = textBox(h3, 'Top 10 \u00b7 Easy');
     const sr = sum.getBoundingClientRect(), hr = h3.getBoundingClientRect();
@@ -1217,6 +1218,10 @@ $('dare').onclick = dare; $('pin').onclick = () => ec('pin');
     dl.style.borderBottom = '0';
     const db = dl.getBoundingClientRect();
     Object.assign(ln.style, { left: (x1 - mr.left) + 'px', width: (x2 - x1) + 'px', top: (db.bottom - mr.top) + 'px' });
+    // eCodji and the date centred over the level buttons
+    const tr = tabs.getBoundingClientRect(), d = (tr.left + tr.width / 2) - (db.left + db.width / 2);
+    h1.style.position = 'relative'; h1.style.left = d + 'px';
+    dl.style.paddingLeft = (d > 0 ? 2 * d : 0) + 'px'; dl.style.paddingRight = (d < 0 ? -2 * d : 0) + 'px';
   }
   window.placeLine = placeLine; addEventListener('resize', placeLine); if (document.fonts) document.fonts.ready.then(placeLine);
   place(); try { mq.addEventListener('change', place); } catch (e) { mq.addListener(place); }
