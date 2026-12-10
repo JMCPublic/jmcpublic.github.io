@@ -319,6 +319,11 @@ details.how p{margin:6px 0 2px}
     .lcol > .tabs{margin:0 0 10px}
     .lcol > #nextp:not([hidden]),.lcol > #nextp[hidden] + #nudge{margin-top:auto}
     .lcol > #nudge{margin-bottom:0;padding-bottom:0}
+    .lcol > .ver{margin:6px 0 -3px;line-height:1.2}
+    main{position:relative}
+    .masthead{position:relative;top:-12px}
+    .top{margin-bottom:-2px}
+    #dline{position:absolute;height:0;border-top:1px solid var(--ink);pointer-events:none}
   }
   section.arch{width:100%;max-width:420px;margin-top:26px}
   section.arch h2,section.daily h2,.info h2{font-size:15px;margin:0 0 6px;border-bottom:1px solid var(--ink);padding-bottom:3px}
@@ -707,7 +712,7 @@ function lbRows(list, mine, all, empty) {
 }
 const moreBtn = (n, all, id) => n > 3 ? `<button type="button" class="more" id="${id}">${all ? 'Show top 3' : `Show all ${n}`}</button>` : '';
 async function drawBoard() {
-  const el = $('lb'); if (!el || !P) return;
+  const el = $('lb'); if (!el || !P) return; setTimeout(() => window.placeLine && placeLine(), 0);
   const today = n === TODAYN, b = board(), mine = ls('ec-lb-' + b), solvedNow = !!S.done;
   const head = `<h3>Top 10 · ${LEVELS[lvl]}</h3><p class="sub">${today ? 'Today\'s fastest solvers' : 'Archive puzzle · the board is closed to new times'}</p>`;
   const canEnter = today && solvedNow && !mine && S.t && !S.gaveEver;
@@ -1189,12 +1194,31 @@ document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { lvl =
 $('dare').onclick = dare; $('pin').onclick = () => ec('pin');
 { // v0.27: wide screens, three columns of equal height (see the CSS); narrower screens keep the original order
   const mq = matchMedia('(min-width:1360px)'), g = document.querySelector('.grid2'), lcol = document.querySelector('.lcol');
-  const how = $('how'), info = $('info'), tabs = $('tabs'), boards = $('boards');
+  const how = $('how'), info = $('info'), tabs = $('tabs'), boards = $('boards'), ver = document.querySelector('.ver'), verHome = [ver.parentNode, ver.nextSibling];
   const colL = document.createElement('div'), colR = document.createElement('div'); colL.className = 'colL'; colR.className = 'colR';
   const place = () => {
-    if (mq.matches) { colL.append(how, info); g.prepend(colL); lcol.prepend(tabs); colR.append(boards); g.append(colR); }
-    else if (colL.parentNode) { g.before(tabs); g.prepend(how, info); lcol.append(boards); colL.remove(); colR.remove(); }
+    if (mq.matches) { colL.append(how, info); g.prepend(colL); lcol.prepend(tabs); colR.append(boards); g.append(colR); lcol.append(ver); }
+    else if (colL.parentNode) { g.before(tabs); g.prepend(how, info); lcol.append(boards); colL.remove(); colR.remove(); verHome[0].insertBefore(ver, verHome[1]); }
+    placeLine();
   };
+  // the line under the date: from four letters before the H of "How to play" to four letters after the Y of "Top 10 · Easy"
+  const main = document.querySelector('main'), dl = $('dateline');
+  const textBox = (el, txt) => { const sp = document.createElement('span'), cs = getComputedStyle(el);
+    sp.textContent = txt; Object.assign(sp.style, { position: 'absolute', visibility: 'hidden', whiteSpace: 'nowrap', font: cs.font, letterSpacing: cs.letterSpacing, textTransform: cs.textTransform });
+    document.body.append(sp); const w = sp.getBoundingClientRect().width; sp.remove(); return { w, ch: w / txt.length }; };
+  function placeLine() {
+    let ln = $('dline');
+    if (!mq.matches) { if (ln) ln.remove(); dl.style.borderBottom = ''; return; }
+    const sum = how.querySelector('summary'), h3 = document.querySelector('#lb .sb h3'); if (!sum || !h3) return;
+    const mr = main.getBoundingClientRect(), a = textBox(sum, 'How to play'), b = textBox(h3, 'Top 10 \u00b7 Easy');
+    const sr = sum.getBoundingClientRect(), hr = h3.getBoundingClientRect();
+    const x1 = sr.left + (sr.width - a.w) / 2 - 4 * a.ch, x2 = hr.left + (hr.width + b.w) / 2 + 4 * b.ch;
+    if (!ln) { ln = document.createElement('div'); ln.id = 'dline'; main.append(ln); }
+    dl.style.borderBottom = '0';
+    const db = dl.getBoundingClientRect();
+    Object.assign(ln.style, { left: (x1 - mr.left) + 'px', width: (x2 - x1) + 'px', top: (db.bottom - mr.top) + 'px' });
+  }
+  window.placeLine = placeLine; addEventListener('resize', placeLine); if (document.fonts) document.fonts.ready.then(placeLine);
   place(); try { mq.addEventListener('change', place); } catch (e) { mq.addListener(place); }
 }
 $('archbtn').onclick = () => { const p = $('archp'), open = p.hidden; p.hidden = !open; $('archbtn').setAttribute('aria-expanded', open); if (open) { ec('arch_open'); p.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } };
