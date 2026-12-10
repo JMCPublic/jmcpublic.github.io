@@ -87,7 +87,6 @@ details.how p{margin:6px 0 2px}
 </style>
 </head>
 <body>
-<div style="background:#111;color:#fff;text-align:center;font:600 14px/1.4 system-ui,sans-serif;padding:9px 12px">PRACTICE COPY of v0.28 · nothing here counts or goes on the leaderboard · <a href="#" style="color:#ffd27a" onclick="Object.keys(localStorage).filter(k=>k.startsWith('pv28:')).forEach(k=>localStorage.removeItem(k));location.href=location.pathname;return false">Start again from scratch</a></div>
 <main>
   <div class="top">
     <a class="tmghome" href="/" aria-label="All games"></a>
@@ -658,7 +657,7 @@ const LINES = 5;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const ls = (k, v) => { try { k = 'pv28:' + k; if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
 const ukToday = () => { try { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()); const g = t => p.find(x => x.type === t).value; return `${g('year')}-${g('month')}-${g('day')}`; } catch (e) { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; } };
 const utc = iso => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d); };
 const dayNum = iso => Math.round((utc(iso) - utc(START)) / 864e5) + 1;
@@ -1050,7 +1049,12 @@ function bindClueBoxes() {
   if (!S.cb) S.cb = {};
   boxes.forEach((x, k) => {
     x.value = S.cb[k] || '';
-    const set = L => { if (locked()) return; if (L) ecOnce(`d-${n}`, 'dec'); if (L) S.cb[k] = L; else delete S.cb[k]; x.value = L; save(); };
+    const set = L => { if (locked()) return; if (L) ecOnce(`d-${n}`, 'dec'); const old = S.cb[k] || ''; if (L) S.cb[k] = L; else delete S.cb[k]; x.value = L;
+      if (old && L && old !== L) {                // v0.28: a changed animal letter follows through to the same animal's other boxes
+        boxes.forEach((y, j) => { if (y !== x && y.dataset.e === x.dataset.e && S.cb[j] === old) { S.cb[j] = L; y.value = L; y.classList.remove('pop'); void y.offsetWidth; y.classList.add('pop'); } });
+        if (S.ck && S.ck[x.dataset.e] === old) { S.ck[x.dataset.e] = L; document.querySelectorAll(`.kin[data-kind="c"][data-e="${x.dataset.e}"]`).forEach(y => y.value = L); }
+      }
+      save(); };
     const go = L => { set(L); if (L) { const nx = nav.slice(nav.indexOf(x) + 1).find(y => !y.value); if (nx) nx.focus(); } };
     x.addEventListener('focus', () => { x.select(); highlight(null); clueHi(x.dataset.e); });
     x.addEventListener('blur', () => clueHi(null));
@@ -1252,7 +1256,7 @@ render();
 <script src="/shared/homebtn.js?v=2"></script>
 <script>document.querySelector('.tmghome').innerHTML = window.TMG_HOUSE || '⌂';</script>
 <script src="/shared/feedback.js?v=2" defer></script>
-
+<script src="/shared/reach.js?v=18" defer></script>
 <script src="/shared/nwcount.js?v=2" defer></script>
 </body>
 </html>
