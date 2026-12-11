@@ -1,0 +1,159 @@
+{
+"solar-robot": {
+"title": "A robot powered by the sun, you say?",
+"picks": {
+"ciro_12_in_1_solar_robot_creation_kit": "Sillbird 12-in-1 Solar Robot Building Kit"
+}
+},
+"top-sellers": {
+"title": "Regular top sellers",
+"picks": {
+"thinkfun_gravity_maze": "ThinkFun Gravity Maze",
+"osmo_genius_starter_kit": "Osmo Genius Starter Kit",
+"snap_circuits_jr": "Snap Circuits Jr.",
+"ozobot_bit_entry_kit": "Sillbird 5-in-1 STEM Programmable Robot Building Kit",
+"natural_history_museum_dinosaur_torch_pr": "Natural History Museum Sea Creatures Torch & Projector"
+}
+},
+"toddlers": {
+"title": "Best for toddlers (1 to 3-year-olds)",
+"picks": {
+"fisher_price_bright_beats_dance_move_bea": "Fisher-Price Bright Beats Dance & Move BeatBo",
+"top_bright_wooden_activity_cube": "Top Bright Wooden Shape Sorter Activity Cube",
+"lexibook_powergirl_jr_programmable_robot": "Wanonoo toddler robot toy",
+"construction_vehicle_transport_truck": "Toddler construction trucks",
+"straws_and_connectors_building_set": "1,000-piece straws and connectors building set"
+}
+},
+"magna-tiles": {
+"title": "Small builders wanted",
+"picks": {
+"magna_tiles_the_original_magnetic_buildi": "Magna-Tiles Classic"
+}
+},
+"robotics-kit": {
+"title": "Build it, then bring it to life",
+"picks": {
+"ciro_stem_robot_building_kit_with_remote": "Butterfly EduFields 10-in-1 STEM Electronics Robotics Kit"
+}
+},
+"gravitrax": {
+"title": "Experience the power of gravity",
+"picks": {
+"gravitrax_starter_set": "Ravensburger GraviTrax Starter Set"
+}
+},
+"stem-links": {
+"title": "First post: useful STEM links",
+"picks": {}
+},
+"under-10s": {
+"title": "Best toys and games for 10s and under",
+"picks": {
+"thinkfun_rush_hour": "ThinkFun Rush Hour",
+"dobble": "Dobble",
+"hover_football_set": "Ancesfun hover football set with 2 goals",
+"tomy_pop_up_pirate": "TOMY Pop-Up Pirate",
+"tomy_screwball_scramble_level_2": "TOMY Screwball Scramble Level 2"
+}
+},
+"best-sellers": {
+"title": "Top 5 STEM best sellers",
+"picks": {
+"build_it_yourself_remote_control_constru": "Sillbird car robot building kit with remote control",
+"playshifu_orboot_augmented_reality_globe": "PlayShifu Orboot augmented reality globe",
+"3_in_1_creative_construction_robot": "3-in-1 STEM programmable robot building kit",
+"merge_cube": "Merge Cube",
+"addict_a_ball_maze": "Large labyrinth 3D maze cube"
+}
+},
+"under-100": {
+"title": "Top 5 under £100",
+"picks": {
+"k_nex_education_construction_set": "K'NEX Click & Construct value building set",
+"connetix_ball_run_launcher_pack": "CONNETIX Ball Run Galaxy Pack",
+"playshifu_plugo_stem_pack": "PlayShifu Plugo",
+"plus_plus_learn_to_build_space_superset": "Plus-Plus Learn to Build Space Superset",
+"kitki_three_sticks": "Montessori wooden board game"
+}
+},
+"amazon-recommends": {
+"title": "Top 5 \"Amazon recommends\"",
+"picks": {
+"shot_in_the_dark_the_ultimate_unorthodox": "Shot in the Dark",
+"orchard_toys_match_and_count": "Orchard Toys Match and Count",
+"catch_the_thief_logic_puzzle_game": "Catch the Thief puzzle book",
+"klutz_lego_gear_bots": "Klutz LEGO Chain Reactions 2: Gravity Drop",
+"galt_science_lab": "Galt Science Lab"
+}
+},
+"under-30": {
+"title": "Top 5 for £30 and under",
+"picks": {
+"galt_giant_science_lab": "Galt Giant Science Lab",
+"explorer_bug_hunting_kit": "Explorer bug-hunting kit",
+"124_piece_magnetic_building_blocks": "150-piece magnetic building blocks",
+"engino_discovering_stem_levers_linkages": "Engino Discovering STEM: Levers & Linkages",
+"cambridge_brainbox_primary_2_electronics": "Cambridge BrainBox Primary 2 electronics kit"
+}
+},
+"learning-links": {
+"title": "STEM learning: some useful links",
+"picks": {}
+},
+"snap-circuits-pro": {
+"title": "Snap Circuits Pro is a 'current' hit",
+"picks": {
+"tech_will_save_us_electro_dough_kit": "Snap Circuits Pro"
+}
+},
+"what-is-stem": {
+"title": "What is STEM learning?",
+"picks": {}
+},
+"ages-3-5": {
+"title": "Preschool and nursery (ages 3–5): STEM toys by age",
+"picks": {
+"sassy_stacks_of_circles": "Sassy Stacks of Circles",
+"melissa_doug_wooden_building_blocks": "Melissa & Doug 100 Wooden Building Blocks",
+"picassotiles_magnetic_building_tiles": "PicassoTiles 100-piece magnetic tiles",
+"brainstorm_create_crazy_bubbles": "Brainstorm Create Crazy Bubbles"
+}
+},
+"ages-6-10": {
+"title": "Primary school (ages 6–10): STEM toys by age",
+"picks": {
+"national_geographic_mega_gemstone_dig_ki": "National Geographic Mega Gemstone Dig Kit",
+"thinkfun_gravity_maze": "ThinkFun Gravity Maze",
+"national_geographic_science_magic_kit": "National Geographic Science Magic Kit",
+"clixo_explorer_pack": "Learning Resources STEM Explorers Magnetworks",
+"learning_resources_stem_explorers_pixel_": "Learning Resources STEM Explorers Pixel Art Pro",
+"aquatic_hatchies_grow_kit": "Science4you Artemias sea creatures kit",
+"einstein_box_science_kit": "Doctor Jupiter science experiments kit"
+}
+},
+"ages-11-14": {
+"title": "Secondary school (ages 11–14): STEM toys by age",
+"picks": {
+"sphero_bolt": "Sphero BOLT+",
+"national_geographic_rock_tumbler": "National Geographic rock tumbler",
+"national_geographic_spy_science_kit": "National Geographic Spy Science Kit",
+"thames_kosmos_digital_microscope": "Yamokizy 1000x handheld digital microscope",
+"chemistry_set_for_young_scientists": "Thames & Kosmos Chemistry C1000",
+"electric_motor_model": "DIY simple electric motor model"
+}
+},
+"why-stem": {
+"title": "Why parents should invest in STEM toys",
+"picks": {}
+},
+"new-for-2026": {
+"title": "New for 2026: award-winning STEM toys",
+"picks": {
+"learning_resources_stem_explorers_pixel_": "Learning Resources STEM Explorers Pixel Art Pro",
+"pixicade_mobile_game_maker": "PIXICADE Mobile Game Maker",
+"connetix_ball_run_launcher_pack": "CONNETIX Ball Run Galaxy Pack",
+"plus_plus_learn_to_build_space_superset": "Plus-Plus Learn to Build Space Superset"
+}
+}
+}

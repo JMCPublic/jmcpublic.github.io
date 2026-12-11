@@ -222,6 +222,9 @@ document.getElementById('gateF').onsubmit=async e=>{e.preventDefault();const i=d
   <h2 class="fam">eCodji <small>the daily emoji code puzzle (unlisted test) · follows “Show detail for” above</small></h2>
   <section class="card" id="ecDetail"></section>
 
+  <h2 class="fam">Stemboon <small>STEM toy reviews · article views and Amazon clicks</small></h2>
+  <section class="card" id="sbCard"></section>
+
   <h2 class="fam" data-tab="reach">Reach <small>where visitors came from, how far your links spread, and who's on the map</small></h2>
   <section class="card" data-tab="reach" id="rcWitw"><div class="h2row"><h2>Where in the World</h2><small>your LinkedIn and Facebook links, plus walk-ins by country</small></div><div id="rcWtiles" class="tiles"></div><div class="rcconts" id="rcConts"></div><svg id="rcMap" style="width:100%;height:auto;background:#f6f8ff;border-radius:14px"></svg><p class="msgnote" id="rcKey">● people who sent the form · shaded: countries with walk-ins</p><div class="rbody"><p class="msgnote">Sign in on the Messages tab to see the names.</p></div></section>
   <section class="card" data-tab="reach" id="rcWhere"><p class="msgnote">Loading…</p></section>
@@ -863,6 +866,7 @@ load();
 })();
 </script>
 <script src="/aperture/stats/helpers.js?v=7" defer></script>
+<script src="/aperture/stats/stemboon-stats.js?v=1" defer></script>
 <script>
 // Messages button turns green when something has come in since you last opened the Messages tab (16 Nov)
 (()=>{const btn=document.querySelector('.rtabs button[data-t="msgs"]');if(!btn)return;
