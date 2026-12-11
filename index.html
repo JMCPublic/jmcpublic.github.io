@@ -139,6 +139,12 @@ h2,.play,button,.btn{font-family:Nunito,Inter,system-ui,sans-serif;font-weight:8
   .game .play{margin-top:12px;padding:9px 0;font-size:15px}
 }
 @media (min-width:860px) and (max-width:1099px){.game p{display:none}.game h2{font-size:16px}}
+/* 11 Dec: eCodji launched: eleven games with eCodji pinned first: six across on wide laptops (6 + 5), four across on small laptops; same centred block, same gaps */
+@media (min-width:1100px){.games{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (min-width:860px) and (max-width:1099px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.game{position:relative}
+.newtag{position:absolute;top:10px;right:10px;background:linear-gradient(90deg,#FF9100,#DD2C00);color:#fff;font:800 11px Nunito,Inter,system-ui,sans-serif;letter-spacing:.08em;padding:4px 9px;border-radius:999px;box-shadow:0 4px 12px -4px rgba(255,90,0,.7)}
+.game .newtag{top:6px;left:6px;right:auto;font-size:10px;padding:3px 7px}@media (min-width:860px){.game .newtag{top:10px;right:10px;left:auto;font-size:11px;padding:4px 9px}}
 /* 18 Nov: keep '☕ Buy me a coffee' and the copyright line each on one line on phones */
 footer a{white-space:nowrap}
 @media (max-width:360px){footer{font-size:11.5px}}
@@ -157,6 +163,12 @@ footer a{white-space:nowrap}
   </div>
   <div class="offer" id="lgOffer" hidden></div>
   <main class="games">
+    <a class="game card" href="/ecodji/" data-k="ec">
+      <span class="newtag">NEW</span>
+      <img src="/icons/ecodji-180.png?v=1" alt="" width="58" height="58">
+      <div class="t"><h2>eCodji</h2><p>Every emoji is a letter. Crack the code to find five answers.</p><span class="status"></span></div>
+      <span class="play" data-t="play">Play</span>
+    </a>
     <a class="game card" href="/aperture/" data-best="aperture2-best-" data-streak="aperture2-streak" data-k="ap">
       <img src="/icons/aperture-180.png?v=3" alt="" width="58" height="58">
       <div class="t"><h2>Aperture</h2><p data-t="ap">An everyday object, seen through a few small viewpoints. What is it?</p><span class="status"></span></div>
@@ -214,7 +226,8 @@ footer a{white-space:nowrap}
     const h=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/432e5);
     const R=['wn','mp','rg','fc','nw','fx','cl','ns'].map(c).filter(Boolean),n=R.length;if(!n)return;
     const rot=R.map((_,i)=>R[(i+h)%n]),A=[c('ap'),c('lm')];if(h%2)A.reverse();
-    [rot[0],...A,...rot.slice(1)].forEach(x=>x&&m.appendChild(x));if(rot[0])rot[0].classList.add('top')})();</script>
+    const E=c('ec');/* eCodji pinned first (NEW) with the top border; the usual rules carry on from 2nd place */
+    [E,rot[0],...A,...rot.slice(1)].forEach(x=>x&&m.appendChild(x));(E||rot[0]).classList.add('top')})();</script>
   <script>/* home-card counter (26 Nov): which game is tapped from which position (1 = top), plus home page views, to see whether the rotation changes what people open.
      stats/home (all time), home-YYYY-MM, home-YYYY-MM-DD (UK date). Nothing about the person. Not counted for the owner's devices, Claude's test browser or off the live site. */
   (()=>{const LIVE=location.hostname==='twominute.games',ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
