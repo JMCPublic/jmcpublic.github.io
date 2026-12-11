@@ -62,6 +62,23 @@ h1 .br{display:block}
 .offer button{border-radius:999px;padding:8px 14px;font:700 13px Inter,system-ui,sans-serif;cursor:pointer}.offer .y{background:#fff;color:#212121;border:0}.offer .n{background:none;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
 /* game cards */
 .games{display:grid;gap:12px}
+.sbx{margin-top:14px}
+.sbcard{grid-column:1/-1;display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px;text-decoration:none;color:#fff;transition:transform .15s}
+.sbcard:hover,.sbcard:focus-visible{transform:translateY(-1px);outline:none}
+.sbpic,.sbtxt{border-radius:20px;border:2px solid transparent;transition:border-color .15s}
+.sbcard:hover .sbpic,.sbcard:hover .sbtxt,.sbcard:focus-visible .sbpic,.sbcard:focus-visible .sbtxt{border-color:#fff}
+.sbpic{position:relative;background:#FFC83D;display:flex;align-items:center;justify-content:center;padding:8px}
+.loz{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#2B50E0;color:#fff;font-weight:700;font-size:11px;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.sbpic svg{width:100%;max-width:120px;height:auto;margin-bottom:14px}
+.sbtxt{background:#2B50E0;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k r" "n r" "p r";align-items:center;column-gap:10px}
+.sbtxt .kind{grid-area:k;justify-self:start;white-space:nowrap;background:#FFC83D;color:#241a00;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px}
+.sbtxt b{grid-area:n;font-size:17px;line-height:1.2;margin-top:3px}
+.sbtxt .sbp{grid-area:p;font-size:12.5px;line-height:1.3;color:#e6ebff}
+.sbtxt .read{grid-area:r;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;background:#fff;color:#2B50E0;white-space:nowrap}
+@media (min-width:860px){.sbcard{grid-column:span 2;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+ .sbpic{padding:14px 14px 30px}.loz{font-size:13px;padding:3px 12px;bottom:12px}.sbtxt{grid-template-columns:minmax(0,1fr);grid-template-areas:"k" "n" "p" "r";text-align:center;justify-items:center;align-content:center;row-gap:4px;padding:16px 12px}
+ .sbtxt .kind{justify-self:center}.sbtxt .read{margin-top:8px;align-self:end}}
+@media (prefers-reduced-motion:reduce){.sbcard,.sbpic,.sbtxt{transition:none}}
 .game{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--cardline);border-radius:20px;padding:12px;transition:border-color .15s,transform .15s}
 .game:hover,.game:focus-visible{border-color:#5a4a40;transform:translateY(-1px);outline:none}
 .game img{width:58px;height:58px;border-radius:14px;flex:none}
@@ -220,6 +237,10 @@ footer a{white-space:nowrap}
       <span class="play" data-t="play">Play</span>
     </a>
   </main>
+  <!-- Stemboon (11 Dec 2026): reviews, not a game. Its own row under the games, in Stemboon's colours: one card in two halves, picture and words -->
+  <section class="games sbx" aria-label="Also from Two Minute Games"><a class="sbcard" href="/stemboon/" title="Stemboon: honest reviews of STEM toys, science kits, learning games and books for children, from toddlers to teens. Not a game: a guide for parents.">
+    <span class="sbpic"><span class="loz">Stemboon</span><svg viewBox="40 0 80 92" aria-hidden="true"><ellipse cx="80" cy="88" rx="26" ry="4" fill="#000" opacity=".14"/><rect x="58" y="34" width="44" height="38" rx="6" fill="#2B50E0"/><rect x="58" y="34" width="44" height="8" fill="#fff" opacity=".2"/><rect x="64" y="14" width="32" height="22" rx="6" fill="#E8662B"/><circle cx="74" cy="25" r="4" fill="#fff"/><circle cx="86" cy="25" r="4" fill="#fff"/><line x1="80" y1="14" x2="80" y2="6" stroke="#141a3a" stroke-width="2"/><circle cx="80" cy="5" r="3" fill="#141a3a"/><rect x="66" y="46" width="28" height="14" fill="#FFC83D" stroke="#141a3a"/><rect x="62" y="72" width="12" height="14" fill="#141a3a"/><rect x="86" y="72" width="12" height="14" fill="#141a3a"/></svg></span>
+    <span class="sbtxt"><span class="kind">Reviews · not a game</span><b>Stemboon</b><span class="sbp">STEM toy and book reviews, toddler to teen.</span><span class="read">Read</span></span></a></section>
   <script>/* card order (26 Nov, Jonathan): Aperture and Landmarks always 2nd and 3rd (they swap places each half day);
      the other games rotate every half day (midnight and noon, local time): the first card moves to the end and the rest move up */
   (()=>{const m=document.querySelector('main.games');if(!m)return;const c=k=>m.querySelector('.card[data-k="'+k+'"]');
