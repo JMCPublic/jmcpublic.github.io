@@ -42,8 +42,8 @@ for back in range(1, 2):                           # only the latest day, so a m
     lv = [(k, name) for k, name in LEVELS if (k, n) in have]
     if not lv: continue
     nice = f"{day:%A} {day.day} {day:%B}"
-    tries = buttons([cell(f'{SITE}/ecodji/?n={n}&l={k}', name, False) for k, name in lv])
-    answers = ' · '.join(f'<a href="{SITE}/ecodji/?n={n}&l={k}&reveal=1" style="color:#2557b8">{name}</a>' for k, name in lv)
+    tries = buttons([cell(f'{SITE}/ecodji/?n={n}&l={k}&from=email', name, False) for k, name in lv])
+    answers = ' · '.join(f'<a href="{SITE}/ecodji/?n={n}&l={k}&reveal=1&from=email" style="color:#2557b8">{name}</a>' for k, name in lv)
     nxt = n + 1
     body = f'''<div style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#111111;text-align:center;line-height:1.5">
 <p style="font-size:18px;margin:0 0 6px"><b>Yesterday's eCodji, No. {n}</b><br><span style="color:#777777;font-size:14px">{nice}</span></p>
@@ -52,7 +52,7 @@ for back in range(1, 2):                           # only the latest day, so a m
 <p style="margin:0 0 22px;font-size:14px;color:#777777">Still stuck? Show me the answers: {answers}</p>
 <hr style="border:0;border-top:1px solid #111111;margin:0 0 18px">
 <p style="margin:0 0 10px"><b>Feed your eCodji brain.</b><br>Today's puzzle, No. {nxt}, is ready: Easy, Hard and Fiendish.</p>
-<div style="margin:0">{buttons([cell(f"{SITE}/ecodji/", "Play today's eCodji", True)])}</div>
+<div style="margin:0">{buttons([cell(f"{SITE}/ecodji/?from=email", "Play today's eCodji", True)])}</div>
 </div>'''
     pub = dt.datetime.combine(day + dt.timedelta(days=1), dt.time(0, 5), UK)
     items.append(f'''  <item>
