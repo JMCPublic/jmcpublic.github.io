@@ -35,7 +35,7 @@ def buttons(cells):
             + gap.join(cells) + '</tr></table>')
 
 items = []
-for back in range(1, 8):                           # yesterday and the six days before
+for back in range(1, 2):                           # only the latest day, so a missed run never sends two puzzles at once
     n = today_n - back
     if n < 1: break
     day = START + dt.timedelta(days=n - 1)
