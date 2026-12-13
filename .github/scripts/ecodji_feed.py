@@ -18,11 +18,11 @@ page = (ROOT / f'ecodji/{version}/index.html').read_text()
 puzzles = json.loads(re.search(r'const PUZZLES = (\[.*?\]);\s', page, re.S).group(1))
 have = {(p['lvl'], p['n']) for p in puzzles}
 
-# Build ahead: from 10:00 UK the feed already holds the item for tomorrow's 07:00 email (dated 00:05 tomorrow),
-# because GitHub's scheduled runs can start many hours late (often 07:00-15:00 for night slots). Any run between
-# 10:00 and 07:00 next morning is enough. Brevo only sends at 07:00, so nothing goes out early; the 3-hour gap
-# after 07:00 leaves room for a late Brevo send to still see today's item.
-today = (dt.datetime.now(UK) + dt.timedelta(hours=14)).date()
+# Build ahead: from 13:00 UK the feed already holds the item for tomorrow's email (dated 00:05 tomorrow),
+# because GitHub's scheduled runs can start many hours late. Brevo sends at 10:00 UK (it arrived 10:11 on 11 Dec),
+# so the 3-hour gap keeps today's item in place until well after Brevo has read it. Any run from 13:00 to 10:00
+# next morning is enough; the item's 00:05 date means nothing goes out early.
+today = (dt.datetime.now(UK) + dt.timedelta(hours=11)).date()
 today_n = (today - START).days + 1
 
 def cell(href, text, dark):
