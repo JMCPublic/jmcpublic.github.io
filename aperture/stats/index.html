@@ -645,7 +645,7 @@ function openCont(k){const D=mapData(),[n,vb]=CONT[k];let ov=document.getElement
   const rows=D.all.filter(c=>inBox(c,vb)).map(c=>[c,D.games[c]||0,D.walk[c]||0,D.links[c]||0,D.pins[c]||0]).sort((a,b)=>(b[1]+b[2]+b[3]+b[4])-(a[1]+a[2]+a[3]+a[4])||cn(a[0]).localeCompare(cn(b[0])));
   const d=x=>x||'–';
   ov.querySelector('.rclist').innerHTML=rows.length?`<table class="rt"><tr><th>Country</th><th class="n">Game visits</th><th class="n">Walk-ins</th><th class="n">Through your links</th><th class="n">Sent the form</th></tr>${rows.map(r=>`<tr><td>${flag(r[0])} ${esc(r[0]==='GB'?'UK':cn(r[0]))}</td><td class="n">${d(r[1])}</td><td class="n">${d(r[2])}</td><td class="n">${d(r[3])}</td><td class="n">${d(r[4])}</td></tr>`).join('')}</table><p class="msgnote">${period==='month'?'This month':'All time'} · game visits are from Aperture, Landmarks and Natural Wonders; “through your links” shows once you're signed in.</p>`:`<p class="msgnote">No visitors from ${esc(n)} yet.</p>`;
-  if(k==='namerica'){(async()=>{await drawCityDots(null,z);usPanel(ov.querySelector('.rclist'),z);caPanel(ov.querySelector('.rclist'),z)})()}
+  if(k==='namerica'){(async()=>{await drawCityDots(null,z);usPanel(ov.querySelector('.rclist'),z)})()}
   ov.hidden=false}
 async function drawWitw(){const w=map(cur().witw);const t=k=>{const f=map(w[k]);return [num(f.shown),num(f.sent),num(f.closed)]};const li=t('li'),fb=t('fb');
   if(!WM)WM=await fetch('/shared/wmap.json').then(r=>r.json()).catch(()=>null);
@@ -704,7 +704,7 @@ let OKG=[],DOTGEN=new WeakMap();async function drawCityDots(ok,svgEl){if(ok)OKG=
   const gen=(DOTGEN.get(svg)||0)+1;DOTGEN.set(svg,gen); /* only the latest redraw puts dots down (two redraws at once doubled them) */
   const pts={},US={};for(const e of ok){const xy=await cityXY(e.country,e.town);let x,y,lab;if(xy){[x,y,lab]=xy;if(xy[3]){const S=US[xy[3]]=US[xy[3]]||{n:0,first:Infinity,towns:{}};S.n++;S.first=Math.min(S.first,Date.parse(e.at)||Infinity);S.towns[lab]=(S.towns[lab]||0)+1}}else{const p=WM.cen[WM.a2[e.country]];if(!p)continue;[x,y]=p;lab=e.town?'a town not in the list':'(no city given)'}
     const k=x+','+y;(pts[k]=pts[k]||{x,y,n:0,lab,c:e.country}).n++}
-  if(DOTGEN.get(svg)!==gen)return;svg.querySelectorAll('.rcpl').forEach(x=>x.remove());USD=US;await usLayer(svg,US);await caLayer(svg);if(DOTGEN.get(svg)!==gen)return;
+  if(DOTGEN.get(svg)!==gen)return;svg.querySelectorAll('.rcpl').forEach(x=>x.remove());USD=US;await usLayer(svg,US);if(DOTGEN.get(svg)!==gen)return;
   const ns='http://www.w3.org/2000/svg';Object.values(pts).forEach(p=>{const g=document.createElementNS(ns,'g');g.setAttribute('class','rcpl');g.setAttribute('data-tip',`${esc(p.lab)} · ${esc(cn(p.c))} · ${p.n} player${p.n===1?'':'s'} said so`);
     const c=document.createElementNS(ns,'circle');c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('r',String(Math.min(9,3.2+p.n*.8)));c.setAttribute('fill','#FF9100');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','1.2');g.appendChild(c);svg.appendChild(g)});
   if(svgEl)return;const key=document.getElementById('rcKey');if(key&&Object.keys(pts).length&&!/players said/.test(key.innerHTML))key.innerHTML+=' · <span style="color:#FF9100">●</span> players said they play here'}
@@ -740,39 +740,6 @@ function usPanel(box,svg){const rows=Object.entries(USD).sort((a,b)=>b[1].n-a[1]
   const d=document.createElement('div');d.innerHTML=html;box.prepend(d);
   const lite=(sts,on)=>sts.split(' ').forEach(st=>svg.querySelectorAll(`.uss path[data-st="${st}"]`).forEach(p=>{if(on){p.dataset.op=p.getAttribute('fill-opacity');p.setAttribute('fill-opacity','.7')}else if(p.dataset.op!=null)p.setAttribute('fill-opacity',p.dataset.op)}));
   d.querySelectorAll('[data-st]').forEach(el=>{el.onmouseenter=()=>lite(el.dataset.st,true);el.onmouseleave=()=>lite(el.dataset.st,false)})}
-/* Canadian provinces (13 Dec): outlines over Canada, lit from Canadian visitors' time zones (kept with the US ones under ustz; the names never clash).
-   A zone that only one province uses lights that province: bright for 24 hours after its first ever visit, then a glow for 24 hours after each visit.
-   Shared zones (Halifax: Nova Scotia and PEI; Toronto: Ontario and Quebec; Edmonton: Alberta and the Northwest Territories) glow faintly across both.
-   Any province ever visited keeps a pale tint. Counting started 13 Dec. */
-let CAP=null;
-const CAB={A:['Atlantic time (Halifax)','NS PE'],E:['Eastern time (Toronto)','ON QC'],M:['Mountain time (Edmonton)','AB NT']};
-function zoneProv(z){const m=String(z).replace(/^America_/,'');
-  if(/^(St_Johns|Goose_Bay)$/.test(m))return 'NL';if(m==='Moncton')return 'NB';if(m==='Glace_Bay')return 'NS';if(m==='Blanc_Sablon')return 'QC';
-  if(/^(Iqaluit|Pangnirtung|Rankin_Inlet|Resolute|Cambridge_Bay)$/.test(m))return 'NU';if(/^(Atikokan|Rainy_River|Nipigon|Thunder_Bay)$/.test(m))return 'ON';
-  if(m==='Winnipeg')return 'MB';if(/^(Regina|Swift_Current)$/.test(m))return 'SK';if(/^(Yellowknife|Inuvik)$/.test(m))return 'NT';
-  if(/^(Vancouver|Dawson_Creek|Fort_Nelson|Creston)$/.test(m))return 'BC';if(/^(Whitehorse|Dawson)$/.test(m))return 'YT';if(m==='Montreal')return 'QC';return ''}
-function zoneBandCA(z){const m=String(z).replace(/^America_/,'');if(m==='Halifax')return 'A';if(m==='Toronto')return 'E';if(m==='Edmonton')return 'M';return ''}
-function caTZ(){const out={pr:{},band:{}};Object.entries(map((docs.all||{}).ustz)).forEach(([z,v])=>{const f=map(v),n=num(f.n),first=num(f.first)||Infinity,last=num(f.last)||0;if(!n)return;
-    const pr=zoneProv(z),bd=zoneBandCA(z),add=(o,k)=>{const S=o[k]=o[k]||{n:0,first:Infinity,last:0};S.n+=n;S.first=Math.min(S.first,first);S.last=Math.max(S.last,last)};
-    if(pr)add(out.pr,pr);if(bd)add(out.band,bd)});return out}
-async function caLayer(svg){if(!CAP)CAP=await fetch('/shared/caprov.json').then(r=>r.json()).catch(()=>({}));svg.querySelectorAll('.cap').forEach(x=>x.remove());
-  const ns='http://www.w3.org/2000/svg',g=document.createElementNS(ns,'g');g.setAttribute('class','cap');const now=Date.now(),D=864e5,TZ=caTZ();
-  const inBand={};Object.entries(CAB).forEach(([k,[,l]])=>l.split(' ').forEach(pr=>(inBand[pr]=inBand[pr]||[]).push(k)));
-  Object.entries(CAP).forEach(([pr,o])=>{const p=document.createElementNS(ns,'path');p.setAttribute('d',o.d);p.setAttribute('data-pr',pr);
-    const T=TZ.pr[pr],bands=(inBand[pr]||[]).map(k=>TZ.band[k]).filter(Boolean);let op=0;
-    if(T){if(now-T.first<D)op=Math.max(op,(1-(now-T.first)/D)*.85);if(now-T.last<D)op=Math.max(op,(1-(now-T.last)/D)*.6);op=Math.max(op,.15)}
-    bands.forEach(B=>{if(now-B.last<D)op=Math.max(op,(1-(now-B.last)/D)*.3);op=Math.max(op,.1)});
-    p.setAttribute('fill','#FF9100');p.setAttribute('fill-opacity',op.toFixed(2));p.setAttribute('stroke','#fff');p.setAttribute('stroke-width','.35');
-    const bits=[];if(T)bits.push(T.n+' visit'+(T.n===1?'':'s')+' · latest '+ago(T.last));bands.forEach(B=>bits.push('time zone shared with a neighbour: '+B.n+' visit'+(B.n===1?'':'s')));
-    p.setAttribute('data-tip',`${esc(o.n)}${bits.length?' · '+bits.join(' · '):' · no visits yet'}`);g.appendChild(p)});
-  const first=svg.querySelector('.rcpl');first?svg.insertBefore(g,first):svg.appendChild(g)}
-function caPanel(box,svg){const TZ=caTZ(),prs=Object.entries(TZ.pr).sort((a,b)=>b[1].last-a[1].last),bds=Object.entries(TZ.band).sort((a,b)=>b[1].last-a[1].last),N=CAP||{};
-  const html=`<h3 class="sub3" style="margin-top:4px">Canadian provinces <span class="msgnote" style="font-weight:400">(from time zones, counted from 13 Dec)</span></h3>
-  ${prs.length||bds.length?`<table class="rt uspan"><tr><th>Province or time zone</th><th class="n">Visits</th><th>Latest</th></tr>${prs.map(([pr,T])=>`<tr data-pr="${pr}"><td>${esc((N[pr]||{}).n||pr)}</td><td class="n">${T.n}</td><td>${ago(T.last)}</td></tr>`).join('')}${bds.map(([k,B])=>`<tr data-pr="${CAB[k][1]}"><td>${CAB[k][0]}: ${CAB[k][1].split(' ').map(x=>esc((N[x]||{}).n||x)).join(' or ')}</td><td class="n">${B.n}</td><td>${ago(B.last)}</td></tr>`).join('')}</table>`:'<p class="msgnote">No Canadian time-zone visits counted yet. Counting started on 13 Dec, so visits before then only show as Canada.</p>'}
-  <p class="msgnote">A province glows orange for 24 hours after a visit from a time zone only it uses. Halifax time is shared by Nova Scotia and PEI, Toronto time by Ontario and Quebec, Edmonton time by Alberta and the Northwest Territories, so those glow faintly together. Provinces ever visited keep a pale tint.</p>`;
-  const d=document.createElement('div');d.innerHTML=html;box.prepend(d);
-  const lite=(prs,on)=>prs.split(' ').forEach(pr=>svg.querySelectorAll(`.cap path[data-pr="${pr}"]`).forEach(p=>{if(on){p.dataset.op=p.getAttribute('fill-opacity');p.setAttribute('fill-opacity','.7')}else if(p.dataset.op!=null)p.setAttribute('fill-opacity',p.dataset.op)}));
-  d.querySelectorAll('[data-pr]').forEach(el=>{el.onmouseenter=()=>lite(el.dataset.pr,true);el.onmouseleave=()=>lite(el.dataset.pr,false)})}
 /* when people play: UK time (each game's counts) or the players' own local time (from 22 Nov), and favourite local time by country */
 let TMODE='local';
 function drawTimes(){const el=document.getElementById('rcTimes');if(!el)return;const lt=map(cur().lt),lc=map(cur().lc),uk=UKH[period]||{};
