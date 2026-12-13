@@ -726,7 +726,8 @@ async function usLayer(svg,US){if(!USS)USS=await fetch('/shared/usstates.json').
   Object.entries(USS).forEach(([st,o])=>{STN[st]=o.n;const p=document.createElementNS(ns,'path');p.setAttribute('d',o.d);p.setAttribute('data-st',st);
     const S=US[st],T=TZ.st[st],first=Math.min(S?S.first:Infinity,T?T.first:Infinity),age=now-first;let op=isFinite(first)&&age<D?Math.max(0,1-age/D)*.85:0;
     const lastSeen=Math.max(T?T.last:0,...(inBand[st]||[]).map(k=>TZ.band[k]?TZ.band[k].last:0));if(lastSeen&&now-lastSeen<D)op=Math.max(op,(1-(now-lastSeen)/D)*.25);
-    p.setAttribute('fill','#FF9100');p.setAttribute('fill-opacity',op.toFixed(2));p.setAttribute('stroke','#fff');p.setAttribute('stroke-width','.35');
+    /* 13 Dec (Jonathan: grey, not orange): a lit state is solid orange, strong when fresh, paler as it fades, never see-through over the blue */
+    if(op>0){const t=Math.min(1,op/.85),mix=(x,y)=>Math.round(x+(y-x)*(.35+.65*t)),c=[mix(255,255),mix(224,145),mix(178,0)];p.setAttribute('fill',`rgb(${c})`);p.setAttribute('fill-opacity','1')}else{p.setAttribute('fill','#FF9100');p.setAttribute('fill-opacity','0')}p.setAttribute('stroke','#fff');p.setAttribute('stroke-width','.35');
     const bits=[];if(S)bits.push(S.n+' player'+(S.n===1?'':'s')+' said so');if(T)bits.push(T.n+' visit'+(T.n===1?'':'s')+' (time zone)');
     p.setAttribute('data-tip',`${esc(o.n)}${bits.length?' · '+bits.join(' · '):''}`);g.appendChild(p)});
   const first=svg.querySelector('.rcpl');first?svg.insertBefore(g,first):svg.appendChild(g)}
@@ -738,7 +739,7 @@ function usPanel(box,svg){const rows=Object.entries(USD).sort((a,b)=>b[1].n-a[1]
   ${srows.length?`<p class="msgnote">States the time zone proves: ${srows.map(([st,T])=>`<span data-st="${st}" style="cursor:default">${esc(STN[st]||st)} (${T.n})</span>`).join(', ')}.</p>`:''}`:'<p class="msgnote">No US time-zone visits counted yet (counting started 22 Nov).</p>'}
   <p class="msgnote">Point at a state, town or time zone to light it up. A state glows orange for 24 hours after its first player answers, or its first visit from a time zone that only that state uses (Arizona, Hawaii, Alaska, Michigan, Indiana, Kentucky, Idaho, North Dakota, Puerto Rico). Other visits give a faint glow across their time zone for 24 hours.</p>`;
   const d=document.createElement('div');d.innerHTML=html;box.prepend(d);
-  const lite=(sts,on)=>sts.split(' ').forEach(st=>svg.querySelectorAll(`.uss path[data-st="${st}"]`).forEach(p=>{if(on){p.dataset.op=p.getAttribute('fill-opacity');p.setAttribute('fill-opacity','.7')}else if(p.dataset.op!=null)p.setAttribute('fill-opacity',p.dataset.op)}));
+  const lite=(sts,on)=>sts.split(' ').forEach(st=>svg.querySelectorAll(`.uss path[data-st="${st}"]`).forEach(p=>{if(on){p.dataset.op=p.getAttribute('fill-opacity');p.dataset.fc=p.getAttribute('fill');p.setAttribute('fill','#FF9100');p.setAttribute('fill-opacity','1')}else if(p.dataset.op!=null){p.setAttribute('fill-opacity',p.dataset.op);p.setAttribute('fill',p.dataset.fc)}}));
   d.querySelectorAll('[data-st]').forEach(el=>{el.onmouseenter=()=>lite(el.dataset.st,true);el.onmouseleave=()=>lite(el.dataset.st,false)})}
 /* when people play: UK time (each game's counts) or the players' own local time (from 22 Nov), and favourite local time by country */
 let TMODE='local';
