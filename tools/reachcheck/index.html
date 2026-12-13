@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Reach check</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:760px;margin:20px auto;padding:0 14px;color:#16181d}h1{font-size:22px}table{border-collapse:collapse;width:100%;margin:8px 0 18px}td,th{border-bottom:1px solid #e4e7ec;padding:5px 8px;text-align:left}td.n{text-align:right}.bad{color:#c0392b;font-weight:700}.ok{color:#13804b;font-weight:700}pre{white-space:pre-wrap;background:#f4f5f7;padding:10px;border-radius:8px;font-size:13px}</style></head>
+<body><h1>Reach check (13 Dec)</h1><p>Reads your stats records and tries the exact save a new walk-in from Canada makes, adding <b>zero</b>, so no numbers change. Send Claude a screenshot of everything below.</p><div id="out">Checking…</div>
+<script>
+(async()=>{const P='aperture-c0961',K='AIzaSyCLMslnXssvPk7S7l_0MuajudNtHRK-VAI',B=`https://firestore.googleapis.com/v1/projects/${P}/databases/(default)/documents/stats/`;
+const LIM={lt:24,lc:250,ustz:60,src:80,walkc:250,witw:4,langs:20,walk:150,rate:60,dev:150,sb:500};
+const out=document.getElementById('out');let h='';
+const m=new Date(),MONTH=m.getFullYear()+'-'+String(m.getMonth()+1).padStart(2,'0');
+const count=v=>{let n=0;const go=x=>{n++;const f=x&&x.mapValue&&x.mapValue.fields;if(f)Object.values(f).forEach(go)};go(v);return n};
+for(const id of ['reach','reach-'+MONTH]){
+  const r=await fetch(B+id+'?key='+K);const j=await r.json().catch(()=>({}));const f=j.fields||{};const size=JSON.stringify(j).length;
+  h+=`<h2>${id}</h2><p>Read: ${r.status} · roughly ${(size/1024).toFixed(0)} KB · about ${count({mapValue:{fields:f}})} fields in all (Firestore allows 1,024 KB and about 40,000 indexed fields)</p><table><tr><th>Part</th><th class="n">Entries</th><th class="n">Rules allow</th><th></th></tr>`;
+  Object.keys({...LIM,...f}).forEach(k=>{const n=f[k]&&f[k].mapValue?Object.keys(f[k].mapValue.fields||{}).length:(f[k]?'value':0);const lim=LIM[k];const bad=lim==null?'not allowed by the rules!':(n>=lim?'FULL':'');
+    h+=`<tr><td>${k}</td><td class="n">${n}</td><td class="n">${lim??'–'}</td><td class="${bad?'bad':'ok'}">${bad||'ok'}</td></tr>`});
+  h+='</table>';
+  const wc=f.walkc&&f.walkc.mapValue?Object.entries(f.walkc.mapValue.fields||{}).map(([c,v])=>c+' '+(v.integerValue||0)).join(', '):'none';h+=`<p>Walk-ins saved: ${wc}</p>`;
+  const body={writes:[{transform:{document:`projects/${P}/databases/(default)/documents/stats/${id}`,fieldTransforms:[{fieldPath:'src.walkin.visits',increment:{integerValue:'0'}},{fieldPath:'walkc.CA',increment:{integerValue:'0'}}]}}]};
+  const w=await fetch(`https://firestore.googleapis.com/v1/projects/${P}/databases/(default)/documents:commit?key=${K}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const t=await w.text();h+=`<p>Test save (adds 0 to Canada's walk-ins): <span class="${w.ok?'ok':'bad'}">${w.ok?'ACCEPTED':'REFUSED ('+w.status+')'}</span></p>${w.ok?'':'<pre>'+t.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])).slice(0,800)+'</pre>'}`;
+  out.innerHTML=h}
+const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;const tzj=await fetch('/shared/tz.json').then(r=>r.json()).catch(()=>({}));
+h+=`<h2>Country lookup</h2><p>Toronto → ${tzj['America/Toronto']||'(missing!)'} · Vancouver → ${tzj['America/Vancouver']||'(missing!)'} · Montreal → ${tzj['America/Montreal']||'(missing!)'} · your phone: ${tz} → ${tzj[tz]||'(missing)'}</p>`;out.innerHTML=h})();
+</script></body></html>
