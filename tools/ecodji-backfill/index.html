@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>eCodji: fill in Players by country</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:720px;margin:20px auto;padding:0 14px;color:#16181d}h1{font-size:22px}table{border-collapse:collapse;width:100%;margin:8px 0 14px}td,th{border-bottom:1px solid #e4e7ec;padding:5px 8px;text-align:left}td.n,th.n{text-align:right}button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 20px;background:#16181d;color:#fff;cursor:pointer}button:disabled{opacity:.4;cursor:default}.ok{color:#13804b;font-weight:700}.bad{color:#c0392b;font-weight:700}.note{color:#667085;font-size:13px}</style></head>
+<body><h1>eCodji: fill in December's Players by country</h1>
+<p>Reads every eCodji leaderboard since No. 1 (7 Dec) and counts, for each day, every different name and country on that day's boards (once a day, however many levels they did). CAMBO007 is left out. These are players who saved a time, so it's a minimum.</p>
+<div id="out">Reading the boards…</div>
+<script>
+(async()=>{const FB='https://firestore.googleapis.com/v1/projects/aperture-c0961/databases/(default)/documents',K='AIzaSyCLMslnXssvPk7S7l_0MuajudNtHRK-VAI';
+const out=document.getElementById('out');
+const ukToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date());
+const utc=iso=>Date.UTC(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10));const TODAYN=Math.round((utc(ukToday())-utc('2026-12-07'))/864e5)+1;
+const MONTH=ukToday().slice(0,7);
+const sv=f=>f&&(f.stringValue??f.integerValue);
+const cn=c=>{try{return new Intl.DisplayNames(['en'],{type:'region'}).of(c)}catch(e){return c}},flag=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)));
+const per={};let days=0,entries=0;
+for(let n=1;n<=TODAYN;n++){const seen=new Set();
+  for(const l of ['easy','hard','fiendish']){
+    const r=await fetch(`${FB}/ecodji_scores/${n}-${l}:runQuery?key=${K}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'entries'}],limit:500}})});
+    const j=await r.json().catch(()=>[]);(Array.isArray(j)?j:[]).forEach(x=>{const f=x.document&&x.document.fields;if(!f)return;entries++;const name=sv(f.name),cc=sv(f.cc);if(!name||!/^[A-Z]{2}$/.test(cc||'')||name==='CAMBO007')return;seen.add(name+'|'+cc)})}
+  if(seen.size)days++;seen.forEach(k=>{const cc=k.split('|')[1];per[cc]=(per[cc]||0)+1})}
+const rows=Object.entries(per).sort((a,b)=>b[1]-a[1]),total=rows.reduce((t,[,v])=>t+v,0);
+let h=`<p>${entries} leaderboard entries over ${TODAYN} puzzles (No. 1 to No. ${TODAYN}).</p><table><tr><th>Country</th><th class="n">Player-days</th></tr>${rows.map(([c,v])=>`<tr><td>${flag(c)} ${cn(c)}</td><td class="n">${v}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="n"><b>${total}</b></td></tr></table>`;
+const doc=await fetch(`${FB}/stats/wonders-${MONTH}?key=${K}`).then(r=>r.json()).catch(()=>({}));const ec=((doc.fields||{}).ec||{}).mapValue;const done=ec&&ec.fields&&ec.fields.bf_1;
+h+=done?`<p class="ok">Already added to ${MONTH} earlier, so nothing more to do.</p>`:`<p><button id="go"${total?'':' disabled'}>Add these to December's chart</button></p><p class="note">Adds each country's number as players and as solvers, once. Needs the new rules (v14) published first.</p><div id="res"></div>`;
+out.innerHTML=h;
+const go=document.getElementById('go');if(go)go.onclick=async()=>{go.disabled=true;go.textContent='Adding…';
+  const ft=[];rows.forEach(([c,v])=>{ft.push({fieldPath:`ec.cp_${c}`,increment:{integerValue:String(v)}},{fieldPath:`ec.cs_${c}`,increment:{integerValue:String(v)}})});ft.push({fieldPath:'ec.bf_1',increment:{integerValue:'1'}});
+  const res=document.getElementById('res');let ok=true,msg='';
+  for(const id of ['wonders-'+MONTH,'wonders']){const r=await fetch(`${FB}:commit?key=${K}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({writes:[{transform:{document:`projects/aperture-c0961/databases/(default)/documents/stats/${id}`,fieldTransforms:ft}}]})});
+    if(!r.ok){ok=false;msg+=`${id}: refused (${r.status}) ${(await r.text()).slice(0,300)}\n`}}
+  res.innerHTML=ok?`<p class="ok">Done. Open eCodji and the Players by country box should now show these countries.</p>`:`<p class="bad">Refused. Are the v14 rules published?</p><pre>${msg.replace(/[<>&]/g,'')}</pre>`;go.textContent=ok?'Added':'Try again';if(!ok)go.disabled=false}
+})();
+</script></body></html>
