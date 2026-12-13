@@ -685,8 +685,8 @@ const TODAYN = dayNum(ukToday());
 // Visits and finished games are counted by the shared counter. Never in Claude's test browser, off the live site, or on the shadow site.
 const FB = 'https://firestore.googleapis.com/v1/projects/aperture-c0961/databases/(default)/documents', FBK = 'AIzaSyCLMslnXssvPk7S7l_0MuajudNtHRK-VAI';
 const LIVE = location.protocol === 'https:' && /twominute\.games$/.test(location.hostname) && !/^\/shadow\//.test(location.pathname) && !/\bClaude\//.test(navigator.userAgent);
-function fbInc(doc, fields) { if (!LIVE) return; try { fetch(FB + ':commit?key=' + FBK, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ writes: [{ transform: { document: 'projects/aperture-c0961/databases/(default)/documents/stats/' + doc, fieldTransforms: Object.keys(fields).map(f => ({ fieldPath: f, increment: { integerValue: '1' } })) } }] }) }).catch(() => {}); } catch (e) {} }
+function fbInc(doc, fields) { if (!LIVE) return; /* 13 Dec: if a browser refuses keepalive, send it again without */ const o = { method: 'POST', headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ writes: [{ transform: { document: 'projects/aperture-c0961/databases/(default)/documents/stats/' + doc, fieldTransforms: Object.keys(fields).map(f => ({ fieldPath: f, increment: { integerValue: '1' } })) } }] }) }; try { fetch(FB + ':commit?key=' + FBK, { ...o, keepalive: true }).catch(() => fetch(FB + ':commit?key=' + FBK, o)).catch(() => {}); } catch (e) {} }
 function ec(...keys) { const f = {}; keys.forEach(k => f['ec.' + k] = 1); const d = ukToday(); fbInc('wonders', f); fbInc('wonders-' + d.slice(0, 7), f); fbInc('wonders-' + d, f); }
 function ecOnce(flag, ...keys) { if (ls('ec-r-' + flag)) return; ls('ec-r-' + flag, '1'); ec(...keys); }   // once per puzzle per browser
 // ---- leaderboard (8 Dec 2026): today's puzzles only; initials + country, remembered in the browser
