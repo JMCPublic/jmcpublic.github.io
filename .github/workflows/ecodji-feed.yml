@@ -1,8 +1,13 @@
 name: eCodji daily feed
 on:
   schedule:
-    # Several tries each evening and night: GitHub often starts scheduled runs late (10 Dec: due 00:07, ran 11:14).
-    # From 18:00 UK the script builds the item for the next 07:00 email, so any one of these is enough.
+    # Many tries a day: GitHub often starts scheduled runs hours late or drops them (10 Dec: due 00:07, ran 11:14).
+    # From 10:00 UK the script builds the item for the next 07:00 email, so any one run from 10:00 to 07:00 is enough.
+    # Times are UTC (= UK in winter, one hour behind in summer); odd minutes avoid GitHub's busy :00.
+    - cron: '23 10 * * *'
+    - cron: '23 12 * * *'
+    - cron: '23 14 * * *'
+    - cron: '23 16 * * *'
     - cron: '17 18 * * *'
     - cron: '17 20 * * *'
     - cron: '17 22 * * *'
