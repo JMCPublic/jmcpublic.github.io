@@ -1230,7 +1230,7 @@ const SIGNUP_URL = 'https://01264633.sibforms.com/serve/MUIFABAxKTdQ1OFZlBtDsv2H
 let signupJust = false;
 function drawSignup(show) {
   const box = $('signup'); if (!box) return;
-  if (signupJust) { box.hidden = !show; return; }   // the thank-you shows on finished levels only
+  if (signupJust) { box.hidden = !(show && signupJust === lvl + '-' + n); return; }   // the thank-you shows only on the level where they signed up
   if (!show || ls('ec-sub')) { box.hidden = true; box.innerHTML = ''; return; }
   if (!box.hidden && box.innerHTML) return;      // already showing: keep what they typed
   box.className = 'signup'; box.hidden = false;
@@ -1246,7 +1246,7 @@ function drawSignup(show) {
     $('sub').disabled = true; m.className = 'msg'; m.textContent = 'Signing you up…';
     const body = new URLSearchParams({ EMAIL: e, email_address_check: '', locale: 'en' });
     fetch(SIGNUP_URL, { method: 'POST', mode: 'no-cors', body }).then(() => {
-      ls('ec-sub', '1'); signupJust = true; ec('su_ok');
+      ls('ec-sub', '1'); signupJust = lvl + '-' + n; ec('su_ok');
       box.className = 'signup ok'; box.innerHTML = `<h3>You're on the list \u2713</h3><p class="sub">Your first eCodji email arrives tomorrow at 10:00 (UK). It comes from eCodji Team, hello@ecodji.com, so check your spam folder if it doesn't appear.</p>`;
     }).catch(() => { $('sub').disabled = false; m.className = 'msg bad'; m.textContent = "That didn't go through. Please check your connection and try again."; });
   };
