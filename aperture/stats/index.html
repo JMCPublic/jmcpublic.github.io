@@ -459,6 +459,8 @@ function ecDetail(p){const f=p.get('wonders'),x=f.ec||{},g=k=>x[k]||0,el=documen
       <div class="num"><b>${fmt(N[2])}</b><span>Solved all 3 in a day</span></div>
       <div class="num"><b>${fmt(g('af_off'))}</b><span>Switched auto-fill off (Easy)</span></div>
       <div class="num"><b>${fmt(g('dec'))}</b><span>Used Fiendish decode boxes</span></div>
+      <div class="num"><b>${fmt(g('su_ok'))}</b><span>Signed up for the daily email (from 17 Dec)</span></div>
+      <div class="num"><b>${pc(g('su_ok'),g('su_v'))}</b><span>Sign-up rate (of those shown the box)</span></div>
     </div>
     <p class="msgnote">Visits and puzzles solved are counted since 7 Dec 2026 (v0.1). * Everything else from 8 Dec 2026 (v0.15): starts, solves and times per level, the code key, sharing, levels per player per day, auto-fill and the decode boxes. Each start and solve is counted once per puzzle per player; an archive puzzle counts as an archive play, not a day's level. Natural Wonders figures above leave eCodji out.</p>`}
 function nwDetail(p){const f0=p.get('wonders'),f={...f0,visits:f0.visits-(f0.bg.fictional||0)-(f0.bg.ecodji||0),games:f0.games-(f0.pl.fictional||0)-(f0.pl.ecodji||0)};
@@ -780,6 +782,7 @@ try{const OWNER='mybetterbrain109@gmail.com';firebase.app('msgs').auth().onAuthS
 
 /* Changes to the games (17 Nov 2026, Jonathan): dated, newest first, UK dates. Add a line here whenever something big changes */
 const CHANGES=[
+ ['2026-12-17','<b>eCodji v0.34:</b> after a solve or Give up, a box to get the daily eCodji email (Brevo, from eCodji Team); also the v0.33 phone keyboard fix (no white strip). ecodji.com now forwards to the game (16 Dec).'],
  ['2026-11-18','<b>Aperture:</b> 40 new objects (50 in all), each day 2 easy, 2 medium, then a hard one in round 5.'],
  ['2026-11-18','<b>Landmarks:</b> first view is three short windows; Box B fills more slowly (about a third full at 100 s instead of nearly three-quarters).'],
  ['2026-11-18','<b>No ads during play:</b> none between Aperture and Landmarks rounds or during Name That Classic and What’s That Noise?; on iPhones before iOS 26 the ad sits right on Safari’s toolbar.'],
