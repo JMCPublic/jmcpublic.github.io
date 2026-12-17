@@ -1230,7 +1230,7 @@ const SIGNUP_URL = 'https://01264633.sibforms.com/serve/MUIFABAxKTdQ1OFZlBtDsv2H
 let signupJust = false;
 function drawSignup(show) {
   const box = $('signup'); if (!box) return;
-  if (signupJust) { box.hidden = false; return; }
+  if (signupJust) { box.hidden = !show; return; }   // the thank-you shows on finished levels only
   if (!show || ls('ec-sub')) { box.hidden = true; box.innerHTML = ''; return; }
   if (!box.hidden && box.innerHTML) return;      // already showing: keep what they typed
   box.className = 'signup'; box.hidden = false;
