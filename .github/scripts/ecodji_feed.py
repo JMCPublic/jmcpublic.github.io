@@ -13,7 +13,7 @@ LEVELS = [('easy', 'Easy'), ('hard', 'Hard'), ('fiendish', 'Fiendish')]
 UK = ZoneInfo('Europe/London')
 
 redirect = (ROOT / 'ecodji/index.html').read_text()
-version = re.search(r'/ecodji/(v[\d.]+)/', redirect).group(1)
+version = re.search(r'/ecodji/(v[\w.]+)/', redirect).group(1)
 page = (ROOT / f'ecodji/{version}/index.html').read_text()
 puzzles = json.loads(re.search(r'const PUZZLES = (\[.*?\]);\s', page, re.S).group(1))
 have = {(p['lvl'], p['n']) for p in puzzles}
