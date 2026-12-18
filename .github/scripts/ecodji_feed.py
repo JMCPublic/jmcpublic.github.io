@@ -44,10 +44,13 @@ for back in range(1, 2):                           # only the latest day, so a m
     lv = [(k, name) for k, name in LEVELS if (k, n) in have]
     if not lv: continue
     nice = f"{day:%A} {day.day} {day:%B}"
+    nxt = n + 1
     tries = buttons([cell(f'{SITE}/ecodji/?n={n}&l={k}&from=email', name, False) for k, name in lv])
     answers = ' · '.join(f'<a href="{SITE}/ecodji/?n={n}&l={k}&reveal=1&from=email" style="color:#2557b8">{name}</a>' for k, name in lv)
-    nxt = n + 1
-    body = f'''<div style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#111111;text-align:center;line-height:1.5">
+    pre = f"Yesterday's No. {n}: try again, peek at the answers, then play today's No. {nxt}."   # inbox preview line (hidden in the email)
+    pad = '&#847;&zwnj;&nbsp;' * 60                   # stops inboxes pulling the next text into the preview
+    body = f'''<div style="display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all">{pre}{pad}</div>
+<div style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#111111;text-align:center;line-height:1.5">
 <p style="font-size:18px;margin:0 0 6px"><b>Yesterday's eCodji, No. {n}</b><br><span style="color:#777777;font-size:14px">{nice}</span></p>
 <p style="margin:0 0 10px">Didn't crack it? Try again before you peek:</p>
 <div style="margin:0 0 16px">{tries}</div>
