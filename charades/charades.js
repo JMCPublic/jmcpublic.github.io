@@ -21,12 +21,16 @@ const LEVELS={easy:{n:'Easy',mix:[['e',3],['m',2]]},medium:{n:'Medium',mix:[['e'
 let LVL=LEVELS[ls('fc-level')]?ls('fc-level'):'easy';
 /* each level walks its own way through the lists from launch day (shuffled once, batch by batch), so a film doesn't come back until its list runs out */
 const POOLS={};
-function pool(lv,l){const k=lv+l;if(POOLS[k])return POOLS[k];const T=FILMS.filter(f=>f.l===l),ws=[...new Set(T.map(t=>t.w||1))].sort((a,b)=>a-b);
+function pool(lv,l){const k=lv+l;if(POOLS[k])return POOLS[k];const T=FILMS.filter(f=>f.l===l&&!f.b),ws=[...new Set(T.map(t=>t.w||1))].sort((a,b)=>a-b);
   return POOLS[k]=ws.flatMap(w=>shuffle(T.filter(t=>(t.w||1)===w),rng('fc-'+k+(w>1?'-w'+w:''))))}
 const DAY0=Date.UTC(2026,10,27);
 function dayNo(seed){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(seed);return m?Math.round((Date.UTC(+m[1],+m[2]-1,+m[3])-DAY0)/864e5):-1}
+/* batch 2: from 19 Dec 2026 (day 22) each level walks the new films first (shuffled per level), then the launch films, so nothing repeats before February */
+const CUT=22,POOLS2={};
+function pool2(lv,l){const k=lv+l;if(POOLS2[k])return POOLS2[k];return POOLS2[k]=shuffle(FILMS.filter(f=>f.l===l&&f.b===2),rng('fc2-'+k)).concat(pool(lv,l))}
 function pick(seed,lv){const mix=LEVELS[lv].mix,n=dayNo(seed);
-  if(n<0){const r=rng(seed+lv);return mix.flatMap(([l,k])=>shuffle(pool(lv,l),r).slice(0,k))}
+  if(n<0){const r=rng(seed+lv);return mix.flatMap(([l,k])=>shuffle(pool2(lv,l),r).slice(0,k))}
+  if(n>=CUT){const out=[];mix.forEach(([l,k])=>{const P=pool2(lv,l),start=mix.filter(x=>x[0]===l).reduce((a,x)=>a+x[1],0)*(n-CUT);for(let j=0;j<k;j++)out.push(P[(start+j)%P.length])});return out}
   const out=[];mix.forEach(([l,k])=>{const P=pool(lv,l),start=mix.filter(x=>x[0]===l).reduce((a,x)=>a+x[1],0)*n;for(let j=0;j<k;j++)out.push(P[(start+j)%P.length])});return out}
 let SEEN=[];try{SEEN=JSON.parse(sessionStorage.getItem('fc-seen')||'[]')}catch(e){}
 function morePick(lv){const t5=new Set(pick(today(),lv).map(f=>f.t));const mix=LEVELS[lv].mix,out=[];
