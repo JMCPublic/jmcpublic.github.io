@@ -1,12 +1,12 @@
 {
- "built": "2026-12-18T12:59+00:00",
- "upto": 11,
+ "built": "2026-12-19T01:18+00:00",
+ "upto": 12,
  "week": {
   "easy": {
    "name": "LARRICK",
    "cc": "AU",
-   "ms": 23438,
-   "n": 5
+   "ms": 26524,
+   "n": 6
   },
   "hard": {
    "name": "LARRICK",
@@ -17,8 +17,8 @@
   "fiendish": {
    "name": "VILLANET",
    "cc": "FI",
-   "ms": 99094,
-   "n": 11
+   "ms": 95834,
+   "n": 12
   }
  },
  "all": {
@@ -37,8 +37,8 @@
   "fiendish": {
    "name": "VILLANET",
    "cc": "FI",
-   "ms": 99094,
-   "n": 11
+   "ms": 95834,
+   "n": 12
   }
  },
  "par": {
