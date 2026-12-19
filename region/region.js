@@ -24,12 +24,14 @@ function dayNo(seed){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(seed);return m?Math.
 const MIX=[['e',2],['m',2],['h',1]];
 function pick(seed){const n=dayNo(seed);
   if(n<0){const r=rng(seed),out=[],used=new Set();MIX.forEach(([l,k])=>{for(const t of shuffle(POOL[l],r)){if(out.filter(x=>x.l===l).length>=k)break;if(!used.has(t.k)){used.add(t.k);out.push(t)}}});return out}
-  const cur={e:0,m:0,h:0},Q={e:[],m:[],h:[]};let day;
-  for(let d=0;d<=n;d++){const out=[],used=new Set();
+  /* Once a level's bank is used up it comes round again in a fresh random order (from 20 Dec 2026, day 23; earlier days are unchanged). */
+  const cur={e:0,m:0,h:0},Q={e:[],m:[],h:[]},CY={e:{},m:{},h:{}};let day,D=0;
+  const at=(l,c)=>{const P=POOL[l],y=Math.floor(c/P.length);if(!y)return P[c];if(CY[l][y]===undefined)CY[l][y]=D>=23?(()=>{const pr=y>1?CY[l][y-1]:P,tl=new Set(pr.slice(-Math.floor(P.length/2))),sh=shuffle(P,rng('rg-cycle-'+l+'-'+y));return sh.filter(t=>!tl.has(t)).concat(sh.filter(t=>tl.has(t)))})():P;return CY[l][y][c%P.length]};
+  for(let d=0;d<=n;d++){D=d;const out=[],used=new Set();
     MIX.forEach(([l,k])=>{let got=0;const keep=[];
       while(Q[l].length&&got<k){const t=Q[l].shift();if(used.has(t.k))keep.push(t);else{out.push(t);used.add(t.k);got++}}
       Q[l]=keep.concat(Q[l]);
-      let guard=0;while(got<k&&guard++<POOL[l].length*2){const t=POOL[l][cur[l]%POOL[l].length];cur[l]++;if(used.has(t.k))Q[l].push(t);else{out.push(t);used.add(t.k);got++}}});
+      let guard=0;while(got<k&&guard++<POOL[l].length*2){const t=at(l,cur[l]);cur[l]++;if(used.has(t.k))Q[l].push(t);else{out.push(t);used.add(t.k);got++}}});
     if(d===n)day=out}
   return day}
 /* "Keep playing": five random rounds, avoiding today's and anything seen this visit */

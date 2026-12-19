@@ -81,11 +81,13 @@ function dayNo(seed){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(seed);return m?Math.
 function pick(seed){const n=dayNo(seed),isDay=/^\d{4}-\d\d-\d\d$/.test(seed);
   /* Real days: walk forward from launch day, one cursor per level. A trio skipped because it shares an event with another trio that day
      waits at the front of the queue for the next day, so every trio is used once before any comes round again. */
-  if(isDay&&n>=0){const cur={e:0,m:0,h:0,b:0},q={e:[],m:[],h:[],b:[]};let day=null;
-    for(let d=0;d<=n;d++){const used=new Set(),out=[];
+  /* Once a level's bank is used up it comes round again in a fresh random order (from 20 Dec 2026, day 26; earlier days are unchanged). */
+  if(isDay&&n>=0){const cur={e:0,m:0,h:0,b:0},q={e:[],m:[],h:[],b:[]},CY={e:{},m:{},h:{},b:{}};let day=null,D=0;
+    const at=(l,c)=>{const P=POOL[l],y=Math.floor(c/P.length);if(!y)return P[c];if(CY[l][y]===undefined)CY[l][y]=D>=26?(()=>{const pr=y>1?CY[l][y-1]:P,tl=new Set(pr.slice(-Math.floor(P.length/2))),sh=shuffle(P,rng('when-cycle-'+l+'-'+y));return sh.filter(t=>!tl.has(t)).concat(sh.filter(t=>tl.has(t)))})():P;return CY[l][y][c%P.length]};
+    for(let d=0;d<=n;d++){D=d;const used=new Set(),out=[];
       const take=(l,k)=>{const P=POOL[l];let got=0,guard=0;const keep=[];
         while(q[l].length&&got<k){const t=q[l].shift();if(t.ev.some(e=>used.has(e[0])))keep.push(t);else{t.ev.forEach(e=>used.add(e[0]));out.push(t);got++}}
-        while(got<k&&guard++<P.length*2){const t=P[cur[l]%P.length];cur[l]++;if(out.includes(t))continue;
+        while(got<k&&guard++<P.length*2){const t=at(l,cur[l]);cur[l]++;if(out.includes(t))continue;
           if(t.ev.some(e=>used.has(e[0]))){keep.push(t);continue}t.ev.forEach(e=>used.add(e[0]));out.push(t);got++}
         q[l]=keep.concat(q[l])};
       take('e',2);take('m',2);take('h',2);take('b',1);if(d===n)day=out}
