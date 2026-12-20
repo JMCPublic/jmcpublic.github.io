@@ -1,18 +1,18 @@
 {
- "built": "2026-12-19T01:18+00:00",
- "upto": 12,
+ "built": "2026-12-20T00:58+00:00",
+ "upto": 13,
  "week": {
   "easy": {
-   "name": "LARRICK",
-   "cc": "AU",
-   "ms": 26524,
-   "n": 6
+   "name": "VILLANET",
+   "cc": "FI",
+   "ms": 32755,
+   "n": 8
   },
   "hard": {
    "name": "LARRICK",
    "cc": "AU",
-   "ms": 60894,
-   "n": 6
+   "ms": 88262,
+   "n": 8
   },
   "fiendish": {
    "name": "VILLANET",
