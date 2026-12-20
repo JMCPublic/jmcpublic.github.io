@@ -36,6 +36,14 @@ def buttons(cells):
     return ('<table role="presentation" align="center" cellspacing="0" cellpadding="0" border="0" style="margin:0 auto"><tr>'
             + gap.join(cells) + '</tr></table>')
 
+# 20 Dec 2026: new sending domain (hello@ecodji.com), so Hotmail/Outlook may file it as spam until people add us.
+# A short box at the top of every email until Project 100's date; after that it drops out by itself.
+SAFE_UNTIL = dt.date(2027, 2, 13)
+safe_box = ('<table role="presentation" align="center" cellspacing="0" cellpadding="0" border="0" style="margin:0 auto 18px;max-width:440px">'
+            '<tr><td bgcolor="#fff8e1" style="background:#fff8e1;border:1px solid #f0d58a;border-radius:10px;padding:10px 14px;font-size:14px;color:#111111;text-align:center">'
+            '<b>Keep eCodji out of your spam:</b> add <a href="mailto:hello@ecodji.com" style="color:#2557b8">hello@ecodji.com</a> to your contacts. '
+            'If this email landed in spam or Junk, tap <b>Not spam</b> too.</td></tr></table>') if dt.datetime.now(UK).date() <= SAFE_UNTIL else ''
+
 items = []
 for back in range(1, 2):                           # only the latest day, so a missed run never sends two puzzles at once
     n = today_n - back
@@ -51,7 +59,7 @@ for back in range(1, 2):                           # only the latest day, so a m
     pad = '&#847;&zwnj;&nbsp;' * 60                   # stops inboxes pulling the next text into the preview
     body = f'''<div style="display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all">{pre}{pad}</div>
 <div style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#111111;text-align:center;line-height:1.5">
-<p style="font-size:18px;margin:0 0 6px"><b>Yesterday's eCodji, No. {n}</b><br><span style="color:#777777;font-size:14px">{nice}</span></p>
+{safe_box}<p style="font-size:18px;margin:0 0 6px"><b>Yesterday's eCodji, No. {n}</b><br><span style="color:#777777;font-size:14px">{nice}</span></p>
 <p style="margin:0 0 10px">Didn't crack it? Try again before you peek:</p>
 <div style="margin:0 0 16px">{tries}</div>
 <p style="margin:0 0 22px;font-size:14px;color:#777777">Still stuck? Show me the answers: {answers}</p>
