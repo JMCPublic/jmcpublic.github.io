@@ -199,6 +199,10 @@ if(/^\/aperture\//.test(location.pathname)&&!/\/stats\//.test(location.pathname)
    else document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&/start(Game)?\(\)/.test(b.getAttribute('onclick')||''))ping()},true)}
 }
 window.tmgReach={src,me,link:tag,bump,cc:()=>CC};
+/* "Play another today" taps (22 Dec 2026): which game a player came from and which one they tapped, nothing else. Counted as rate.more_<from>__<to> */
+{const gk=p=>{p=p||'';const nw=p.match(/natural-wonders-([a-z-]+)/);if(nw)return nw[1];if(/\/aperture\/landmarks/.test(p))return 'landmarks';const m=p.match(/^\/(aperture|when|masterpiece|region|charades|classic|noise|fictional|ecodji)(\/|$)/);return m?m[1]:null};
+ document.addEventListener('click',e=>{const a=e.target&&e.target.closest&&e.target.closest('a.mg');if(!a)return;let to=null;try{to=gk(new URL(a.href,location.href).pathname)}catch(x){}const fr=gk(location.pathname);if(!fr||!to||fr===to)return;
+  try{bump({[`rate.more_${fr.replace(/-/g,'_')}__${to.replace(/-/g,'_')}`]:1})}catch(x){}},true)}
 /* background music for the Natural Wonders games */
 if(/natural-wonders-|^\/aperture\/(?!stats)/.test(location.pathname)||window.TMG_GAME){const mu=document.createElement('script');mu.src='/shared/music.js?v=13';mu.defer=true;document.head.appendChild(mu)}
 /* first-play walkthrough, shared by every game */
