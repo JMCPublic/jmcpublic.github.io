@@ -553,7 +553,7 @@ let TAGCC=null;function tagCountry(k){if(!TAGCC){TAGCC={};try{const AZ='ABCDEFGH
 const LABEL=k=>k==='li'?'LinkedIn (?ww=jmc_linkedin)':k==='fb'?'Facebook (?ww=jmc_facebook)':k==='walkin'?'Walk-ins (no tag)':'?from='+k.replace(/^t_/,'').replace(/_/g,'-');
 const flag=c=>/^[A-Z]{2}$/.test(c)?String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0))):'';
 let dn;try{dn=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}const cn=c=>{try{return dn.of(c)}catch(e){return c}};
-let docs={},WM=null,entries=[],period='month';
+let docs={},WM=null,entries=[],period='month';let srcMode='all';
 const getDoc=id=>fetch(B+'stats/'+id+'?key='+K).then(r=>r.ok?r.json():{fields:{}}).then(j=>j.fields||{}).catch(()=>({}));
 async function loadPublic(){const [a,m]=await Promise.all([getDoc('reach'),getDoc('reach-'+MONTH)]);docs={all:a,month:m};drawSrc();drawLang();drawRate();drawDev();drawWalk();drawWitw();drawWhere();drawTimes();loadVisits()}
 function cur(){return docs[period]||{}}
@@ -564,10 +564,12 @@ function refLine(src){const all={},walk={};Object.entries(src).forEach(([k,v])=>
   return `<p class="msgnote"><b>Sites that sent new visitors</b> (from 16 Nov): ${Object.keys(all).length?fmt(all):'none yet'}${Object.keys(walk).length?`<br><b>Walk-ins only:</b> ${fmt(walk)}`:''}</p>`}
 function drawSrc(){const el=document.getElementById('rcSrc');const src=map(cur().src);
   ['li','fb'].forEach(k=>{if(!src[k])src[k]={mapValue:{fields:{}}}}); /* LinkedIn and Facebook always listed, even at 0 */
-  const rows=Object.entries(src).map(([k,v])=>{const f=map(v);return [k,num(f.visits),num(f.uniques),num(f.played),num(f.back)]}).sort((a,b)=>(a[0]==='walkin')-(b[0]==='walkin')||b[1]-a[1]);
+  const H=srcMode==='h';const rows=Object.entries(src).map(([k,v])=>{const f=map(v);return H?[k,num(f.hv),num(f.hu),num(f.hp),num(f.hb)]:[k,num(f.visits),num(f.uniques),num(f.played),num(f.back)]}).sort((a,b)=>(a[0]==='walkin')-(b[0]==='walkin')||b[1]-a[1]);
   el.innerHTML=`<div class="h2row"><h2>Where visitors came from</h2><small><button class="rbtn" data-p="month"${period==='month'?' style="background:var(--ink);color:#fff"':''}>This month</button><button class="rbtn" data-p="all"${period==='all'?' style="background:var(--ink);color:#fff"':''}>All time</button></small></div>
   <p class="msgnote">Each link you post gets its own tag, e.g. twominute.games/?from=reddit-au. Visits count once per person per day.</p>
+  <p class="msgnote"><button class="rbtn" data-m="all"${!H?' style="background:var(--ink);color:#fff"':''}>Everything</button><button class="rbtn" data-m="h"${H?' style="background:var(--ink);color:#fff"':''}>Likely people</button> ${H?'Possible bots taken out: a visit counts only after a real tap, key or scroll, and never from an automated browser. Started 23 Dec 2026, so earlier days show 0.':'Every visit, including possible bots.'}</p>
   ${rows.length?`<table class="rt"><tr><th>Link</th><th class="n">Visits</th><th class="n">New players</th><th class="n">Opened a game</th><th class="n">Came back</th></tr>${rows.map(r=>`<tr><td>${tagCountry(r[0])?flag(tagCountry(r[0]))+' ':''}${esc(LABEL(r[0]))}</td>${r.slice(1).map(x=>`<td class="n">${x}</td>`).join('')}</tr>`).join('')}</table>`:'<p class="msgnote">Nothing yet. Counting started on 5 Nov 2026.</p>'}${refLine(src)}`;
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{srcMode=b.dataset.m;drawSrc()});
   el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{period=b.dataset.p;drawSrc();drawLang();drawRate();drawDev();drawWalk();drawWitw();drawWhere();drawTimes()})}
 const LNAME={en:['🇬🇧','English'],de:['🇩🇪','Deutsch'],tr:['🇹🇷','Türkçe'],fr:['🇫🇷','Français'],es:['🌎','Español'],pt:['🌎','Português']};
 const WNAME={objects:'Aperture',landmarks:'Aperture Landmarks',where_is_bigger:'Where is Bigger?',which_of_five:'Which of Three?',how_many_borders:'How Many Borders?',bodies_of_water:'Bodies of Water',river_cities:'River Cities',rivers:'Rivers',lakes:'Lakes',mountains:'Mountains',deserts:'Deserts',forests:'Forests',masterbrain:'Masterbrain',classic:'Name That Classic',noise:'What’s That Noise?',when:'When was that?',masterpiece:'Masterpiece',region:'Point to the Region',charades:'Film Charades'};

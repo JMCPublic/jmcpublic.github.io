@@ -56,12 +56,22 @@ const REFN=(()=>{try{const r=document.referrer||'';if(!r)return 'direct';if(/^an
 if(isNew&&REFN)ls('tmg-ref',REFN);
 const REF=ls('tmg-ref')||'';const fromTxt=REF&&REF!=='direct'?' · from '+REF.replace(/_/g,'.'):'';
 const onceToday=k=>{if(ls(k)===DAY)return false;ls(k,DAY);return true};
+const GAMEPAGE=/^\/(aperture(?!\/stats)|natural-wonders-[^/]*|duggen|ecodji|when|classic|noise|masterpiece|region|charades|fictional)(\/|$)/.test(location.pathname);
 ccReady.then(cc=>{const f={};
   if(onceToday('tmg-rv')){f[`src.${R}.visits`]=1;if(isNew){f[`src.${R}.uniques`]=1;if(REFN)f[`src.${R}.ref_${REFN}`]=1}
     if(!isNew&&src.day!==DAY&&ls('tmg-back')!=='1'){ls('tmg-back','1');f[`src.${R}.back`]=1}
     if(isNew&&src.root==='walkin'&&cc)f['walkc.'+cc]=1}
-  /* 23 Dec: 'opened a game' now counts every game page (eCodji and the newer games were missing, so tagged links always showed 0) */if(/^\/(aperture(?!\/stats)|natural-wonders-[^/]*|duggen|ecodji|when|classic|noise|masterpiece|region|charades|fictional)(\/|$)/.test(location.pathname)&&ls('tmg-rplayed')!=='1'){ls('tmg-rplayed','1');f[`src.${R}.played`]=1}
+  /* 23 Dec: 'opened a game' now counts every game page (eCodji and the newer games were missing, so tagged links always showed 0) */if(GAMEPAGE&&ls('tmg-rplayed')!=='1'){ls('tmg-rplayed','1');f[`src.${R}.played`]=1}
   if(Object.keys(f).length)bump(f);
+  /* 23 Dec: a second set of counts with likely bots taken out. Counted only after a real tap, key, scroll or mouse wheel, and never for automated browsers (navigator.webdriver, or 'bot', 'crawl', 'spider', 'headless' in the browser name). Same fields with an h: hv visits, hu new, hp opened a game, hb came back. Sent on its own, so it can never stop the main counts. */
+  (()=>{if(navigator.webdriver||/bot|crawl|spider|headless|lighthouse|preview|slurp|facebookexternalhit/i.test(navigator.userAgent))return;let done=false;
+    const go=()=>{if(done)return;done=true;EV.forEach(e=>removeEventListener(e,go,true));const h={};const seen=ls('tmg-hseen')==='1';
+      if(onceToday('tmg-rvh')){h[`src.${R}.hv`]=1;if(!seen)h[`src.${R}.hu`]=1;
+        if(seen&&src.day!==DAY&&ls('tmg-backh')!=='1'){ls('tmg-backh','1');h[`src.${R}.hb`]=1}}
+      ls('tmg-hseen','1');
+      if(GAMEPAGE&&ls('tmg-rplayedh')!=='1'){ls('tmg-rplayedh','1');h[`src.${R}.hp`]=1}
+      if(Object.keys(h).length)bump(h)};
+    const EV=['pointerdown','keydown','touchstart','wheel','scroll'];EV.forEach(e=>addEventListener(e,go,{capture:true,passive:true}))})();
   // Patient Zero: one anonymous record per new visitor who arrived through a tagged or shared link
   if(isNew&&src.root!=='walkin'&&LIVE&&!VIP){const s=x=>({stringValue:String(x)});
     fetch(`${BASE}/spread?key=${K}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{root:s(src.root),step:{integerValue:String(src.step)},parent:s(src.parent||''),country:s(cc||''),at:{timestampValue:new Date().toISOString()}}})}).catch(()=>{})}
