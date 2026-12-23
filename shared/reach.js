@@ -60,7 +60,7 @@ ccReady.then(cc=>{const f={};
   if(onceToday('tmg-rv')){f[`src.${R}.visits`]=1;if(isNew){f[`src.${R}.uniques`]=1;if(REFN)f[`src.${R}.ref_${REFN}`]=1}
     if(!isNew&&src.day!==DAY&&ls('tmg-back')!=='1'){ls('tmg-back','1');f[`src.${R}.back`]=1}
     if(isNew&&src.root==='walkin'&&cc)f['walkc.'+cc]=1}
-  if(/^\/(aperture|natural-wonders-|duggen)/.test(location.pathname)&&ls('tmg-rplayed')!=='1'){ls('tmg-rplayed','1');f[`src.${R}.played`]=1}
+  /* 23 Dec: 'opened a game' now counts every game page (eCodji and the newer games were missing, so tagged links always showed 0) */if(/^\/(aperture(?!\/stats)|natural-wonders-[^/]*|duggen|ecodji|when|classic|noise|masterpiece|region|charades|fictional)(\/|$)/.test(location.pathname)&&ls('tmg-rplayed')!=='1'){ls('tmg-rplayed','1');f[`src.${R}.played`]=1}
   if(Object.keys(f).length)bump(f);
   // Patient Zero: one anonymous record per new visitor who arrived through a tagged or shared link
   if(isNew&&src.root!=='walkin'&&LIVE&&!VIP){const s=x=>({stringValue:String(x)});
