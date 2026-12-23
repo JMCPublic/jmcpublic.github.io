@@ -63,11 +63,14 @@ ccReady.then(cc=>{const f={};
     if(isNew&&src.root==='walkin'&&cc)f['walkc.'+cc]=1}
   /* 23 Dec: 'opened a game' now counts every game page (eCodji and the newer games were missing, so tagged links always showed 0) */if(GAMEPAGE&&ls('tmg-rplayed')!=='1'){ls('tmg-rplayed','1');f[`src.${R}.played`]=1}
   if(Object.keys(f).length)bump(f);
+  /* 23 Dec: walk-ins by country again from today (walkc2), so 'Likely people' (walkch) and 'Suspected bots' (walkc2 minus walkch) start on the same day. Sent on its own. */
+  if(isNew&&src.root==='walkin'&&cc){ls('tmg-wc2',cc);bump({['walkc2.'+cc]:1})}
   /* 23 Dec: a second set of counts with likely bots taken out. Counted only after a real tap, key, scroll or mouse wheel, and never for automated browsers (navigator.webdriver, or 'bot', 'crawl', 'spider', 'headless' in the browser name). Same fields with an h: hv visits, hu new, hp opened a game, hb came back. Sent on its own, so it can never stop the main counts. */
   (()=>{if(navigator.webdriver||/bot|crawl|spider|headless|lighthouse|preview|slurp|facebookexternalhit/i.test(navigator.userAgent))return;let done=false;
     const go=()=>{if(done)return;done=true;EV.forEach(e=>removeEventListener(e,go,true));const h={};const seen=ls('tmg-hseen')==='1';
       if(onceToday('tmg-rvh')){h[`src.${R}.hv`]=1;if(!seen)h[`src.${R}.hu`]=1;
         if(seen&&src.day!==DAY&&ls('tmg-backh')!=='1'){ls('tmg-backh','1');h[`src.${R}.hb`]=1}}
+      {const wc=ls('tmg-wc2');if(wc&&ls('tmg-wch')!=='1'){ls('tmg-wch','1');h['walkch.'+wc]=1}}
       ls('tmg-hseen','1');
       if(GAMEPAGE&&ls('tmg-rplayedh')!=='1'){ls('tmg-rplayedh','1');h[`src.${R}.hp`]=1}
       if(Object.keys(h).length)bump(h)};
