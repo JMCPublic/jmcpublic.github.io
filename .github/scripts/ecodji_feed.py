@@ -1,5 +1,5 @@
-"""Build ecodji/feed.xml: one item per day for YESTERDAY's puzzle, with Try again links,
-"show me the answers" links and a nudge to play today's. Brevo's RSS campaign turns the newest
+"""Build ecodji/feed.xml: one item per day leading with TODAY's puzzle (24 Dec 2026), then yesterday's
+under "From the archive" with Try again and "show me the answers" links. Brevo's RSS campaign turns the newest
 item into the daily email. Runs many times a day (see .github/workflows/ecodji-feed.yml)."""
 import json, re, pathlib, datetime as dt
 from zoneinfo import ZoneInfo
@@ -55,21 +55,26 @@ for back in range(1, 2):                           # only the latest day, so a m
     nxt = n + 1
     tries = buttons([cell(f'{SITE}/ecodji/?n={n}&l={k}&from=email', name, False) for k, name in lv])
     answers = ' · '.join(f'<a href="{SITE}/ecodji/?n={n}&l={k}&reveal=1&from=email" style="color:#2557b8">{name}</a>' for k, name in lv)
-    pre = f"Yesterday's No. {n}: try again, peek at the answers, then play today's No. {nxt}."   # inbox preview line (hidden in the email)
+    tday = day + dt.timedelta(days=1)
+    tnice = f"{tday:%A} {tday.day} {tday:%B}"
+    # 24 Dec 2026 (Daniel): lead with today's puzzle; yesterday's goes below as the archive.
+    pre = f"Today's eCodji, No. {nxt}, is out: Easy, Hard and Fiendish. Plus yesterday's No. {n} to try again."   # inbox preview line (hidden in the email)
     pad = '&#847;&zwnj;&nbsp;' * 60                   # stops inboxes pulling the next text into the preview
     body = f'''<div style="display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all">{pre}{pad}</div>
 <div style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#111111;text-align:center;line-height:1.5">
-{safe_box}<p style="font-size:18px;margin:0 0 6px"><b>Yesterday's eCodji, No. {n}</b><br><span style="color:#777777;font-size:14px">{nice}</span></p>
-<p style="margin:0 0 10px">Didn't crack it? Try again before you peek:</p>
-<div style="margin:0 0 16px">{tries}</div>
-<p style="margin:0 0 22px;font-size:14px;color:#777777">Still stuck? Show me the answers: {answers}</p>
-<hr style="border:0;border-top:1px solid #111111;margin:0 0 18px">
-<p style="margin:0 0 10px"><b>Feed your eCodji brain.</b><br>Today's puzzle, No. {nxt}, is ready: Easy, Hard and Fiendish.</p>
-<div style="margin:0">{buttons([cell(f"{SITE}/ecodji/?from=email", "Play today's eCodji", True)])}</div>
+<p style="font-size:22px;margin:0 0 4px"><b>Today's eCodji is out</b></p>
+<p style="margin:0 0 14px;color:#777777;font-size:14px">No. {nxt} · {tnice} · Easy, Hard and Fiendish</p>
+<div style="margin:0 0 22px">{buttons([cell(f"{SITE}/ecodji/?from=email", "Play today's eCodji", True)])}</div>
+{safe_box}<hr style="border:0;border-top:1px solid #111111;margin:0 0 18px">
+<p style="font-size:13px;letter-spacing:1px;color:#777777;margin:0 0 4px">FROM THE ARCHIVE</p>
+<p style="margin:0 0 10px"><b>Yesterday's eCodji, No. {n}</b><br><span style="color:#777777;font-size:14px">{nice}</span></p>
+<p style="margin:0 0 10px">Didn't crack it? Try again:</p>
+<div style="margin:0 0 14px">{tries}</div>
+<p style="margin:0;font-size:14px;color:#777777">Still stuck? Show me the answers: {answers}</p>
 </div>'''
     pub = dt.datetime.combine(day + dt.timedelta(days=1), dt.time(0, 5), UK)
     items.append(f'''  <item>
-    <title>eCodji No. {n}: try again?</title>
+    <title>Today's eCodji, No. {nxt}, is out</title>
     <link>{SITE}/ecodji/?n={n}&amp;l=easy</link>
     <guid isPermaLink="false">ecodji-{n}</guid>
     <pubDate>{format_datetime(pub)}</pubDate>
@@ -79,9 +84,9 @@ for back in range(1, 2):                           # only the latest day, so a m
 feed = f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
 <channel>
-  <title>eCodji: yesterday's puzzle</title>
+  <title>eCodji: today's puzzle</title>
   <link>{SITE}/ecodji/</link>
-  <description>Yesterday's eCodji to try again, the answers, and today's puzzle.</description>
+  <description>Today's eCodji, plus yesterday's to try again and its answers.</description>
   <language>en-gb</language>
   <lastBuildDate>{format_datetime(dt.datetime.now(UK))}</lastBuildDate>
 {chr(10).join(items)}
