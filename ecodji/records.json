@@ -1,24 +1,24 @@
 {
- "built": "2026-12-29T00:14+00:00",
- "upto": 22,
+ "built": "2026-12-30T01:19+00:00",
+ "upto": 23,
  "week": {
   "easy": {
-   "name": "VILLANET",
-   "cc": "FI",
-   "ms": 39688,
-   "n": 16
+   "name": "LARRICK",
+   "cc": "AU",
+   "ms": 71984,
+   "n": 22
   },
   "hard": {
    "name": "LARRICK",
    "cc": "AU",
-   "ms": 137417,
-   "n": 22
+   "ms": 87892,
+   "n": 23
   },
   "fiendish": {
    "name": "LARRICK",
    "cc": "AU",
-   "ms": 186098,
-   "n": 16
+   "ms": 278383,
+   "n": 23
   }
  },
  "all": {
@@ -43,7 +43,7 @@
  },
  "par": {
   "easy": 75000,
-  "hard": 150000,
-  "fiendish": 255000
+  "hard": 165000,
+  "fiendish": 330000
  }
 }
