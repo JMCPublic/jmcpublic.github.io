@@ -58,7 +58,7 @@ for back in range(1, 2):                           # only the latest day, so a m
     tday = day + dt.timedelta(days=1)
     tnice = f"{tday:%A} {tday.day} {tday:%B}"
     # 24 Dec 2026 (Daniel): lead with today's puzzle; yesterday's goes below as the archive.
-    pre = "The daily emoji code puzzle: every emoji is a letter. Can you crack today's five answers?"   # inbox preview line (hidden in the email)
+    pre = "The daily emoji code puzzle: every emoji is a letter. Can you crack today's five answers? Plus yesterday's puzzle and answers."   # inbox preview line (hidden in the email)
     pad = '&#847;&zwnj;&nbsp;' * 60                   # stops inboxes pulling the next text into the preview
     body = f'''<div style="display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all">{pre}{pad}</div>
 <div style="font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#111111;text-align:center;line-height:1.5">
