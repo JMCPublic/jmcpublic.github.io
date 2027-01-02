@@ -71,6 +71,7 @@ for back in range(1, 2):                           # only the latest day, so a m
 <p style="margin:0 0 10px">Didn't crack it? Try again:</p>
 <div style="margin:0 0 14px">{tries}</div>
 <p style="margin:0;font-size:14px;color:#777777">Still stuck? Show me the answers: {answers}</p>
+<p style="margin:14px 0 0;font-size:14px"><a href="{SITE}/ecodji/?archive=1&from=email" style="color:#2557b8">See every past eCodji in the archive</a></p>
 </div>'''
     pub = dt.datetime.combine(day + dt.timedelta(days=1), dt.time(0, 5), UK)
     items.append(f'''  <item>

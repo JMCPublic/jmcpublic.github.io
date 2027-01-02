@@ -1444,7 +1444,7 @@ $('dare').onclick = dare; $('pin').onclick = () => ec('pin');
   place(); try { mq.addEventListener('change', place); } catch (e) { mq.addListener(place); }
 }
 $('bugbtn').onclick = () => { ec('bug_btn'); const p = document.querySelector('.tmgfb-pill'); if (p) p.click(); };
-$('archbtn').onclick = () => { const p = $('archp'), open = p.hidden; p.hidden = !open; $('archbtn').setAttribute('aria-expanded', open); if (open) { ec('arch_open'); p.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } };
+$('archbtn').onclick = () => { const p = $('archp'), open = p.hidden; p.hidden = !open; $('archbtn').setAttribute('aria-expanded', open); if (open) { ec('arch_open'); p.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }; /* 2 Jan 2027: ?archive=1 (from the daily email) opens the archive straight away */ if (new URLSearchParams(location.search).has('archive')) setTimeout(() => { if ($('archp').hidden) $('archbtn').click(); }, 400);
 const wide = matchMedia('(min-width:900px)');
 if (wide.matches) $('how').open = true;   // v0.27: on phones How to play starts closed (the Ready card explains the game)
 window.tmgMidGame = () => false;            // progress is saved, so leaving is safe
